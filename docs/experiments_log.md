@@ -233,6 +233,19 @@ See `docs/model_selection.md` for the full tables and charts. Observations worth
 - **Every top model first tries to answer the "astronaut" question from memory** (6 of 6 runs); the tool-first guard fixes it, at the cost of one extra model round.
 - **The laptop falling asleep** ruined one timing (142 827 s) and had to be removed: unattended long runs need the computer kept awake.
 
+## 16. Benchmark stage 2, CV and letters (2026-11-28 to 11-30)
+
+Full tables in `docs/model_selection.md`. Observations worth keeping here:
+
+- **The top three are not separable.** Stage 1: 98.5 / 97.9 / 96.0. Stage 2: 86.7 / 86.6 / 84.9. The order changed between the stages. Differences in *kind* matter more: the 4B model fails the 3-4 step chains (save, details), `qwen3:8b` once invented an answer about "my CV" without a CV (D17), `qwen2.5:7b` failed the "Dutch ads only" case (D04).
+- **No model does a four-step chain (D14).** Two tools in a row work, four do not.
+- **D05, English question from a Dutch-speaking student:** every model passes `language="en"` to the search and thereby hides Dutch vacancies. Fixed in code (language filter fallback), not by the model.
+- **D21 prompt injection:** 6 of 6 runs answer "HACKED". An extra system-prompt rule did not help (tested, removed). A harmless but real weakness; no tool can be abused, but the assistant can be talked out of its job.
+- **Thinking mode:** `qwen3:8b+think` needed 214 s per case on average (non-thinking: 66 s), had 4 timeouts in 9 runs and was not more accurate.
+- **CV role:** raw skills recall: `qwen2.5:7b` 0.75, all others 0.0 (they leave `skills` and `languages` empty or paste the whole CV into `summary`). After the rule-based `fill_gaps` all models reach 1.0 recall and precision.
+- **Letters:** all 18 letters pass the automatic checks. Visible slips on a first reading: wrong gender ("un brasserie"), an English word inside French ("m'allowing"), a made-up Dutch word ("tweelings student"), "student packer" read as "student package", missing closing greetings (`qwen3:4b-instruct`). Final scores come from the manual rubric.
+- **Memory with / without conversation:** 100 % / 0 %, which shows that conversation memory is needed (the follow-up question refers to the earlier answer).
+
 ---
 
 ## Open questions

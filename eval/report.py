@@ -129,6 +129,20 @@ def cv_table(records: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: (r["skills_recall"] or 0) + (r["skills_precision"] or 0), reverse=True)
 
 
+def with_gap_filling(records: list[dict]) -> list[dict]:
+    """The same stored CV runs, but after the app's rule-based gap filling (what the student really gets)."""
+    from app.tools.profile_tools import Profile, fill_gaps
+    out = []
+    for r in records:
+        r = dict(r)
+        if r.get("extracted"):
+            text = (ROOT_DIR / "data" / "sample_cvs" / f"{r['case']}.txt").read_text(encoding="utf-8")
+            filled = fill_gaps(Profile.model_validate(r["extracted"]), text).model_dump()
+            r["scores"] = checks.score_profile(filled, checks.gold_from_cv(text), text)
+        out.append(r)
+    return out
+
+
 def letter_table(records: list[dict]) -> list[dict]:
     rows = []
     for model in dict.fromkeys(r["model"] for r in records):
@@ -156,6 +170,23 @@ def ranking_table(ranked: list[dict]) -> str:
         rows.append(f"| {i} | `{m['model']}` | **{m['final']}** | " + " | ".join(_fmt(s[k]) for k in METRICS)
                     + f" | {r['avg_s']} | {r['p95_s']} | {_fmt(r['tokens_per_s'])} | {_fmt(r['memory_gb'])} | {r['guard_discards']} | {r['timeouts']} |")
     return "\n".join([head, sep] + rows)
+
+
+def case_table(records: list[dict], cases: list[dict]) -> str:
+    """For every case: how many of its runs each model passed (e.g. 2/2). Shows WHERE a model fails."""
+    models = list(dict.fromkeys(r["model"] for r in records))
+    rows = ["| Case | Category | Prompt | " + " | ".join(f"`{m}`" for m in models) + " |", "|" + "---|" * (len(models) + 3)]
+    for case in cases:
+        mine = [r for r in records if r["case"] == case["id"]]
+        if not mine:
+            continue
+        prompt = (case.get("prompt") or " -> ".join(case["turns"]))[:55].replace("|", "/")
+        cells = []
+        for m in models:
+            runs = [r for r in mine if r["model"] == m]
+            cells.append(f"{sum(r['checks']['passed'] for r in runs)}/{len(runs)}" if runs else "-")
+        rows.append(f"| {case['id']} | {case['category']} | {prompt} | " + " | ".join(cells) + " |")
+    return "\n".join(rows)
 
 
 def category_table(ranked: list[dict]) -> str:
@@ -294,14 +325,15 @@ def build_sections(results_dir: Path, weights: dict, img_dir: Path, stages: list
         if not records:
             continue
         sizes = memory_map(results_dir)
-        for r in records:                                       # memory measured separately (python -m eval.benchmark memory)
-            r["memory_gb"] = r.get("memory_gb") or sizes.get(r["model"])
+        for r in records:        # the dedicated measurement (python -m eval.benchmark memory) beats the value noted during a run,
+            r["memory_gb"] = sizes.get(r["model"]) or r.get("memory_gb")      # which can still see the previous model
         ranked = rank_models(records, weights)
         runs = len(records)
         chart_scores(ranked, title, img_dir / f"{stage}_scores.png")
         chart_heatmap(ranked, title + ": all metrics", img_dir / f"{stage}_metrics.png")
         parts.append(f"### {title}\n\n{runs} runs. ![{stage} scores](img/{stage}_scores.png)\n\n![{stage} metrics](img/{stage}_metrics.png)\n\n"
-                     + ranking_table(ranked) + "\n\n**Share of cases passed completely, by category**\n\n" + category_table(ranked))
+                     + ranking_table(ranked) + "\n\n**Share of cases passed completely, by category**\n\n" + category_table(ranked)
+                     + "\n\n**Every case: runs passed / runs made**\n\n" + case_table(records, load_cases(stage)))
         mem = memory_effect(records)
         if mem:
             parts.append("**Memory: the same two-turn cases with the conversation kept vs forgotten** (share passed)\n\n"
@@ -312,6 +344,12 @@ def build_sections(results_dir: Path, weights: dict, img_dir: Path, stages: list
                      + simple_table(cv_table(cv), [("runs", "Runs"), ("errors", "Errors"), ("name_ok", "Name %"), ("city_ok", "City %"),
                                                    ("skills_recall", "Skills recall"), ("skills_precision", "Skills precision"),
                                                    ("languages_ok", "Languages exact %"), ("invented", "Invented items"), ("seconds", "Avg s")]))
+        cols = [("runs", "Runs"), ("errors", "Errors"), ("name_ok", "Name %"), ("city_ok", "City %"),
+                ("skills_recall", "Skills recall"), ("skills_precision", "Skills precision"),
+                ("languages_ok", "Languages exact %"), ("invented", "Invented items"), ("seconds", "Avg s")]
+        parts.append("Same runs after the app's rule-based gap filling (`fill_gaps`: empty skills / languages / education are "
+                     "taken from the CV's own headings) - this is what the student really gets:\n\n"
+                     + simple_table(cv_table(with_gap_filling(cv)), cols))
     letters = load_done(results_dir / "bench_letters.jsonl")
     if letters and (not stages or "letters" in stages):
         parts.append("### Role `writer`: cover letters (automatic checks; the writing quality is scored by hand, see `docs/letter_rubric.md`)\n\n"

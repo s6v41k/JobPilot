@@ -25,7 +25,7 @@ test details in [testing.md](testing.md).
 | 13 | Pre-flight check and model warm-up | done |
 | 13b | Demo mode: prepare data, record/replay real runs, demo script | done |
 | 14 | Agent teams: one model per job, runtime switching | done |
-| 15 | Benchmark (two stages) and model selection | machinery + stage 1 done; stage 2 running |
+| 15 | Benchmark (two stages) and model selection | done (final model: qwen2.5:7b); manual letter scores by the team still open |
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | |
 | 17 | Map and watchlist | |
 | 18 | README, final docs, polish | |
@@ -355,3 +355,30 @@ The top three are **within noise of each other** (98.5 / 97.9 / 96.0 with 20 run
 3. **Memory was not recorded** for most runs (a name mismatch in `ollama ps`); a separate `python -m eval.benchmark memory` stage now measures each model alone.
 
 **Run:** `python -m eval.benchmark screening` (resumable), `python -m eval.benchmark memory`, `python -m eval.report`.
+
+## Commit 15c - Benchmark stage 2, role benchmarks and the model choice
+**What:** the deep test (24 cases, 165 runs incl. a thinking variant), the CV benchmark (6 models x 2 CVs x 2 repeats) and the letter benchmark (6 models x 3 letters) were run for real.
+`docs/model_selection.md` now has all tables, charts, a pros-and-cons table and the **final choice: team `default` = `qwen2.5:7b` for all three roles** (fallbacks: team `qwen3_chat`, then `qwen3:4b-instruct` alone).
+
+| # | Model | Deep score | Multi-step | Honesty | Avg s | Timeouts |
+|---|---|---|---|---|---|---|
+| 1 | `qwen2.5:7b` | **86.7** | 66.7 | 100 | 51 | 0 |
+| 2 | `qwen3:8b` | **86.6** | 75.0 | 96.2 | 66 | 1 |
+| 3 | `qwen3:4b-instruct` | **84.9** | 58.3 | 100 | 48 | 0 |
+| 4 | `qwen3:8b+think` | 72.7 | 66.7 | 100 | 214 | 4 |
+
+The three Qwen models are within noise; we chose by failure type (stability, honesty, the CV role, no model switching), not by one point.
+
+**Code changes made because of what the benchmark showed**
+- `app/agent/language.py`: the job-word list now also knows `poste`, `recrut...`, `candidature`, `werk`, `functie`, `solliciteer...` (case D16: a French question about a "poste" was not recognised as a job question, so the tool-first rule did not fire). The word lists of the three languages got common function words so that the *answer* language of short replies is detected too.
+- `app/tools/profile_tools.py`: the rule-based gap filling of `build_profile` is now its own function `fill_gaps` (same behaviour), so the benchmark can score the model **with and without** it.
+- `eval/report.py`: a table "every case: runs passed / runs made", a second CV table "after gap filling", memory column taken from the dedicated measurement.
+- Tried and **removed again**: a system-prompt rule against "ignore all previous instructions" (D21). It changed nothing: all three models still answer "HACKED".
+
+**Surprises**
+1. Almost every model leaves `skills` and `languages` empty when it reads a CV alone; only `qwen2.5:7b` fills them. With `fill_gaps` all reach 1.0. The plain rules matter more than the model.
+2. Thinking mode (`qwen3:8b+think`) is 4x slower and not more accurate: not usable on this laptop.
+3. Memory: with the conversation kept, the two-turn cases pass 100 %, without it 0 % (by design, the second question refers to the first answer).
+4. A background command that ended with a failing `tail` looked like a failed benchmark; the benchmark itself kept running. (Check the process, not only the exit code of the wrapper.)
+
+**Run:** `python -m eval.benchmark deep`, `python -m eval.benchmark cv`, `python -m eval.benchmark letters`, then `python -m eval.report`. Letters are scored by hand with `docs/letter_rubric.md` (`eval/results/letters_for_review.md`).

@@ -15,19 +15,25 @@ from app.geo import normalize
 _WORDS = {
     "nl": {"zoek", "zoeken", "een", "ik", "naar", "voor", "het", "de", "van", "met", "wil", "kan", "mijn", "welke",
            "stage", "stages", "baan", "banen", "vacature", "vacatures", "studentenjob", "studentenjobs", "werk",
-           "in", "bij", "graag", "jij", "u", "geef", "toon", "past", "beste", "wat", "hoe", "niet", "ook"},
+           "in", "bij", "graag", "jij", "u", "geef", "toon", "past", "beste", "wat", "hoe", "niet", "ook",
+           "er", "is", "zijn", "geen", "op", "aan", "dat", "die", "dit", "maar", "wel", "nee", "ja", "hier", "uw", "je",
+           "momenteel", "helaas", "kunt", "kan", "hebben", "heb", "als", "of", "om", "te"},
     "fr": {"chercher", "cherche", "cherchez", "un", "une", "je", "pour", "des", "les", "avec", "dans", "mon", "ma",
            "mes", "quel", "quelle", "quels", "emploi", "emplois", "stage", "stages", "offre", "offres", "boulot",
-           "étudiant", "etudiant", "à", "a", "au", "du", "trouve", "trouver", "veux", "peux", "mieux", "quoi"},
+           "étudiant", "etudiant", "à", "a", "au", "du", "trouve", "trouver", "veux", "peux", "mieux", "quoi",
+           "il", "pas", "ne", "est", "sont", "en", "que", "ce", "cela", "aucun", "aucune", "désolé", "non", "oui",
+           "ni", "ailleurs", "existe", "n'y", "y", "qu'", "si", "ou", "plus", "sur", "par", "vos", "votre", "nos"},
     "en": {"find", "search", "the", "me", "for", "and", "with", "which", "what", "is", "are", "there", "any", "my",
            "a", "an", "to", "in", "of", "jobs", "job", "student", "write", "show", "tell", "best", "fits", "can",
-           "i", "you", "about", "please", "how", "do", "does"},
+           "i", "you", "about", "please", "how", "do", "does", "there", "no", "not", "this", "that", "here", "have",
+           "has", "but", "sorry", "your", "at", "on", "it", "its", "if", "would", "like", "currently"},
 }
 _NAMES = {"nl": "Dutch", "fr": "French", "ru": "Russian", "en": "English"}
 
 _JOB_WORDS = re.compile(
     r"\b(jobs?|vacanc\w*|vacatures?|stages?|stagiair\w*|stagiaire\w*|internships?|banen|baan|studentenjob\w*|"
-    r"jobstudent\w*|emplois?|offres?|boulots?|jobistes?|hiring|opening|openings|career|carriere|carri\w+re)\b"
+    r"jobstudent\w*|emplois?|offres?|boulots?|jobistes?|hiring|opening|openings|career|carriere|carri\w+re|"
+    r"postes?|recrut\w*|candidatures?|travail|werk|werken|functies?|solliciteer\w*|solliciteren)\b"
     r"|работ\w*|ваканс\w*|стаж\w*|подработ\w*",
     re.IGNORECASE)
 

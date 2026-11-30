@@ -29,6 +29,8 @@ def test_reply_hint_only_for_other_languages_than_english():
 @pytest.mark.parametrize("text,expected", [
     ("Zoek een stage in Antwerpen", True), ("Chercher un job étudiant à Liège", True), ("Find student jobs", True),
     ("Welke vacature past bij mij?", True), ("Найди подработку", True), ("Are there openings in Gent?", True),
+    ("Y a-t-il un poste de pilote de Formule 1 à Namur ?", True), ("Is er werk voor mij in Gent?", True),
+    ("Je cherche du travail à Bruxelles", True), ("Quelles sont les candidatures ouvertes ?", True),
     ("What can you do?", False), ("hello", False), ("Thanks!", False),
 ])
 def test_looks_like_job_request(text, expected):

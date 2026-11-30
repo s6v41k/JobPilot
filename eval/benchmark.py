@@ -68,7 +68,10 @@ def pick_candidates(names: str | None, include_extra: bool) -> list[dict]:
     if not names:
         return load_candidates(include_extra)
     wanted = [n.strip() for n in names.split(",") if n.strip()]
-    chosen = [c for n in wanted for c in pool if c["name"] == n or c["model"] == n]
+    chosen: list[dict] = []
+    for n in wanted:
+        exact = [c for c in pool if c["name"] == n]           # "qwen3:8b" must not also pick "qwen3:8b+think"
+        chosen += exact or [c for c in pool if c["model"] == n]
     missing = [n for n in wanted if not any(c["name"] == n or c["model"] == n for c in pool)]
     if missing:
         raise SystemExit(f"Unknown candidate(s): {', '.join(missing)}. See: python -m eval.benchmark list")

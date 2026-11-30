@@ -514,5 +514,20 @@ def test_candidates_are_valid_and_tool_capable_models_only():
     assert len(names) == len(set(names)) and all(c["model"] for c in data["candidates"])
     assert "granite4.2:8b" in data["skipped"] and "qwen3:4b" in data["skipped"]          # the reasons are written down
     assert [c["name"] for c in benchmark.pick_candidates("qwen3:8b+think", True)] == ["qwen3:8b+think"]
+    assert [c["name"] for c in benchmark.pick_candidates("qwen3:8b", True)] == ["qwen3:8b"]          # exact name wins
+    assert [c["name"] for c in benchmark.pick_candidates("qwen3:8b,qwen2.5:7b", True)] == ["qwen3:8b", "qwen2.5:7b"]
     with pytest.raises(SystemExit):
         benchmark.pick_candidates("no-such-model", False)
+
+
+def test_gap_filling_repairs_a_model_that_leaves_skills_and_languages_empty():
+    # a model answer like the Qwen3 ones in the benchmark: name and city right, skills / languages empty
+    cv = (benchmark.ROOT_DIR / "data" / "sample_cvs" / "emma_verbeke.txt").read_text(encoding="utf-8")
+    gold = checks.gold_from_cv(cv)
+    raw = {"name": gold["name"], "city": gold["city"], "skills": [], "languages": [], "education": [], "experience": []}
+    record = {"stage": "cv", "model": "empty:1b", "case": "emma_verbeke", "repeat": 1, "memory": True, "error": None,
+              "extracted": raw, "scores": checks.score_profile(raw, gold, cv), "seconds": 1.0}
+    assert record["scores"]["skills_recall"] == 0.0
+    fixed = report.with_gap_filling([record])[0]["scores"]
+    assert fixed["skills_recall"] == 1.0 and fixed["skills_precision"] == 1.0 and fixed["languages_ok"]
+    assert record["scores"]["skills_recall"] == 0.0                     # the stored record itself is not changed
