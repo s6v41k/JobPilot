@@ -38,6 +38,17 @@ _JOB_WORDS = re.compile(
     re.IGNORECASE)
 
 
+# Questions about the RULES of student work (not about one vacancy): answered from the knowledge files.
+_KNOWLEDGE_WORDS = re.compile(
+    r"\b(flexi\w*|studentencontract\w*|student contract|agreement|contract|contrat|overeenkomst|contrat (?:d')?[eé]tudiant|werkvergunning|work permit|"
+    r"permis de travail|stageovereenkomst|internship agreement|convention de stage|sollicitatiegesprek|"
+    r"job interview|interview tips|entretien d'embauche|motivation letter|motivatiebrief|"
+    r"lettre de motivation|social security|sociale zekerheid|s[eé]curit[eé] sociale)\b"
+    r"|\b(?:how many|hoeveel|combien)\b.{0,25}\b(?:hours|uren|heures)\b"
+    r"|\b(?:mag|may|can|peux|puis)\b.{0,25}\b(?:werken|work|travailler)\b",
+    re.IGNORECASE)
+
+
 def guess_language(text: str) -> str | None:
     """'nl' | 'fr' | 'en' | 'ru' | None (unsure)."""
     if re.search(r"[Ѐ-ӿ]", text or ""):
@@ -83,3 +94,8 @@ def reply_hint(user_text: str) -> str:
 
 def looks_like_job_request(text: str) -> bool:
     return bool(_JOB_WORDS.search(normalize(text or "")) or _JOB_WORDS.search(text or ""))
+
+
+def looks_like_knowledge_request(text: str) -> bool:
+    """A question about the rules of student work (hours, contracts, flexi-jobs, permits, interviews ...)."""
+    return bool(_KNOWLEDGE_WORDS.search(text or ""))

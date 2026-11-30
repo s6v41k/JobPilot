@@ -246,10 +246,38 @@ Full tables in `docs/model_selection.md`. Observations worth keeping here:
 - **Letters:** all 18 letters pass the automatic checks. Visible slips on a first reading: wrong gender ("un brasserie"), an English word inside French ("m'allowing"), a made-up Dutch word ("tweelings student"), "student packer" read as "student package", missing closing greetings (`qwen3:4b-instruct`). Final scores come from the manual rubric.
 - **Memory with / without conversation:** 100 % / 0 %, which shows that conversation memory is needed (the follow-up question refers to the earlier answer).
 
+## 17. Memory, RAG and num_ctx (2026-11-30)
+
+**Relevance limit of the knowledge search (bge-m3, 5 knowledge files, 20 passages).** 11 real questions in English, Dutch, French and Russian, 6 off-topic ones. Score = cosine similarity of the best passage.
+
+| Kind of question | Best-passage score | Right file first |
+|---|---|---|
+| 11 questions about student work | 0.60 - 0.79 | 10 of 11 (the French "how many hours" put the non-EU 20-hour passage first, the right one second) |
+| 6 off-topic questions ("capital of France", "poem about the sea", "weather in Brussels" ...) | 0.28 - 0.46 | - |
+
+The limit is **0.55**: it separates the two groups with a margin. A limit of 0.35 (first guess) would have shown knowledge passages for "weather in Brussels".
+
+**Live test with the real model (`qwen2.5:7b`, 6 knowledge questions).** The model called `search_knowledge` by itself in 4 of the 5 knowledge questions and answered from the passages with the source named (650 hours, flexi-job conditions, internship agreement, interview tips).
+Failure: the Dutch question got a stub answer ("Ik ga even na ...") without a tool call; after the first guard (retract + order) it still answered from memory with a **wrong number (20 hours per week)** and a wrong source. After the **forced lookup** (the app searches itself) the answer was right.
+Off-topic question ("capital of France"): the model called the tool, found nothing and said so (once), once answered "Paris" with the label "Common knowledge". Not harmful, not perfect.
+One wording slip remained in a correct Dutch answer ("zorgverzekeringssite" for the social security site).
+
+**Memory with older turns forgotten (`max_turns=1`).** Three questions: search Brussels, search Ghent, "save the first Brussels job to my tracker". The Brussels turn was already forgotten, but the notes held its ids: the model called `save_application` with the correct id (`forem:2167569`), the first vacancy of the Brussels search.
+
+**`num_ctx` 4096 vs 8192 (`qwen2.5:7b`, "find student jobs in Brussels and tell me which fits my CV", no CV stored so the chain stops after one search).**
+
+| num_ctx | run 1 | run 2 (warm) | prompt tokens (2 rounds) |
+|---|---|---|---|
+| 8192 | 61 s | 120 s (348 answer tokens) | 5661 |
+| 4096 | 154 s (**model reloaded**) | 57 s | 5656 |
+
+No speed difference once the model is loaded: the time depends on the length of the answer and the ~2.8k prompt tokens per round, not on the size of the window. Changing `num_ctx` makes Ollama **reload the model (+90 s)**.
+A normal round already needs ~2.8k tokens, and a stored CV profile, `match_cv` results and session notes add more: 4096 would be too tight. **Decision: keep 8192 and never change it during the demo.**
+
 ---
 
 ## Open questions
 1. Can the AMD iGPU speed things up (Ollama Vulkan)? Expected gain 2-3x, to be measured.
 2. Which smaller model keeps the guard from firing (honest) *and* is fast enough?
 3. Can the first tool-call round be made shorter (system prompt + tool schemas are ~800 tokens)?
-4. Does a smaller `num_ctx` (4096) change speed or quality?
+4. ~~Does a smaller `num_ctx` (4096) change speed or quality?~~ Answered in section 17: no speed gain, +90 s reload, too tight.

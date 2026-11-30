@@ -25,6 +25,10 @@ RULES: list[tuple[str | None, str]] = [
     (None, "You may call several tools one after another. If you still need a tool, call it IMMEDIATELY - do not "
            "write a list or an introduction first. Stop calling tools as soon as you can answer."),
     ("match_cv", "To compare or rank vacancies, call match_cv ONCE with ALL the ids returned by the search."),
+    ("search_knowledge", "For general questions about student work in Belgium (hour limit, student contract, flexi-job, "
+                         "internship, work permit, CV, motivation letter, interview) call search_knowledge and answer "
+                         "ONLY from the passages it returns. Name the source file. If it finds nothing, say that you "
+                         "do not know."),
     (None, "If a tool returns an error, read the message, fix your arguments and try once more. If it still fails, "
            "say so honestly in one sentence."),
     (None, "If a search finds nothing, say so and suggest one broader search (other city, fewer keywords). Vacancy "
@@ -58,9 +62,10 @@ def rules_text(names: list[str] | None = None) -> str:
 
 
 def build_system_prompt(profile: dict | None = None, today: date | None = None,
-                        tools: list[str] | None = None) -> str:
+                        tools: list[str] | None = None, notes: str = "") -> str:
     """Fill in the prompt. `profile` (the student's saved profile) is added when known;
-    `tools` limits the tools the agent is told about (None = all)."""
+    `tools` limits the tools the agent is told about (None = all);
+    `notes` is the summary of older turns (app/agent/memory.py)."""
     profile_block = ""
     if profile:
         def line(label: str, value) -> str:
@@ -73,4 +78,5 @@ def build_system_prompt(profile: dict | None = None, today: date | None = None,
                          + line("Education", profile.get("education")) + line("Skills", profile.get("skills"))
                          + line("Languages", profile.get("languages")))
     return (f"{INTRO}\n\nTOOLS you can call:\n{tool_list(tools)}\n\nRULES:\n{rules_text(tools)}\n\n"
-            f"Today is {(today or date.today()).isoformat()}.{profile_block}")
+            f"Today is {(today or date.today()).isoformat()}.{profile_block}"
+            + ("\n\n" + notes if notes else ""))

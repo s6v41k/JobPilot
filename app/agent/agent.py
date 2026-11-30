@@ -37,7 +37,8 @@ import ollama
 from app import db
 from app.geo import normalize
 from app.agent import roles
-from app.agent.language import looks_like_job_request, reply_hint
+from app.agent.language import looks_like_job_request, looks_like_knowledge_request, reply_hint
+from app.agent.memory import SessionNotes
 from app.agent.prompts import build_system_prompt
 from app.config import Settings, get_settings
 from app.tools import TOOLS, call_tool, tool_schemas
@@ -177,6 +178,7 @@ class Agent:
         self.max_turns = max_turns
         self.profile = profile
         self.history: list[dict] = []          # last few turns, incl. (shrunk) tool calls/results
+        self.notes = SessionNotes()            # what older, forgotten turns were about (rolling summary)
         self._no_think: set[str] = set()       # models that reject the `think` option
 
     # ------------------------------------------------------------------ plumbing
@@ -202,6 +204,7 @@ class Agent:
 
     def reset(self) -> None:
         self.history.clear()
+        self.notes.clear()
 
     def _stream(self, messages: list[dict], tools: list[dict] | None) -> Iterator[Any]:
         """One streamed call to Ollama, with ONE retry and human-readable errors."""
@@ -284,13 +287,15 @@ class Agent:
         """Keep only the last `max_turns` user turns (a turn = user msg + tool calls + answer)."""
         starts = [i for i, m in enumerate(self.history) if m["role"] == "user"]
         if len(starts) > self.max_turns:
-            del self.history[: starts[-self.max_turns]]
+            cut = starts[-self.max_turns]
+            self.notes.absorb(self.history[:cut])          # keep the facts (ids, searches) of what is forgotten
+            del self.history[:cut]
 
     def run(self, user_text: str) -> Iterator[dict]:
         started = time.perf_counter()
         profile = self.profile if self.profile is not None else load_stored_profile()
         tool_names = self.tool_names if self.tool_names is not None else self.role.tools   # fewer tools = shorter prompt
-        system = {"role": "system", "content": build_system_prompt(profile, tools=tool_names)}
+        system = {"role": "system", "content": build_system_prompt(profile, tools=tool_names, notes=self.notes.text())}
         # The model sees a small hint about the language to answer in (7B models often answer in English
         # to a Dutch question). The hint is NOT shown in the UI and NOT kept in the history.
         messages = [system] + self.history + [{"role": "user", "content": user_text + reply_hint(user_text)}]
@@ -303,7 +308,7 @@ class Agent:
         totals = Counter()
         rounds = tool_runs = 0
         final_text = ""
-        nudged = retried = tool_nudged = False
+        nudged = retried = tool_nudged = forced_lookup = False
 
         try:
             while True:
@@ -315,16 +320,50 @@ class Agent:
                 if not calls:                                   # the LLM answered in prose
                     final_text = text.strip()
                     # Questions about vacancies MUST use a tool: an answer "from memory" is thrown away once.
+                    # The same holds for questions about the rules of student work (search_knowledge).
+                    job_question = looks_like_job_request(user_text)
+                    knowledge_question = (looks_like_knowledge_request(user_text)
+                                          and any(s["function"]["name"] == "search_knowledge" for s in active))
                     if (use_tools and final_text and not tool_nudged and tool_runs == 0
-                            and looks_like_job_request(user_text)):
+                            and (job_question or knowledge_question)):
                         tool_nudged = True
                         yield {"type": "retract", "reason": "The model answered without searching."}
                         asked = {"role": "assistant", "content": final_text}
-                        fix = {"role": "user", "content": "STOP: you answered without using a tool. Questions about "
-                               "vacancies, CVs, letters or applications MUST use the tools. Call the right tool now "
-                               "(for a vacancy search: search_jobs) and answer ONLY from its results."}
+                        if knowledge_question and job_question:           # could be either: name both tools
+                            order = ("STOP: you answered without using a tool. Call the right tool now: search_jobs to "
+                                     "find vacancies, search_knowledge for rules and advice about student work. "
+                                     "Answer ONLY from the tool results.")
+                        elif knowledge_question:
+                            order = ("STOP: you answered without using a tool. Questions about student work rules, "
+                                     "contracts, flexi-jobs, internships, permits, CVs, letters or interviews MUST be "
+                                     "answered from the knowledge files. Call search_knowledge now and answer ONLY "
+                                     "from the passages it returns.")
+                        else:
+                            order = ("STOP: you answered without using a tool. Questions about vacancies, CVs, letters "
+                                     "or applications MUST use the tools. Call the right tool now (for a vacancy "
+                                     "search: search_jobs) and answer ONLY from its results.")
+                        fix = {"role": "user", "content": order}
                         messages += [asked, fix]
                         synthetic += [asked, fix]
+                        continue
+                    # The model was told once and STILL answered a rules question from memory (small models do this,
+                    # and then invent numbers). Then the app looks it up itself: the passages go to the model like
+                    # a normal tool result, and the model only has to put them into words.
+                    if (use_tools and final_text and tool_nudged and tool_runs == 0 and knowledge_question
+                            and not forced_lookup):
+                        forced_lookup = True
+                        yield {"type": "retract", "reason": "The model did not look it up; the app searched the knowledge files."}
+                        args = {"query": user_text}
+                        yield {"type": "tool_call", "name": "search_knowledge", "arguments": args}
+                        t0 = time.perf_counter()
+                        result = call_tool("search_knowledge", args)
+                        tool_runs += 1
+                        yield {"type": "tool_result", "name": "search_knowledge", "ok": result["ok"],
+                               "error": result["error"], "duration_ms": round((time.perf_counter() - t0) * 1000),
+                               "data": result["data"]}
+                        messages.append({"role": "assistant", "content": "", "tool_calls": [
+                            {"function": {"name": "search_knowledge", "arguments": args}}]})
+                        messages.append({"role": "tool", "tool_name": "search_knowledge", "content": _compact(result)})
                         continue
                     if not final_text and not nudged:           # empty answer: ask once more
                         nudged = True

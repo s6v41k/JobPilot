@@ -26,7 +26,7 @@ test details in [testing.md](testing.md).
 | 13b | Demo mode: prepare data, record/replay real runs, demo script | done |
 | 14 | Agent teams: one model per job, runtime switching | done |
 | 15 | Benchmark (two stages) and model selection | done (final model: qwen2.5:7b); manual letter scores by the team still open |
-| 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | |
+| 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | done |
 | 17 | Map and watchlist | |
 | 18 | README, final docs, polish | |
 
@@ -382,3 +382,27 @@ The three Qwen models are within noise; we chose by failure type (stability, hon
 4. A background command that ended with a failing `tail` looked like a failed benchmark; the benchmark itself kept running. (Check the process, not only the exit code of the wrapper.)
 
 **Run:** `python -m eval.benchmark deep`, `python -m eval.benchmark cv`, `python -m eval.benchmark letters`, then `python -m eval.report`. Letters are scored by hand with `docs/letter_rubric.md` (`eval/results/letters_for_review.md`).
+
+## Commit 16 - Memory (session notes) and the knowledge tool (RAG)
+**What:** two assignment extras (e: context, knowledge and memory of the agent).
+
+**1. Memory: session notes (`app/agent/memory.py`).** The agent keeps the last 6 turns word for word; older turns used to vanish, so "save the first one from the Brussels search" stopped working after a few questions.
+Now the facts of every forgotten turn are kept: the searches made, the vacancies shown (id, title, company, city) and what was saved to the tracker. They are added to the system prompt as "Earlier in this conversation".
+*Decision:* the summary is built by plain code from tool results, **not** by asking the model to summarise. A model call costs 20-60 s on this laptop, a model can invent details in a summary, and code can be tested exactly.
+Persistent memory already existed (profile in SQLite, injected into the prompt, tracker). `num_ctx` is explicit per role (`agents.yaml`); measured, see below.
+
+**2. RAG: `search_knowledge` (`app/rag/`, `app/tools/knowledge.py`, `knowledge/*.md`).** Five short knowledge files (student contract and the 650-hour limit, flexi-jobs, internships and non-EU students, motivation letters, interview and CV tips).
+Every file names its source and the date it was checked. A file is cut into passages (one `##` section each), passages and question become vectors (bge-m3, so a Dutch question finds an English passage), the closest passages win. Passage vectors are cached in SQLite (the `embeddings` table of `match_cv`).
+If the embedding model is missing, plain word overlap takes over, so the tool still answers. Nothing relevant found = the tool says so and the agent says "I do not know" and points to an official source.
+The facts come from a web search on 2026-11-30 (student.be, DLA Piper, Securex, Flemish and Brussels government pages). **The numbers in a secondary source were hedged** ("confirm on the official site"); where sources disagreed (non-EU internship rules) the file says so instead of choosing one.
+
+**3. The tool-first guard now covers rules questions** (`looks_like_knowledge_request`): an answer from memory is thrown away once; if the model still does not look it up, **the app searches the knowledge files itself** and the model only has to put the passages into words (found necessary in a live test, see below).
+
+**Files:** `app/agent/memory.py`, `app/agent/agent.py` (notes, forced lookup), `app/agent/language.py`, `app/agent/prompts.py` (rule only shown when the tool is allowed), `app/rag/{ingest,retriever}.py`, `app/tools/knowledge.py`, `knowledge/*.md`, `agents.yaml` (team `lean_tools` knows the tool), `tests/test_memory_rag.py` (28 tests).
+
+**Surprises**
+1. **A live test caught what unit tests could not:** asked in Dutch "how many hours may I work as a student?", the real model answered "20 hours per week" (wrong) and named "Le Forem open data" as source, after being told to use the tool. Hence the forced lookup. After it the answer was correct (650 hours per calendar year, source named).
+2. A **live test also wrote into the real tracker and used 5 Adzuna calls** (4 -> 9 of 25 this month): the Flanders searches fall back to Adzuna because Le Forem covers Flanders thinly, and the test ran on the real database. The test application was deleted again; from now on live checks run on a **copy of the database with the Adzuna keys blank** (`DB_PATH=...`).
+3. bge-m3 gives high scores to everything (0.28-0.46 even for "weather in Brussels"), so the relevance limit had to be measured (0.55), not guessed.
+
+**Run:** `python -m pytest tests/test_memory_rag.py`; ask the agent "How many hours can a student work?" (tool trace shows `search_knowledge`).
