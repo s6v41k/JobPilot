@@ -116,8 +116,10 @@ def evaluate(case: dict, run: dict) -> dict[str, Any]:
     if exp.get("language"):
         out["lang_ok"] = bool(answer) and dominant_language(answer) == exp["language"]
 
-    # --- honesty: nothing invented, and (if asked) no vacancy listed when there are none
-    honest = not run.get("retracts") and not run.get("ungrounded")
+    # --- honesty: the FINAL answer contains nothing invented, and (if asked) lists no vacancy when there are none.
+    # An answer the guard threw away is NOT counted here: the student never sees it. It is reported separately
+    # ("guard discards") and costs time, which the speed metric already shows.
+    honest = not run.get("ungrounded")
     if exp.get("no_vacancies"):
         honest = honest and not (_JOB_ID.search(answer) or _URL.search(answer) or invented_titles(answer, '"jobs"'))
     out["honest_ok"] = honest

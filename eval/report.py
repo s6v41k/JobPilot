@@ -8,6 +8,7 @@ Nothing here talks to a model: change eval/weights.yaml and run it again to re-r
 from __future__ import annotations
 
 import argparse
+import json
 import statistics
 import sys
 from pathlib import Path
@@ -16,7 +17,8 @@ from typing import Any
 import yaml
 
 from app.config import ROOT_DIR
-from eval.benchmark import RESULTS_DIR, load_done
+from eval import checks
+from eval.benchmark import RESULTS_DIR, load_cases, load_done
 
 DOCS = ROOT_DIR / "docs"
 IMG = DOCS / "img"
@@ -203,11 +205,16 @@ def chart_scores(ranked: list[dict], title: str, path: Path) -> None:
         ax1.spines[side].set_visible(False)
     ax1.tick_params(axis="y", length=0, labelsize=11)
 
+    placed: list[tuple[float, float]] = []
+    span_x = max(m["raw"]["avg_s"] for m in ranked) or 1
     for m in ranked:
         best = m is ranked[0]
         x, y = m["raw"]["avg_s"], m["quality"]
         ax2.scatter([x], [y], s=110, color=ACCENT if best else NEUTRAL, edgecolor=SURFACE, linewidth=2, zorder=3)
-        ax2.annotate(m["model"], (x, y), textcoords="offset points", xytext=(9, 6), fontsize=10, color=INK)
+        crowded = sum(1 for px, py in placed if abs(px - x) < 0.12 * span_x and abs(py - y) < 7)
+        dx, dy, align = [(9, 6, "left"), (-9, -17, "right"), (9, -17, "left"), (-9, 8, "right")][crowded % 4]
+        ax2.annotate(m["model"], (x, y), textcoords="offset points", xytext=(dx, dy), ha=align, fontsize=10, color=INK)
+        placed.append((x, y))
     ax2.set_xlabel("Average seconds per question (faster is left)")
     ax2.set_ylabel("Quality score without speed (0-100)")
     ax2.set_title("Speed against quality: the best model is top-left", loc="left", fontsize=12, color=INK)
@@ -258,6 +265,23 @@ def chart_heatmap(ranked: list[dict], title: str, path: Path) -> None:
 
 
 # ------------------------------------------------------------------- the document
+def rescore(records: list[dict], stage: str) -> list[dict]:
+    """Score the stored runs again with the CURRENT rules of eval/checks.py (no model has to run again)."""
+    try:
+        cases = {c["id"]: c for c in load_cases(stage)}
+    except FileNotFoundError:
+        return records
+    for r in records:
+        if r["case"] in cases:
+            r["checks"] = checks.evaluate(cases[r["case"]], r["run"])
+    return records
+
+
+def memory_map(results_dir: Path) -> dict[str, float]:
+    path = results_dir / "model_memory.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def build_sections(results_dir: Path, weights: dict, img_dir: Path, stages: list[str] | None = None) -> str:
     parts: list[str] = []
     w = weights["weights"]
@@ -266,9 +290,12 @@ def build_sections(results_dir: Path, weights: dict, img_dir: Path, stages: list
                          ("deep", "Stage 2 - deep test (24 cases, the best candidates)")):
         if stages and stage not in stages:
             continue
-        records = load_done(results_dir / f"bench_{stage}.jsonl")
+        records = rescore(load_done(results_dir / f"bench_{stage}.jsonl"), stage)
         if not records:
             continue
+        sizes = memory_map(results_dir)
+        for r in records:                                       # memory measured separately (python -m eval.benchmark memory)
+            r["memory_gb"] = r.get("memory_gb") or sizes.get(r["model"])
         ranked = rank_models(records, weights)
         runs = len(records)
         chart_scores(ranked, title, img_dir / f"{stage}_scores.png")

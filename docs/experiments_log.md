@@ -222,6 +222,17 @@ Conclusions (honest ones):
 
 Known limit: a vacancy listed in plain text (no bold) without id/link/score can still slip through. The cards in the UI always show the *real* results next to the text, so a reader can compare.
 
+## 15. Benchmark stage 1 - screening (2026-11-27 to 11-30, 120 runs)
+
+See `docs/model_selection.md` for the full tables and charts. Observations worth keeping here:
+
+- **Speed vs reliability, third confirmation.** The fastest generator, `granite4:7b-a1b-h` (18.6 tokens/s, a mixture-of-experts with ~1B active parameters), completed **0 of 4 multi-step chains**;
+  `llama3.2:3b` (11.2 tokens/s) also 0. The three models that finish chains run at 4-6 tokens/s.
+- **Smaller is not worse here:** `qwen3:4b-instruct` (3.6 GB) scored as well as `qwen2.5:7b` (5.1 GB) and `qwen3:8b` (6.2 GB), and uses the least memory of the three.
+- **Memory:** 2.7-6.2 GB per model (the embedding model needs 1.2 GB more). With the three best models together (14.9 GB) they would not fit; a team of two (e.g. 3.6 + 5.1 GB) does.
+- **Every top model first tries to answer the "astronaut" question from memory** (6 of 6 runs); the tool-first guard fixes it, at the cost of one extra model round.
+- **The laptop falling asleep** ruined one timing (142 827 s) and had to be removed: unattended long runs need the computer kept awake.
+
 ---
 
 ## Open questions

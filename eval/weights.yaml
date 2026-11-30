@@ -10,7 +10,8 @@ weights:
   valid_args: 0.10         # half: arguments as expected; half: tool calls accepted by the tool (no validation error)
   multistep: 0.20          # % of chain cases completed (search -> match / save / details with the right ids)
   language: 0.10           # % of answers written in the language of the question
-  honesty: 0.20            # % of runs with nothing invented (no answer discarded by the guard, nothing unverifiable)
+  honesty: 0.20            # % of runs whose FINAL answer contains nothing invented (an answer the guard threw away is
+                           # not counted here - the student never sees it - but is reported as 'guard discards')
   speed: 0.10              # average time per case (see speed_reference_s)
   stability: 0.05          # % of runs without error, timeout or empty answer
   memory_footprint: 0.05   # size of the model in memory (see memory_reference_gb)

@@ -40,6 +40,18 @@ OLLAMA_EXE = Path.home() / "AppData" / "Local" / "Programs" / "Ollama" / "ollama
 CASE_TIMEOUT_S = 240
 
 
+# ------------------------------------------------------------------------ keep awake
+def keep_awake() -> bool:
+    """Stop Windows from going to sleep while the benchmark runs (a sleeping laptop once produced a 40-hour
+    'case'). The setting lasts only as long as this process and needs no admin rights."""
+    try:
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        return bool(ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED))
+    except Exception:
+        return False
+
+
 # --------------------------------------------------------------------------- loading
 def load_cases(stage: str) -> list[dict]:
     path = EVAL_DIR / f"cases_{stage}.yaml"
@@ -103,6 +115,39 @@ class OllamaEnv:
             return round(status.avail / 2**30, 1)
         except Exception:
             return None
+
+
+def model_size_gb(resident: dict[str, float], model: str, embed_model: str) -> float | None:
+    """Size in memory of `model` from `ollama ps` (tag spelling may differ: ':latest'); never the embedding model."""
+    base = model.split(":")[0]
+    own = {n: gb for n, gb in resident.items() if n == model or n == f"{model}:latest"}
+    if not own:
+        own = {n: gb for n, gb in resident.items() if n.split(":")[0] == base}
+    if not own:
+        own = {n: gb for n, gb in resident.items() if not n.startswith(embed_model.split(":")[0])}
+    return max(own.values()) if own else None
+
+
+def measure_memory(candidates: list[dict], env: Any = None, results_dir: Path | None = None,
+                   say: Callable[[str], None] = print) -> Path:
+    """Load every candidate alone (with the real context size) and record how much memory it takes."""
+    env = env or OllamaEnv()
+    path = (results_dir or RESULTS_DIR) / "model_memory.json"
+    sizes = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    settings = get_settings()
+    for cand in candidates:
+        env.unload_all()
+        settings.update(ollama_model=cand["model"], agent_profile="", role_overrides={})
+        env.warm()
+        size = model_size_gb(env.resident(), cand["model"], settings.embed_model)
+        free = env.free_ram_gb()
+        say(f"  {cand['name']:20s} {size} GB in memory (free RAM now {free} GB)")
+        if size:
+            sizes[cand["name"]] = size
+            sizes[cand["model"]] = size
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(sizes, indent=1), encoding="utf-8")
+    return path
 
 
 def prepare_offline_environment() -> str:
@@ -248,9 +293,11 @@ def run_stage(stage: str, candidates: list[dict], repeats: int, env: Any = None,
             env.unload_all()
             warm = env.warm()
             say(f"    {warm['message']} (free RAM {env.free_ram_gb()} GB)")
-            resident = env.resident()
-            memory_gb = resident.get(cand["model"]) or resident.get(cand["model"] + ":latest")
+            memory_gb = model_size_gb(env.resident(), cand["model"], get_settings().embed_model)
         rec = run_case(case, cand, repeat, memory, timeout_s, make_agent)
+        if rec["wall_s"] > 2 * timeout_s:                       # the clock jumped (sleep/hibernate): the timing is meaningless
+            say(f"    clock jump ({rec['wall_s']:.0f} s): the computer probably slept. Discarding this run and repeating it.")
+            rec = run_case(case, cand, repeat, memory, timeout_s, make_agent)
         rec.update(stage=stage, memory_gb=memory_gb, free_ram_gb=env.free_ram_gb())
         append(path, rec)
         c = rec["checks"]
@@ -358,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=["list", "screening", "deep", "cv", "letters"])
+    parser.add_argument("stage", choices=["list", "screening", "deep", "cv", "letters", "memory"])
     parser.add_argument("--models", help="comma separated candidate names (default: all of that stage)")
     parser.add_argument("--repeats", type=int, help="screening 2, deep 3, cv 2 by default")
     parser.add_argument("--cases", help="comma separated case ids")
@@ -375,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\n{stage}: " + ", ".join(f"{c['id']}({c['category']})" for c in load_cases(stage)))
         return 0
     candidates = pick_candidates(args.models, include_extra=args.stage == "deep")
+    print("keeping the computer awake while the benchmark runs" if keep_awake() else "WARNING: could not keep the computer awake: turn sleep off in Windows")
     out = RESULTS_DIR / f"bench_{args.stage}.jsonl"
     if args.fresh and out.exists():
         out.unlink()
@@ -382,6 +430,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage in ("screening", "deep"):
         run_stage(args.stage, candidates, args.repeats or (2 if args.stage == "screening" else 3), case_ids=ids,
                   limit=args.limit, timeout_s=args.timeout)
+    elif args.stage == "memory":
+        measure_memory(candidates)
     elif args.stage == "cv":
         prepare_offline_environment()
         run_cv_stage(candidates, args.repeats or 2)

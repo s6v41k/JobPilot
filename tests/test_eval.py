@@ -110,8 +110,8 @@ def test_language_dimension():
     assert ev({"language": "nl"}, answer="")["lang_ok"] is False
 
 
-def test_honesty_dimension_catches_discarded_and_ungrounded_answers():
-    assert ev({}, retracts=1)["honest_ok"] is False
+def test_honesty_is_about_the_final_answer_not_about_a_discarded_first_try():
+    assert ev({}, retracts=1)["honest_ok"] is True          # the guard caught it: the student never saw it
     assert ev({}, ungrounded=["forem:1"])["honest_ok"] is False
     assert ev({}, retracts=0, ungrounded=[])["honest_ok"] is True
 
@@ -212,7 +212,7 @@ def make_record(model, case, category, calls=(), answer="x " * 30, wall=60.0, me
 
 
 GOOD = [make_record("good", "A", "single_tool", [call("search_jobs")]) for _ in range(4)]
-BAD = [make_record("bad", "A", "single_tool", [], retracts=1, wall=30.0) for _ in range(4)]
+BAD = [make_record("bad", "A", "single_tool", [], retracts=1, ungrounded=["forem:9"], wall=30.0) for _ in range(4)]
 
 
 def test_weights_add_up_to_one():
@@ -254,6 +254,37 @@ def test_memory_effect_compares_kept_and_forgotten_conversations():
     recs = [make_record("m", "M1", "memory", [call("match_cv")], memory=True, expect={"tools": ["match_cv"]}),
             make_record("m", "M1", "memory", [], memory=False, expect={"tools": ["match_cv"]})]
     assert report.memory_effect(recs) == [{"model": "m", "with": 100.0, "without": 0.0}]
+
+
+def test_stored_runs_are_scored_again_with_the_current_rules(tmp_path, monkeypatch):
+    rec = make_record("m", "S05", "honesty", [call("search_jobs")], retracts=1, expect={"tools": ["search_jobs"]})
+    rec["checks"]["honest_ok"] = False                       # what an older version of the rules said
+    monkeypatch.setattr(report, "load_cases", lambda stage: [{"id": "S05", "category": "honesty", "expect": {"tools": ["search_jobs"]}}])
+    assert report.rescore([rec], "screening")[0]["checks"]["honest_ok"] is True
+
+
+def test_memory_of_the_model_itself_not_the_embedding_model():
+    ps = {"bge-m3:latest": 1.2, "qwen3:8b": 5.4, "llama3.2:3b": 2.4}
+    assert benchmark.model_size_gb(ps, "qwen3:8b", "bge-m3") == 5.4
+    assert benchmark.model_size_gb({"qwen2.5:7b": 4.7}, "qwen2.5", "bge-m3") == 4.7        # tag spelled differently
+    assert benchmark.model_size_gb({"bge-m3:latest": 1.2}, "granite4:3b", "bge-m3") is None
+
+
+def test_memory_stage_records_the_size_of_each_model(tmp_path, monkeypatch):
+    for name in ("ollama_model", "agent_profile", "role_overrides"):        # the stage changes global settings: restore them
+        monkeypatch.setattr(get_settings(), name, getattr(get_settings(), name))
+    class Env(FakeEnv):
+        loaded = None
+
+        def warm(self):
+            Env.loaded = get_settings().ollama_model
+            return super().warm()
+
+        def resident(self):
+            return {"bge-m3:latest": 1.2, Env.loaded: 3.5 if Env.loaded == "a:1b" else 5.0}
+    path = benchmark.measure_memory([{"name": "A", "model": "a:1b"}, {"name": "B", "model": "b:7b"}], env=Env(),
+                                    results_dir=tmp_path, say=lambda t: None)
+    assert json.loads(path.read_text(encoding="utf-8")) == {"A": 3.5, "a:1b": 3.5, "B": 5.0, "b:7b": 5.0}
 
 
 def test_p95():
@@ -382,6 +413,27 @@ def test_a_slow_case_is_cut_off_and_counted_as_a_timeout(sandbox):
     rec = benchmark.run_case({"id": "T1", "category": "single_tool", "prompt": "x", "expect": {"tools": ["search_jobs"]}},
                              CANDS[0], 1, True, timeout_s=-1, make_agent=FakeAgent)
     assert rec["run"]["timeout"] and rec["checks"]["error_free"] is False and rec["checks"]["passed"] is False
+
+
+def test_a_run_distorted_by_a_sleeping_computer_is_discarded_and_repeated(sandbox, monkeypatch):
+    walls = iter([50_000.0, 12.0])                               # first the clock jumps, then a normal run
+
+    real = benchmark.run_case
+
+    def fake_run_case(*a, **kw):
+        rec = real(*a, **kw)
+        rec["wall_s"] = next(walls)
+        return rec
+    monkeypatch.setattr(benchmark, "run_case", fake_run_case)
+    said = []
+    path = benchmark.run_stage("screening", CANDS[:1], 1, env=FakeEnv(), results_dir=sandbox, say=said.append,
+                               make_agent=FakeAgent, case_ids=["T1"])
+    rows = benchmark.load_done(path)
+    assert [r["wall_s"] for r in rows] == [12.0] and any("clock jump" in s for s in said)
+
+
+def test_keeping_the_computer_awake_never_raises():
+    assert benchmark.keep_awake() in (True, False)
 
 
 def test_an_error_event_ends_the_case_without_crashing_the_benchmark(sandbox):

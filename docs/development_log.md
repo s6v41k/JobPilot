@@ -19,13 +19,13 @@ test details in [testing.md](testing.md).
 | 8 | `get_job_details`, `match_cv` | done |
 | 9 | Cover letters, application tracker | done |
 | 10 | FastAPI: REST + streaming chat | done |
-| 10b | Local copy of the Forem dataset (daily quota problem) | done - **live download still to be verified** |
+| 10b | Local copy of the Forem dataset (daily quota problem) | done, live download verified 29 Nov |
 | 11 | Web UI: Chat with tool trace | done |
 | 12 | Web UI: Jobs, Tracker, Profile - **MVP (target 10 Dec)** | done (27 Nov) |
 | 13 | Pre-flight check and model warm-up | done |
 | 13b | Demo mode: prepare data, record/replay real runs, demo script | done |
 | 14 | Agent teams: one model per job, runtime switching | done |
-| 15 | Benchmark (two stages) and model selection | machinery done; measurements next |
+| 15 | Benchmark (two stages) and model selection | machinery + stage 1 done; stage 2 running |
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | |
 | 17 | Map and watchlist | |
 | 18 | README, final docs, polish | |
@@ -161,10 +161,9 @@ also faster (about 150 ms over 25 000 offers, measured), works offline during th
 **Run:** `.venv\Scripts\python -m app.providers.forem_mirror` (download now), or just start the server. `/api/health` shows
 `vacancies: {offers, age_hours}`; `POST /api/refresh` triggers a download.
 **Test:** `tests/test_mirror.py` (22 tests) uses the **real** 108-offer snapshot as the "downloaded dataset".
-**To verify live (not possible on the day of writing - the portal quota was exhausted until 00:00 UTC):**
-1. run `python -m app.providers.forem_mirror` and check it prints about 24 000 offers (the export format is assumed to be a JSON list of records);
-2. check the file size of `data/jobpilot.db` (expected ~35 MB) and a search through `/api/jobs`.
-If the export format differs, only `refresh()` needs adjusting; the search side is already tested.
+**Verified live on 2026-11-29 (the portal quota had reset):** `python -m app.providers.forem_mirror` downloaded **24 834 offers in one request**; a search over the full list takes 65-75 ms
+(student jobs in Brussels, internships in Antwerp and student jobs in Liege all returned results). Flanders is covered thinly by this source: "waiter in Leuven" and "cashier in Gent" found nothing
+(a real limit of the open data; the aggregator then falls back to Adzuna).
 
 ## Commit 11 - Web UI: the Chat tab (this commit)
 **What:** `web/` - Vue 3 without a build step. Dark theme, yellow accent, English UI.
@@ -330,3 +329,29 @@ scoring from *events*, not from reading answers.
 **Test:** `tests/test_eval.py` (65 tests): every scoring rule, the weighted score, the report and charts (real PNGs), the runner with a fake agent (resume, memory modes, timeout, errors, no-CV case), the cv and letter stages, and a validity check of the case files.
 **Also in this commit:** `matplotlib` added to `requirements.txt` (for the PNG charts the brief asks for); `get_job_details` can now load a Le Forem id from the local list even if this session never searched for it;
 `dominant_language()` for scoring the language of answers.
+
+## Commit 15b - Benchmark stage 1 (screening) results
+**What:** the screening stage was run for real: 6 candidates x 10 cases x 2 repeats = **120 runs**, real Le Forem snapshot, fictional CV, one model in memory at a time, models warmed first.
+Results: `eval/results/bench_screening.jsonl` (every run with its tool calls, answer and scores), `eval/results/model_memory.json`, `docs/model_selection.md`, charts in `docs/img/`.
+
+| # | Model | Score | Right tools | Multi-step | Language | Avg s | GB |
+|---|---|---|---|---|---|---|---|
+| 1 | `qwen3:4b-instruct` | **98.5** | 100 | 100 | 100 | 44 | 3.6 |
+| 2 | `qwen2.5:7b` | **97.9** | 100 | 100 | 100 | 40 | 5.1 |
+| 3 | `qwen3:8b` | **96.0** | 100 | 100 | 100 (but 1 of 3 language cases failed) | 63 | 6.2 |
+| 4 | `granite4:3b` | 75.6 | 89 | 50 | 56 | 105 | 2.7 |
+| 5 | `llama3.2:3b` | 68.6 | 83 | **0** | 89 | 47 | 2.9 |
+| 6 | `granite4:7b-a1b-h` | 68.3 | 89 | **0** | 72 | 79 | 4.2 |
+
+The top three are **within noise of each other** (98.5 / 97.9 / 96.0 with 20 runs each); the bottom three are clearly out: none of them completes a multi-step chain reliably.
+`granite4:7b-a1b-h` is the *fastest* generator (18.6 tokens/s, 3x the others) but its answers are not good enough - speed alone does not win. The top three go to stage 2.
+
+**Three things that went wrong while doing this, and what we learned**
+1. **The laptop fell asleep during the run** (once for two days): one case was recorded as 142 827 s. Fixes: the runner now keeps Windows awake while it runs, and a run whose time is more than twice the limit is discarded and repeated.
+   (For the demo this is a real risk too: *turn sleep off* - already in the checklist of `demo_script.md`.)
+2. **My own honesty metric was wrong.** It counted an answer the guard had thrown away as dishonest. All six final answers to "is there a job as an astronaut?" were honest; the models had first tried to answer from memory,
+   the guard discarded that and they then searched. The student never sees such an answer. Honesty is now judged on the **final answer**; the number of discards is shown in its own column ("Guard discards").
+   Because the report re-scores the stored runs, no model had to run again.
+3. **Memory was not recorded** for most runs (a name mismatch in `ollama ps`); a separate `python -m eval.benchmark memory` stage now measures each model alone.
+
+**Run:** `python -m eval.benchmark screening` (resumable), `python -m eval.benchmark memory`, `python -m eval.report`.
