@@ -280,8 +280,8 @@ def forem_mirror_state(conn: sqlite3.Connection) -> dict[str, Any] | None:
 
 def forem_search(conn: sqlite3.Connection, today: str, keywords: str = "", places: list[str] | None = None,
                  nuts: str | None = None, job_type: str | None = None, language: str | None = None,
-                 limit: int = 20) -> list[dict[str, Any]]:
-    """Search the local copy. Words must START a word of the title/occupation (so 'serveur' finds 'serveurs')."""
+                 limit: int = 20, cap: int = 200) -> list[dict[str, Any]]:
+    """Search the local copy (at most `cap` rows; only the map asks for more than the default 200). Words must START a word of the title/occupation (so 'serveur' finds 'serveurs')."""
     sql, args = "SELECT raw FROM forem_offers WHERE ends >= ?", [today]
     for word in _words(keywords):
         sql += " AND haystack LIKE ?"
@@ -305,7 +305,7 @@ def forem_search(conn: sqlite3.Connection, today: str, keywords: str = "", place
         sql += " AND langs LIKE ?"
         args.append(f"%{language.upper()}%")
     sql += " ORDER BY starts DESC LIMIT ?"
-    args.append(max(1, min(int(limit), 200)))
+    args.append(max(1, min(int(limit), cap)))
     return [json.loads(r["raw"]) for r in conn.execute(sql, args).fetchall()]
 
 

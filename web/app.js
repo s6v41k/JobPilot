@@ -13,7 +13,7 @@ const app = createApp({
   setup() {
     // ------------------------------------------------------------------ state
     const tabs = [
-      { id: "chat", label: "Chat" }, { id: "jobs", label: "Jobs" },
+      { id: "chat", label: "Chat" }, { id: "jobs", label: "Jobs" }, { id: "map", label: "Map" },
       { id: "tracker", label: "Tracker" }, { id: "profile", label: "Profile" },
     ];
     const tab = ref("chat");
@@ -312,6 +312,7 @@ const app = createApp({
 // the building blocks defined in components.js and tab-*.js
 app.component("job-card", JPUI.JobCard);
 app.component("jobs-tab", JPUI.JobsTab);
+app.component("map-tab", JPUI.MapTab);
 app.component("tracker-tab", JPUI.TrackerTab);
 app.component("profile-tab", JPUI.ProfileTab);
 app.mount("#app");

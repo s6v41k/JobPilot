@@ -28,7 +28,7 @@ from app.config import ROOT_DIR, get_settings
 from app.cv import CVError, read_cv
 from app.llm import LLMError
 from app.matching import match_jobs
-from app import demo, preflight, warmup
+from app import demo, mapdata, preflight, warmup, watchlist
 from app.agent import roles
 from app.providers import forem_mirror
 from app.providers.aggregator import search_all
@@ -393,6 +393,61 @@ def model_info() -> dict:
     s = get_settings()
     return {"model": s.ollama_model, "embed_model": s.embed_model, "num_ctx": s.num_ctx, "think": s.think,
             "installed": installed_models()}
+
+
+# ----------------------------------------------------------------------- map
+@app.get("/api/map")
+def map_data(
+    keywords: str = Query("", max_length=100),
+    job_type: Literal["student", "part-time", "internship", "full-time"] | None = None,
+    region: Literal["flanders", "wallonia", "brussels"] | None = None,
+    city: str | None = Query(None, max_length=60),
+    language: Literal["nl", "fr", "en"] | None = None,
+    limit: int = Query(300, ge=1, le=mapdata.MAX_POINTS),
+) -> dict:
+    """Vacancies with a position, for the Map tab. Only data on this computer: no live call, no Adzuna call."""
+    query = JobQuery(keywords=keywords, job_type=job_type, region=region, city=city or None, language=language)
+    return mapdata.map_points(query, limit=limit)
+
+
+# ------------------------------------------------------------------ watchlist
+class NewSearch(BaseModel):
+    keywords: str = Field("", max_length=100)
+    job_type: Literal["student", "part-time", "internship", "full-time"] | None = None
+    region: Literal["flanders", "wallonia", "brussels"] | None = None
+    city: str | None = Field(None, max_length=60)
+    language: Literal["nl", "fr", "en"] | None = None
+    name: str | None = Field(None, max_length=80)
+
+
+@app.get("/api/searches")
+def saved_searches() -> dict:
+    searches = watchlist.list_searches()
+    return {"count": len(searches), "searches": searches}
+
+
+@app.post("/api/searches")
+def add_search(item: NewSearch) -> dict:
+    result = call_tool("save_search", item.model_dump())
+    if not result["ok"]:
+        raise HTTPException(400, result["error"])
+    return result["data"]
+
+
+@app.post("/api/searches/check")
+def check_searches(search_id: int | None = Query(None, ge=1)) -> dict:
+    """Look for vacancies not reported before (all saved searches, or one)."""
+    result = call_tool("check_new_jobs", {"search_id": search_id})
+    if not result["ok"]:
+        raise HTTPException(404, result["error"])
+    return result["data"]
+
+
+@app.delete("/api/searches/{search_id}")
+def remove_search(search_id: int) -> dict:
+    if not watchlist.delete_search(search_id):
+        raise HTTPException(404, f"There is no saved search with id {search_id}.")
+    return {"deleted": search_id}
 
 
 @app.get("/api/model")

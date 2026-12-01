@@ -138,5 +138,5 @@ def call_tool(name: str, arguments: Any = None) -> dict:
 
 # Importing the modules registers their tools (keep at the bottom: they import `tool`).
 from app.tools import (  # noqa: E402,F401
-    applications, cover_letter, job_details, knowledge, match_cv, profile_tools, search_jobs,
+    applications, cover_letter, job_details, knowledge, match_cv, profile_tools, search_jobs, watchlist_tools,
 )

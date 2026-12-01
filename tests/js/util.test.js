@@ -98,3 +98,11 @@ test("tool result summaries", () => {
   assert.strictEqual(JP.summarizeResult("x", false, null, "boom"), "boom");
   assert.strictEqual(JP.summarizeResult("draft_cover_letter", true, { letter: "x", word_count: 120, language: "nl" }, null), "letter of 120 words (nl)");
 });
+
+test("summaries of the knowledge, watchlist and map tools", () => {
+  assert.strictEqual(JP.summarizeResult("search_knowledge", true, { passages: [{}, {}] }, null), "2 passages from the knowledge files");
+  assert.strictEqual(JP.summarizeResult("search_knowledge", true, { passages: [] }, null), "nothing found in the knowledge files");
+  assert.strictEqual(JP.summarizeResult("save_search", true, { saved_search: { name: "barista, Gent" } }, null), "search saved: barista, Gent");
+  assert.strictEqual(JP.summarizeResult("check_new_jobs", true, { count: 1, jobs: [{}], searches: [{}] }, null), "1 new vacancy in 1 saved search");
+  assert.strictEqual(JP.summarizeResult("check_new_jobs", true, { count: 0, jobs: [], searches: [{}, {}] }, null), "0 new vacancies in 2 saved searches");
+});

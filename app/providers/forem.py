@@ -96,14 +96,14 @@ class ForemProvider(JobProvider):
             return self.search_local(query)
         return self.search_live(query)
 
-    def search_local(self, query: JobQuery) -> list[Job]:
+    def search_local(self, query: JobQuery, cap: int = 200) -> list[Job]:
         """Same filters as the live query, but answered from the SQLite copy."""
         with db.connect(self._db_path) as conn:
             raw = db.forem_search(
                 conn, today=(self._today or date.today()).isoformat(), keywords=query.keywords,
                 places=city_variants(query.city) if query.city else None,
                 nuts=_NUTS[query.region] if query.region else None,
-                job_type=query.job_type, language=query.language, limit=query.limit * 2)
+                job_type=query.job_type, language=query.language, limit=query.limit * 2, cap=cap)
         jobs = self.parse({"results": raw})
         return [j for j in jobs if matches(j, query)][: query.limit]
 

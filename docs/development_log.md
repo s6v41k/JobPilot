@@ -27,7 +27,7 @@ test details in [testing.md](testing.md).
 | 14 | Agent teams: one model per job, runtime switching | done |
 | 15 | Benchmark (two stages) and model selection | done (final model: qwen2.5:7b); manual letter scores by the team still open |
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | done |
-| 17 | Map and watchlist | |
+| 17 | Map and watchlist | done |
 | 18 | README, final docs, polish | |
 
 ## Architecture at a glance
@@ -406,3 +406,29 @@ The facts come from a web search on 2026-11-30 (student.be, DLA Piper, Securex, 
 3. bge-m3 gives high scores to everything (0.28-0.46 even for "weather in Brussels"), so the relevance limit had to be measured (0.55), not guessed.
 
 **Run:** `python -m pytest tests/test_memory_rag.py`; ask the agent "How many hours can a student work?" (tool trace shows `search_knowledge`).
+
+## Commit 17 - Map and watchlist
+**What:** two "could have" features, both without the LLM in the loop (they work when Ollama is down).
+
+**Map tab** (`web/tab-map.js`, `app/mapdata.py`, `GET /api/map`). Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 are stored in `web/vendor/leaflet/` (BSD-2 / MIT licences next to them): no CDN, same rule as Vue.
+Vacancies are drawn as yellow pins, close ones are grouped into numbered clusters; a click opens title, company, city and a link to the ad. Filters: keywords, type, region, city.
+The pins come from data **already on this computer**: the local Le Forem copy (it has coordinates) plus vacancies saved by earlier searches (this is where the Flemish Adzuna vacancies are). The map never calls a live source and never spends an Adzuna call.
+Coordinates outside a rectangle around Belgium are ignored (a wrong "0,0" must not put a pin in the sea); vacancies without a position are counted ("2 without a position"), not hidden silently.
+The map background (OpenStreetMap tiles, dark filter) needs internet; without it the pins still work and a yellow note says so. Measured on the real copy: 300 pins in 0.3 s, 500 pins in 0.4 s.
+
+**Watchlist** (`app/watchlist.py`, tools `save_search` and `check_new_jobs`, `GET/POST/DELETE /api/searches`, `POST /api/searches/check`, panel in the Jobs tab `web/tab-watchlist.js`).
+Saving a search marks the vacancies that exist now as "seen"; a check reports only vacancies not reported before and marks them seen (the tables `searches` and `seen_jobs` already existed since commit 2).
+**Checks never use Adzuna** (`search_all(..., allow_adzuna=False)`): a watchlist check is a routine action, it must not eat the 25 calls of the month. There are **no automatic alerts**: the student presses Check or asks the chat "anything new?" (the chat says so too).
+Limits: 20 saved searches, 50 vacancies looked at per search, the same filters are not saved twice.
+
+**Other changes:** `db.forem_search` got a `cap` parameter (normal searches keep the 200-row limit, only the map asks for more); `search_all` got `allow_adzuna`; the trace line of the tools `search_knowledge`, `save_search`, `check_new_jobs` is readable ("2 passages from the knowledge files", "1 new vacancy in 1 saved search"); prompt rule for the two new tools (only shown when the agent may use them); `lean_tools` team knows them.
+
+**Tests:** `tests/test_watchlist_map.py` (14 tests: seen/new logic, no Adzuna, limits, tools, API, map data from the saved vacancies and from the real Le Forem snapshot, bad coordinates), 1 new JS test, 13 new browser checks (Leaflet loaded, map drawn and as wide as its box, pins, empty result, watch / check / delete).
+
+**Surprises**
+1. **The map was too narrow** (it was drawn at the width of its first content): `.page` is a flex column and the box shrank to its content. A browser check "the map fills its box" found it; unit tests could not.
+2. The local Le Forem search had a hidden limit of 200 rows: the map of "all of Belgium" showed only the 200 newest offers. Now `cap` lets the map ask for up to 1000 rows.
+3. An older UI check ("Tracker: an empty board explains what to do") broke because the new watchlist panel also has a `.hint` element: that check now looks at the whole page text.
+4. Live test with the real model (`qwen2.5:7b`, database copy, Adzuna keys blank): "Keep an eye on student jobs in Brussels" -> `save_search`; "Is there anything new?" -> `check_new_jobs`, correct answer. The first answer said "you will be notified", which promised alerts that do not exist: the tool message now says so and the UI hint was rewritten.
+
+**Run:** open the Map tab; Jobs tab -> Watchlist -> "Watch this search" / "Check"; `python -m uitest.smoke`.

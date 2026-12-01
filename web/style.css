@@ -270,3 +270,22 @@ table.roles select { width: 100%; }
 .teamdesc { flex: 1 1 260px; align-self: center; }
 .warn-text { color: var(--warn); }
 .panel h4 { margin: 1rem 0 .1rem; font-size: .95rem; }
+
+/* ======================================================= Map tab and watchlist */
+.maptab .col.wide { width: 100%; }          /* .page is a flex column: without this the box shrinks to its content */
+.mapbox { height: calc(100vh - 17rem); min-height: 360px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel-2); }
+.mapbox .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) grayscale(.35); }   /* dark map background */
+.mapbox .leaflet-popup-content-wrapper, .mapbox .leaflet-popup-tip { background: var(--panel); color: var(--text); }
+.mapbox .leaflet-popup-content a { color: var(--accent); }
+.mapbox .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.mapbox .leaflet-control-attribution { background: rgba(15, 16, 20, .75); color: var(--muted); }
+.mapbox .leaflet-control-attribution a { color: var(--muted); }
+.mapbox .leaflet-bar a { background: var(--panel); color: var(--text); border-color: var(--line); }
+.mapbox .marker-cluster-small, .mapbox .marker-cluster-medium, .mapbox .marker-cluster-large { background-color: rgba(245, 197, 24, .35); }
+.mapbox .marker-cluster-small div, .mapbox .marker-cluster-medium div, .mapbox .marker-cluster-large div { background-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+.watch { margin-bottom: 1rem; }
+.watch summary { cursor: pointer; font-weight: 600; }
+.watch .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0; }
+.saved-searches { list-style: none; margin: .6rem 0; padding: 0; display: grid; gap: .4rem; }
+.saved-searches li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: center; background: var(--panel-2); border-radius: 8px; padding: .45rem .65rem; }

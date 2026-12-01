@@ -33,7 +33,7 @@ from eval.run_scenario import sample_profile                        # noqa: E402
 MODE = sys.argv[2] if len(sys.argv) > 2 else "normal"
 
 
-def fake_search(query):
+def fake_search(query, **kwargs):
     """Real vacancies from the saved snapshot, stored like the real aggregator does."""
     jobs = SnapshotProvider().search(query)
     with db.connect() as conn:
@@ -108,6 +108,7 @@ def prepare() -> None:
     import app.tools.search_jobs as search_tool
     search_tool.search_all = fake_search
     main.search_all = fake_search
+    main.watchlist.search_all = fake_search
     TOOLS["draft_cover_letter"].func = scripted_letter           # a real letter needs the slow LLM
     main._agent = Agent(client=ScriptedOllama())
     main.installed_models = (lambda: None) if MODE == "down" else (

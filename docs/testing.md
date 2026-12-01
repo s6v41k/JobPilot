@@ -13,7 +13,7 @@ Two kinds of tests, with different purposes.
 
 ## Automated tests
 
-Run all: `.venv\Scripts\python -m pytest` (445 tests at the time of writing, plus 13 JavaScript tests).
+Run all: `.venv\Scripts\python -m pytest` (459 tests at the time of writing, plus 14 JavaScript tests).
 Rule: a commit is made only when this prints **no failures**.
 
 | File | Tests | What it protects |
@@ -32,6 +32,7 @@ Rule: a commit is made only when this prints **no failures**.
 | `test_warmup_preflight.py` | 20 | model warm-up (state, failures never raise, no double warm-up) and the pre-flight report (Ollama down, missing model, no tool support, crashing check, exit codes) |
 | `test_eval.py` | 65 | the benchmark: scoring rules, weighted score, report + charts, runner with a fake agent (resume, memory modes, timeout), cv and letter stages, case files |
 | `test_memory_rag.py` | 28 | session notes (rolling summary), knowledge chunks, retrieval with a fake embedding model and the word fallback, the `search_knowledge` tool, the tool-first guard and the forced lookup for rules questions |
+| `test_watchlist_map.py` | 14 | watchlist (seen / new, no Adzuna, limits), the tools `save_search` / `check_new_jobs`, the `/api/searches` and `/api/map` endpoints, map data from saved vacancies and the real Le Forem snapshot, bad coordinates |
 | `test_roles.py` | 26 | agent teams: agents.yaml loading, broken files, role resolution layers, each role really uses its model/tools, API (all-or-nothing changes) |
 | `test_demo.py` | 20 | demo mode: scenarios match the written script, recordings (save/load/safe ids), replay timing and label, vacancies stored for Save, API replay, prepare, offline environment |
 | `test_language.py` | 25 | language guess on short messages, the hidden reply-language hint, the 'must use a tool for vacancy questions' rule (once, cannot loop) |
@@ -62,7 +63,7 @@ Every experiment worth remembering is written down in [experiments_log.md](exper
 | Command | What it checks | Needs |
 |---|---|---|
 | `node --test tests/js/util.test.js` | the JavaScript helpers: HTML escaping, links, lists, SSE parsing, formatting | Node.js |
-| `python -m uitest.smoke` | a real headless Edge clicks through the whole UI (72 checks: chat, Jobs, Tracker, Profile incl. agent teams, system check, Demo panel and replay, phone, Ollama down), screenshots to `eval/results/ui/` | Microsoft Edge |
+| `python -m uitest.smoke` | a real headless Edge clicks through the whole UI (85 checks: chat, Jobs, Map and watchlist, Tracker, Profile incl. agent teams, system check, Demo panel and replay, phone, Ollama down), screenshots to `eval/results/ui/` | Microsoft Edge |
 
 `uitest/scripted_server.py` runs the real server, agent loop and tools with a *scripted model*, so a whole conversation takes seconds instead of minutes.
 Everything is real except the words the "model" says and the text of the cover letter.

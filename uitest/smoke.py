@@ -188,7 +188,7 @@ def tabs_flow(port: int) -> None:
         check(b.wait_for("document.querySelectorAll('.board .job').length === 1", timeout=20), "Tracker: Remove deletes the card")
         click(b, ".board .btn", "Remove")
         b.wait_for("document.querySelectorAll('.board .job').length === 0", timeout=20)
-        check("Nothing tracked yet" in text(b, ".hint"), "Tracker: an empty board explains what to do")
+        check("Nothing tracked yet" in (b.js("document.body.innerText") or ""), "Tracker: an empty board explains what to do")
 
         # -------------------------------------------------------------- Profile
         tab_button(b, "Profile")
@@ -246,6 +246,50 @@ def tabs_flow(port: int) -> None:
         b.pump(1.2)
         data = api("api/profile")
         check(data["profile"] is None and data["has_cv"] is False, "Profile: 'Delete my data' removes the CV and the profile")
+        check(not b.problems, f"no console errors or exceptions {b.problems or ''}")
+    finally:
+        b.close()
+
+
+def map_watch_flow(port: int) -> None:
+    """The Map tab (Leaflet) and the watchlist panel of the Jobs tab."""
+    b = Browser(port=9338)
+    base = f"http://127.0.0.1:{port}/"
+    api = lambda path: json.load(urllib.request.urlopen(base + path))          # noqa: E731
+    try:
+        b.goto(base, wait=2.5)
+        check(b.js("typeof L !== 'undefined' && !!L.markerClusterGroup"), "Map: Leaflet and its cluster plugin are loaded from this computer")
+        tab_button(b, "Map")
+        check(b.wait_for("document.querySelectorAll('.leaflet-container').length === 1", timeout=20), "Map: the map is drawn")
+        check(b.wait_for("document.querySelectorAll('.leaflet-interactive, .marker-cluster').length > 0", timeout=30),
+              "Map: vacancies appear as pins or clusters")
+        check("on the map" in text(b, ".maptab .resultbar"), "Map: the result bar says how many vacancies are on the map")
+        b.pump(4)                                                       # let the map background load
+        check(b.js("(() => { const box = document.querySelector('.mapbox').getBoundingClientRect(); "
+                   "return [...document.querySelectorAll('.leaflet-tile')].some(t => t.getBoundingClientRect().right >= box.right - 2); })()"),
+              "Map: the map fills the whole box (it was told its real size)")
+        b.screenshot(SHOTS / "12_map.png")
+        set_value(b, ".maptab .filters input[aria-label='Keywords']", "zzzznothing")
+        click(b, ".maptab .btn.primary")
+        check(b.wait_for("document.querySelector('.maptab .hint') !== null", timeout=20), "Map: no match gives a helpful message")
+        check(api("api/map?keywords=zzzznothing")["points"] == [], "Map: the API returns no points for an unknown word")
+
+        # ------------------------------------------------------------ watchlist (inside the Jobs tab)
+        tab_button(b, "Jobs")
+        b.wait_for("document.querySelectorAll('.cards .job').length > 0", timeout=30)
+        click(b, ".watch summary")
+        check(b.js("document.querySelector('.watch .btn.primary').disabled"), "Watchlist: 'Watch this search' needs at least one filter")
+        set_value(b, "select[aria-label='Type of work']", "student", "change")
+        b.pump(0.3)
+        click(b, ".watch .btn.primary")
+        check(b.wait_for("document.querySelectorAll('.saved-searches li').length === 1", timeout=30), "Watchlist: the saved search is listed")
+        check(api("api/searches")["count"] == 1, "Watchlist: it is stored on the server")
+        click(b, ".saved-searches .btn", "Check")
+        check(b.wait_for("document.querySelector('.watch').innerText.includes('Nothing new since the last check')", timeout=30),
+              "Watchlist: a check reports only NEW vacancies (here none: everything was known when saved)")
+        b.screenshot(SHOTS / "13_watchlist.png")
+        click(b, ".saved-searches .btn", "Delete")
+        check(b.wait_for("document.querySelectorAll('.saved-searches li').length === 0", timeout=20), "Watchlist: a saved search can be deleted")
         check(not b.problems, f"no console errors or exceptions {b.problems or ''}")
     finally:
         b.close()
@@ -315,6 +359,7 @@ def main() -> int:
     try:
         chat_flow(8011)
         tabs_flow(8011)
+        map_watch_flow(8011)
         demo_flow(8011)
         phone_flow(8011)
         ollama_down_flow(8012)

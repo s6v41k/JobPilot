@@ -29,6 +29,8 @@ RULES: list[tuple[str | None, str]] = [
                          "internship, work permit, CV, motivation letter, interview) call search_knowledge and answer "
                          "ONLY from the passages it returns. Name the source file. If it finds nothing, say that you "
                          "do not know."),
+    ("check_new_jobs", "To watch a search for new vacancies call save_search; when the user asks what is new, "
+                       "call check_new_jobs and report ONLY the vacancies it returns. If there are none, say so."),
     (None, "If a tool returns an error, read the message, fix your arguments and try once more. If it still fails, "
            "say so honestly in one sentence."),
     (None, "If a search finds nothing, say so and suggest one broader search (other city, fewer keywords). Vacancy "

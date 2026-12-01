@@ -99,6 +99,9 @@
   function summarizeResult(name, ok, data, error) {
     if (!ok) return error || "failed";
     if (!data || typeof data !== "object") return "ok";
+    if (Array.isArray(data.passages)) return data.passages.length ? data.passages.length + " passages from the knowledge files" : "nothing found in the knowledge files";
+    if (data.saved_search) return "search saved: " + data.saved_search.name;
+    if (Array.isArray(data.searches)) return data.count + " new " + (data.count === 1 ? "vacancy" : "vacancies") + " in " + data.searches.length + " saved " + (data.searches.length === 1 ? "search" : "searches");
     if (Array.isArray(data.matches)) return data.matches.length + " vacancies scored";
     if (typeof data.count === "number" && Array.isArray(data.jobs)) {
       return data.count + " vacancies (" + (data.data_source || "live") + ")";

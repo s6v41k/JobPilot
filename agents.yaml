@@ -37,7 +37,7 @@ profiles:
     roles:
       orchestrator:
         model: default
-        tools: [search_jobs, get_job_details, match_cv, search_knowledge, save_application, update_application_status, list_applications]
+        tools: [search_jobs, get_job_details, match_cv, search_knowledge, save_search, check_new_jobs, save_application, update_application_status, list_applications]
       cv_analyst: {model: default}
       writer:     {model: default}
 

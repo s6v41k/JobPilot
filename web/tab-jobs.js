@@ -4,7 +4,7 @@
 JPUI.JobsTab = {
   props: { active: Boolean, saved: Object, hasProfile: Boolean },
   emits: ["notify", "save"],
-  components: { "job-card": JPUI.JobCard },
+  components: { "job-card": JPUI.JobCard, "watch-panel": JPUI.WatchPanel },
   data() {
     return {
       f: { keywords: "", job_type: "", region: "", city: "", language: "", limit: 20, match: false },
@@ -96,6 +96,8 @@ JPUI.JobsTab = {
           <button class="btn primary" :disabled="loading">Search</button>
           <button type="button" class="btn" @click="reset" :disabled="loading">Reset</button>
         </form>
+
+        <watch-panel :filters="f" :saved="saved" @notify="(k, t) => $emit('notify', k, t)" @save="$emit('save', $event)"></watch-panel>
 
         <div class="resultbar" v-if="result && !loading">
           <b>{{ result.count }}</b> {{ result.count === 1 ? 'vacancy' : 'vacancies' }}

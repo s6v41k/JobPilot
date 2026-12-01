@@ -54,7 +54,9 @@ def search_all(
     snapshot: SnapshotProvider | None = None,
     db_path=None,
     min_results: int = MIN_RESULTS_BEFORE_ADZUNA,
+    allow_adzuna: bool = True,
 ) -> SearchOutcome:
+    """`allow_adzuna=False` for background-style searches (the watchlist): they must never spend the tiny quota."""
     forem = forem or ForemProvider()
     adzuna = adzuna or AdzunaProvider()
     snapshot = snapshot or SnapshotProvider()
@@ -87,7 +89,8 @@ def search_all(
         out.notes.append(str(e))
 
     # 2. Adzuna - only when we still have too little (it has a tiny monthly budget)
-    if len(out.jobs) < min_results and getattr(getattr(adzuna, "settings", None), "adzuna_configured", True):
+    if (allow_adzuna and len(out.jobs) < min_results
+            and getattr(getattr(adzuna, "settings", None), "adzuna_configured", True)):
         attempted += 1
         try:
             more = adzuna.search(query)
