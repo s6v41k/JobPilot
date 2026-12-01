@@ -309,3 +309,14 @@ def test_invented_numbered_list_without_ids_is_retracted():
 ])
 def test_parse_text_tool_calls(text, expected):
     assert len(parse_text_tool_calls(text, {"search_jobs"})) == expected
+
+
+def test_a_whole_line_in_bold_is_fine_when_it_contains_a_real_title():
+    """Found in the real S1 demo: the model bolded 'Title - Company, City (id: ...)'. The title is real, so this is no invention."""
+    from app.agent.agent import ungrounded_claims
+    evidence = ('{"ok": true, "data": {"jobs": [{"id": "forem:7", "title": "Jobiste à l\'année - Bachelier en soins", '
+                '"company": "CHU Saint-Pierre", "city": "Anderlecht"}]}}')
+    real = "1. **Jobiste à l'année - Bachelier en soins - CHU Saint-Pierre, Anderlecht (id: forem:7)**"
+    assert ungrounded_claims(real, evidence) == []
+    invented = "1. **Barista Supreme - Coffee Corner Co, Anderlecht (id: forem:7)**"        # real id, invented title
+    assert ungrounded_claims(invented, evidence) == ["title: Barista Supreme - Coffee Corner Co, Anderlecht (id: forem:7)"]

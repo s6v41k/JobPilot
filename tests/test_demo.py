@@ -186,6 +186,36 @@ def test_offline_environment_uses_the_real_snapshot_and_no_adzuna(monkeypatch):
         assert db.forem_mirror_state(conn)["offers"] == len(SNAPSHOT) and db.load_profile(conn)["name"]
 
 
+def test_copy_environment_leaves_the_real_data_alone(monkeypatch, tmp_path):
+    """The recording runs on a COPY: the user's tracker, searches and the real database file stay as they are."""
+    import shutil
+    real = tmp_path / "real.db"
+    s = get_settings()
+    monkeypatch.setattr(s, "db_path", str(real))
+    for name in ("adzuna_app_id", "adzuna_app_key"):
+        monkeypatch.setattr(s, name, getattr(s, name))
+    monkeypatch.setattr(s, "adzuna_app_id", "id")
+    monkeypatch.setattr(s, "adzuna_app_key", "key")
+    with db.connect() as conn:
+        db.forem_replace_all(conn, SNAPSHOT)
+        conn.execute("INSERT INTO applications (job_id, status, created_at, updated_at) VALUES ('t:1', 'applied', 'x', 'x')")
+    before = shutil.copy(real, tmp_path / "before.db")
+    note = demo.copy_environment()
+    assert "copy" in note and f"{len(SNAPSHOT)} offers" in note and s.adzuna_configured is False
+    assert str(s.db_file) != str(real)
+    with db.connect() as conn:                                              # the copy: no tracker, fictional profile
+        assert db.forem_mirror_state(conn)["offers"] == len(SNAPSHOT)
+        assert conn.execute("SELECT COUNT(*) FROM applications").fetchone()[0] == 0
+        assert db.load_profile(conn)["name"]
+    assert real.read_bytes() == open(before, "rb").read()                  # the real file is byte for byte the same
+
+
+def test_copy_environment_needs_a_vacancy_list(monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "db_path", str(tmp_path / "missing.db"))
+    with pytest.raises(RuntimeError):
+        demo.copy_environment()
+
+
 def test_today_override_hides_nothing_that_was_current_on_that_day():
     from app.providers.base import JobQuery
     from app.providers.forem import ForemProvider

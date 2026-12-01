@@ -274,6 +274,23 @@ One wording slip remained in a correct Dutch answer ("zorgverzekeringssite" for 
 No speed difference once the model is loaded: the time depends on the length of the answer and the ~2.8k prompt tokens per round, not on the size of the window. Changing `num_ctx` makes Ollama **reload the model (+90 s)**.
 A normal round already needs ~2.8k tokens, and a stored CV profile, `match_cv` results and session notes add more: 4096 would be too tight. **Decision: keep 8192 and never change it during the demo.**
 
+## 18. Demo recordings on the full list (2026-12-01)
+
+Real `qwen2.5:7b`, a copy of the full Le Forem list (24 834 offers, refreshed 2026-11-29, 51 h old), fictional CV, no Adzuna.
+
+| Scenario | Seconds | Tools | Result |
+|---|---|---|---|
+| S1 find and compare | 233 (first try, guard false positive) -> **110** | `search_jobs`, `match_cv` | 5 real Brussels vacancies, the best fit named (53/100 "partial": the fictional CV is a hospitality student, so no strong fit exists - and the answer says "partial") |
+| S2 Zoek een stage in Antwerpen | 59 | `search_jobs` | answered in Dutch, 2 real internships, notes that the list is 51 h old |
+| S3 Chercher un job étudiant à Liège | 79 | `search_jobs` | answered in French, 4 real offers |
+| S4 astronaut in Mechelen | 52 | `search_jobs` | the model searched "assistant" (student, Flanders), found nothing and said so honestly; one answer was retracted by the guard first |
+
+Observations:
+- **A guard that is too strict is as dangerous as one that is too weak.** It turned a correct answer into an apology (see the development log, commit 18). The earlier recordings were made before the bold-title check existed.
+- Times vary a lot on the same laptop (S3 took 23 s on 2026-11-27 and 79 s now): the demo plan keeps a 10-minute buffer and plan B for exactly this.
+- With no CV that fits, `match_cv` honestly gives low scores (best 53, worst 29). For the presentation the CV in the Profile tab decides how impressive S1 looks: a CV closer to the vacancies shown gives a clearer "best fit".
+- S4: the model chose the keyword "assistant" instead of "astronaut". Harmless (the answer is honest), but it shows that a small model does not always copy the user's words into the search.
+
 ---
 
 ## Open questions

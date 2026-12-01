@@ -22,7 +22,9 @@ def test_every_local_asset_in_index_html_is_served(client):
     html = (WEB / "index.html").read_text(encoding="utf-8")
     paths = re.findall(r'(?:src|href)="(/[^"]+)"', html)
     assert {"/style.css", "/util.js", "/components.js", "/tab-jobs.js", "/tab-tracker.js", "/tab-profile.js",
-            "/app.js", "/vendor/vue.global.prod.js"} <= set(paths)
+            "/app.js", "/vendor/vue.global.prod.js", "/tab-map.js", "/tab-watchlist.js",
+            "/vendor/leaflet/leaflet.js", "/vendor/leaflet/leaflet.css",
+            "/vendor/leaflet/leaflet.markercluster.js"} <= set(paths)
     for path in paths:
         assert client.get(path).status_code == 200, path
 
@@ -75,3 +77,10 @@ def test_javascript_helpers_pass_their_node_tests():
     result = subprocess.run(["node", "--test", "tests/js/util.test.js"], cwd=ROOT, capture_output=True, text=True,
                             timeout=120)
     assert result.returncode == 0, result.stdout[-1500:] + result.stderr[-500:]
+
+
+def test_leaflet_is_vendored_with_its_licences():
+    folder = WEB / "vendor" / "leaflet"
+    assert "Leaflet 1.9" in (folder / "leaflet.js").read_text(encoding="utf-8")[:200]
+    assert "BSD" in (folder / "leaflet.LICENSE").read_text(encoding="utf-8")[:100]
+    assert "MIT" in (folder / "markercluster.LICENSE").read_text(encoding="utf-8")[:500].upper()

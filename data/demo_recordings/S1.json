@@ -4,33 +4,34 @@
  "scenario": "S1",
  "question": "Find student jobs in Brussels and tell me which one fits my CV best",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-11-27T14:17:11+00:00",
- "original_seconds": 122.1,
- "data_note": "real Le Forem snapshot of 2026-11-27 (108 offers), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-01T11:25:28+00:00",
+ "original_seconds": 110.2,
+ "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 8.56,
+   "t": 8.03,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
     "city": "Brussels",
     "job_type": "student",
-    "limit": 5,
     "region": "brussels"
    }
   },
   {
-   "t": 8.61,
+   "t": 8.2,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 49,
+   "duration_ms": 173,
    "data": {
     "count": 5,
-    "data_source": "live",
+    "data_source": "cached",
     "snapshot_date": null,
-    "notes": [],
+    "notes": [
+     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+    ],
     "attribution": [
      {
       "text": "Le Forem - Open Data Wallonie-Bruxelles (CC BY-SA 4.0)",
@@ -38,6 +39,30 @@
      }
     ],
     "jobs": [
+     {
+      "id": "forem:2167569",
+      "title": "Jobiste à l'année - Bachelier(ère) en soins infirmiers en cours de spécialisation",
+      "company": "CHU Saint-Pierre - UMC Sint-Pieter",
+      "city": "Anderlecht",
+      "region": "brussels",
+      "job_type": "student",
+      "language": "nl",
+      "posted_at": "2026-11-27",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2167569",
+      "summary": "Occupation: Infirmier / Infirmière. Sector: Activités des hôpitaux généraux, sauf hôpitaux gériatriques et sp…"
+     },
+     {
+      "id": "forem:2167146",
+      "title": "Jaarlijkse jobstudent – Bachelor in de verpleegkunde in specialisatieopleiding",
+      "company": "CHU Saint-Pierre - UMC Sint-Pieter",
+      "city": "Anderlecht",
+      "region": "brussels",
+      "job_type": "student",
+      "language": null,
+      "posted_at": "2026-11-27",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2167146",
+      "summary": "Occupation: Infirmier / Infirmière. Sector: Activités des hôpitaux généraux, sauf hôpitaux gériatriques et sp…"
+     },
      {
       "id": "forem:2165125",
       "title": "ETUDIANT  Travailleur de nuit",
@@ -73,68 +98,33 @@
       "posted_at": "2026-11-20",
       "url": "https://www.leforem.be/recherche-offres/offre-detail/2158588",
       "summary": "Occupation: Technicien / Technicienne d'appareils électriques et électroniques. Sector: Conseil informatique.…"
-     },
-     {
-      "id": "forem:2151647",
-      "title": "Serveur - Job étudiant",
-      "company": "ACCENT Jobs For People",
-      "city": "Saint-Gilles",
-      "region": "brussels",
-      "job_type": "student",
-      "language": "fr",
-      "posted_at": "2026-11-17",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2151647",
-      "summary": "Occupation: Service en restauration. Sector: Activités liées à l'emploi. Contract: Etudiant. Working time: Te…"
-     },
-     {
-      "id": "forem:2149104",
-      "title": "Jaarlijkse jobstudent – Bachelor in de verpleegkunde in specialisatieopleiding",
-      "company": "CHU Saint-Pierre - UMC Sint-Pieter",
-      "city": "Anderlecht",
-      "region": "brussels",
-      "job_type": "student",
-      "language": null,
-      "posted_at": "2026-11-13",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2149104",
-      "summary": "Occupation: Infirmier / Infirmière. Sector: Activités des hôpitaux généraux, sauf hôpitaux gériatriques et sp…"
      }
     ]
    }
   },
   {
-   "t": 63.91,
+   "t": 64.02,
    "type": "tool_call",
    "name": "match_cv",
    "arguments": {
     "job_ids": [
+     "forem:2167569",
+     "forem:2167146",
      "forem:2165125",
      "forem:2164142",
-     "forem:2158588",
-     "forem:2151647",
-     "forem:2149104"
+     "forem:2158588"
     ]
    }
   },
   {
-   "t": 66.72,
+   "t": 66.66,
    "type": "tool_result",
    "name": "match_cv",
    "ok": true,
    "error": null,
-   "duration_ms": 2813,
+   "duration_ms": 2649,
    "data": {
     "matches": [
-     {
-      "job_id": "forem:2151647",
-      "title": "Serveur - Job étudiant",
-      "score": 85,
-      "label": "strong",
-      "matched_skills": [
-       "hospitality"
-      ],
-      "missing_skills": [],
-      "reason": "Strong fit: it asks for 1 skill(s) and your CV shows 1 (hospitality); the ad is in French, which you speak at intermediate level."
-     },
      {
       "job_id": "forem:2165125",
       "title": "ETUDIANT  Travailleur de nuit",
@@ -143,6 +133,17 @@
       "matched_skills": [],
       "missing_skills": [],
       "reason": "Partial fit: the ad is in French, which you speak at intermediate level."
+     },
+     {
+      "job_id": "forem:2167569",
+      "title": "Jobiste à l'année - Bachelier(ère) en soins infirmiers en cours de spécialisation",
+      "score": 47,
+      "label": "partial",
+      "matched_skills": [],
+      "missing_skills": [
+       "healthcare"
+      ],
+      "reason": "Partial fit: it mentions skills your CV does not show (healthcare); the ad is in Dutch, which you speak well."
      },
      {
       "job_id": "forem:2164142",
@@ -156,7 +157,7 @@
       "reason": "Partial fit: it mentions skills your CV does not show (healthcare); the ad is in French, which you speak at intermediate level."
      },
      {
-      "job_id": "forem:2149104",
+      "job_id": "forem:2167146",
       "title": "Jaarlijkse jobstudent – Bachelor in de verpleegkunde in specialisatieopleiding",
       "score": 34,
       "label": "weak",
@@ -182,687 +183,522 @@
    }
   },
   {
-   "t": 92.41,
+   "t": 89.13,
    "type": "token",
-   "text": "The"
+   "text": "Based"
   },
   {
-   "t": 92.62,
+   "t": 89.34,
    "type": "token",
-   "text": " vacancies"
+   "text": " on"
   },
   {
-   "t": 92.85,
-   "type": "token",
-   "text": " in"
-  },
-  {
-   "t": 93.07,
-   "type": "token",
-   "text": " Brussels"
-  },
-  {
-   "t": 93.29,
-   "type": "token",
-   "text": " that"
-  },
-  {
-   "t": 93.52,
-   "type": "token",
-   "text": " match"
-  },
-  {
-   "t": 93.77,
+   "t": 89.54,
    "type": "token",
    "text": " your"
   },
   {
-   "t": 94.0,
+   "t": 89.75,
    "type": "token",
    "text": " CV"
   },
   {
-   "t": 94.21,
+   "t": 89.96,
    "type": "token",
-   "text": " are"
+   "text": ","
   },
   {
-   "t": 94.4,
-   "type": "token",
-   "text": " as"
-  },
-  {
-   "t": 94.59,
-   "type": "token",
-   "text": " follows"
-  },
-  {
-   "t": 94.78,
-   "type": "token",
-   "text": ":\n\n"
-  },
-  {
-   "t": 94.98,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 95.18,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 95.38,
-   "type": "token",
-   "text": " **"
-  },
-  {
-   "t": 95.57,
-   "type": "token",
-   "text": "Serve"
-  },
-  {
-   "t": 95.77,
-   "type": "token",
-   "text": "ur"
-  },
-  {
-   "t": 95.97,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 96.18,
-   "type": "token",
-   "text": " Job"
-  },
-  {
-   "t": 96.4,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 96.59,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 96.79,
-   "type": "token",
-   "text": "**"
-  },
-  {
-   "t": 96.99,
-   "type": "token",
-   "text": " at"
-  },
-  {
-   "t": 97.19,
-   "type": "token",
-   "text": " ACC"
-  },
-  {
-   "t": 97.41,
-   "type": "token",
-   "text": "ENT"
-  },
-  {
-   "t": 97.61,
-   "type": "token",
-   "text": " Jobs"
-  },
-  {
-   "t": 97.81,
-   "type": "token",
-   "text": " For"
-  },
-  {
-   "t": 98.01,
-   "type": "token",
-   "text": " People"
-  },
-  {
-   "t": 98.21,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 98.41,
-   "type": "token",
-   "text": "8"
-  },
-  {
-   "t": 98.6,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 98.81,
-   "type": "token",
-   "text": "%"
-  },
-  {
-   "t": 99.03,
-   "type": "token",
-   "text": " fit"
-  },
-  {
-   "t": 99.25,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 99.46,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 99.68,
-   "type": "token",
-   "text": " Brussels"
-  },
-  {
-   "t": 99.89,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 100.1,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 100.31,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 100.52,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 100.73,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 100.96,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 101.18,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 101.4,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 101.6,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 101.81,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 102.01,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 102.22,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 102.42,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 102.61,
-   "type": "token",
-   "text": ")\n"
-  },
-  {
-   "t": 102.81,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 103.04,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 103.24,
-   "type": "token",
-   "text": " **"
-  },
-  {
-   "t": 103.45,
-   "type": "token",
-   "text": "ET"
-  },
-  {
-   "t": 103.67,
-   "type": "token",
-   "text": "UD"
-  },
-  {
-   "t": 103.89,
-   "type": "token",
-   "text": "I"
-  },
-  {
-   "t": 104.11,
-   "type": "token",
-   "text": "ANT"
-  },
-  {
-   "t": 104.33,
-   "type": "token",
-   "text": " "
-  },
-  {
-   "t": 104.56,
-   "type": "token",
-   "text": " Trav"
-  },
-  {
-   "t": 104.78,
-   "type": "token",
-   "text": "ail"
-  },
-  {
-   "t": 105.0,
-   "type": "token",
-   "text": "leur"
-  },
-  {
-   "t": 105.21,
-   "type": "token",
-   "text": " de"
-  },
-  {
-   "t": 105.42,
-   "type": "token",
-   "text": " nuit"
-  },
-  {
-   "t": 105.65,
-   "type": "token",
-   "text": "**"
-  },
-  {
-   "t": 105.87,
-   "type": "token",
-   "text": " at"
-  },
-  {
-   "t": 106.09,
-   "type": "token",
-   "text": " Pag"
-  },
-  {
-   "t": 106.34,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 106.62,
-   "type": "token",
-   "text": " As"
-  },
-  {
-   "t": 106.86,
-   "type": "token",
-   "text": "a"
-  },
-  {
-   "t": 107.11,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 107.38,
-   "type": "token",
-   "text": " Pag"
-  },
-  {
-   "t": 107.66,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 107.94,
-   "type": "token",
-   "text": " As"
-  },
-  {
-   "t": 108.18,
-   "type": "token",
-   "text": "a"
-  },
-  {
-   "t": 108.41,
-   "type": "token",
-   "text": " v"
-  },
-  {
-   "t": 108.65,
-   "type": "token",
-   "text": "zw"
-  },
-  {
-   "t": 108.9,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 109.18,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 109.45,
-   "type": "token",
-   "text": "3"
-  },
-  {
-   "t": 109.69,
-   "type": "token",
-   "text": "%"
-  },
-  {
-   "t": 110.02,
-   "type": "token",
-   "text": " fit"
-  },
-  {
-   "t": 110.24,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 110.46,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 110.67,
-   "type": "token",
-   "text": " Brussels"
-  },
-  {
-   "t": 110.9,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 111.14,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 111.37,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 111.61,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 111.85,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 112.08,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 112.33,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 112.56,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 112.79,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 113.02,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 113.25,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 113.49,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 113.71,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 113.95,
-   "type": "token",
-   "text": ")\n\n"
-  },
-  {
-   "t": 114.16,
-   "type": "token",
-   "text": "The"
-  },
-  {
-   "t": 114.39,
-   "type": "token",
-   "text": " best"
-  },
-  {
-   "t": 114.62,
-   "type": "token",
-   "text": " match"
-  },
-  {
-   "t": 114.87,
-   "type": "token",
-   "text": " for"
-  },
-  {
-   "t": 115.1,
-   "type": "token",
-   "text": " your"
-  },
-  {
-   "t": 115.33,
-   "type": "token",
-   "text": " skills"
-  },
-  {
-   "t": 115.55,
-   "type": "token",
-   "text": " and"
-  },
-  {
-   "t": 115.75,
-   "type": "token",
-   "text": " experience"
-  },
-  {
-   "t": 115.95,
-   "type": "token",
-   "text": " is"
-  },
-  {
-   "t": 116.15,
+   "t": 90.16,
    "type": "token",
    "text": " the"
   },
   {
-   "t": 116.36,
+   "t": 90.38,
    "type": "token",
    "text": " job"
   },
   {
-   "t": 116.56,
+   "t": 90.59,
    "type": "token",
-   "text": " as"
+   "text": " that"
   },
   {
-   "t": 116.78,
+   "t": 90.8,
    "type": "token",
-   "text": " a"
+   "text": " best"
   },
   {
-   "t": 116.98,
+   "t": 91.01,
    "type": "token",
-   "text": " **"
+   "text": " fits"
   },
   {
-   "t": 117.2,
+   "t": 91.21,
    "type": "token",
-   "text": "Serve"
+   "text": " you"
   },
   {
-   "t": 117.41,
+   "t": 91.42,
    "type": "token",
-   "text": "ur"
+   "text": " is"
   },
   {
-   "t": 117.63,
+   "t": 91.63,
    "type": "token",
-   "text": " -"
+   "text": ":\n\n"
   },
   {
-   "t": 117.86,
+   "t": 91.84,
    "type": "token",
-   "text": " Job"
+   "text": "1"
   },
   {
-   "t": 118.06,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 118.29,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 118.5,
-   "type": "token",
-   "text": "**"
-  },
-  {
-   "t": 118.72,
-   "type": "token",
-   "text": " at"
-  },
-  {
-   "t": 118.94,
-   "type": "token",
-   "text": " ACC"
-  },
-  {
-   "t": 119.14,
-   "type": "token",
-   "text": "ENT"
-  },
-  {
-   "t": 119.34,
-   "type": "token",
-   "text": " Jobs"
-  },
-  {
-   "t": 119.58,
-   "type": "token",
-   "text": " For"
-  },
-  {
-   "t": 119.82,
-   "type": "token",
-   "text": " People"
-  },
-  {
-   "t": 120.06,
-   "type": "token",
-   "text": ".\n\n"
-  },
-  {
-   "t": 120.28,
-   "type": "token",
-   "text": "Source"
-  },
-  {
-   "t": 120.5,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 120.73,
-   "type": "token",
-   "text": " Le"
-  },
-  {
-   "t": 120.95,
-   "type": "token",
-   "text": " Fore"
-  },
-  {
-   "t": 121.17,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 121.4,
-   "type": "token",
-   "text": " open"
-  },
-  {
-   "t": 121.62,
-   "type": "token",
-   "text": " data"
-  },
-  {
-   "t": 121.84,
+   "t": 92.04,
    "type": "token",
    "text": "."
   },
   {
-   "t": 122.06,
+   "t": 92.25,
+   "type": "token",
+   "text": " **"
+  },
+  {
+   "t": 92.46,
+   "type": "token",
+   "text": "ET"
+  },
+  {
+   "t": 92.67,
+   "type": "token",
+   "text": "UD"
+  },
+  {
+   "t": 92.88,
+   "type": "token",
+   "text": "I"
+  },
+  {
+   "t": 93.08,
+   "type": "token",
+   "text": "ANT"
+  },
+  {
+   "t": 93.29,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 93.5,
+   "type": "token",
+   "text": " Trav"
+  },
+  {
+   "t": 93.7,
+   "type": "token",
+   "text": "ail"
+  },
+  {
+   "t": 93.91,
+   "type": "token",
+   "text": "leur"
+  },
+  {
+   "t": 94.11,
+   "type": "token",
+   "text": " de"
+  },
+  {
+   "t": 94.32,
+   "type": "token",
+   "text": " nuit"
+  },
+  {
+   "t": 94.53,
+   "type": "token",
+   "text": "**"
+  },
+  {
+   "t": 94.74,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 94.95,
+   "type": "token",
+   "text": " Pag"
+  },
+  {
+   "t": 95.15,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 95.36,
+   "type": "token",
+   "text": " As"
+  },
+  {
+   "t": 95.57,
+   "type": "token",
+   "text": "a"
+  },
+  {
+   "t": 95.78,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 95.99,
+   "type": "token",
+   "text": " Pag"
+  },
+  {
+   "t": 96.2,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 96.4,
+   "type": "token",
+   "text": " As"
+  },
+  {
+   "t": 96.61,
+   "type": "token",
+   "text": "a"
+  },
+  {
+   "t": 96.82,
+   "type": "token",
+   "text": " v"
+  },
+  {
+   "t": 97.02,
+   "type": "token",
+   "text": "zw"
+  },
+  {
+   "t": 97.23,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 97.45,
+   "type": "token",
+   "text": " Brussels"
+  },
+  {
+   "t": 97.65,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 97.86,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 98.07,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 98.28,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 98.49,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 98.7,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 98.9,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 99.11,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 99.32,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 99.53,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 99.74,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 99.94,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 100.15,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 100.36,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 100.57,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 100.78,
+   "type": "token",
+   "text": " Partial"
+  },
+  {
+   "t": 100.98,
+   "type": "token",
+   "text": " fit"
+  },
+  {
+   "t": 101.19,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 101.4,
+   "type": "token",
+   "text": " You"
+  },
+  {
+   "t": 101.6,
+   "type": "token",
+   "text": " speak"
+  },
+  {
+   "t": 101.81,
+   "type": "token",
+   "text": " French"
+  },
+  {
+   "t": 102.02,
+   "type": "token",
+   "text": " at"
+  },
+  {
+   "t": 102.23,
+   "type": "token",
+   "text": " an"
+  },
+  {
+   "t": 102.44,
+   "type": "token",
+   "text": " intermediate"
+  },
+  {
+   "t": 102.65,
+   "type": "token",
+   "text": " level"
+  },
+  {
+   "t": 102.86,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 103.07,
+   "type": "token",
+   "text": " which"
+  },
+  {
+   "t": 103.28,
+   "type": "token",
+   "text": " is"
+  },
+  {
+   "t": 103.49,
+   "type": "token",
+   "text": " required"
+  },
+  {
+   "t": 103.7,
+   "type": "token",
+   "text": " for"
+  },
+  {
+   "t": 103.9,
+   "type": "token",
+   "text": " this"
+  },
+  {
+   "t": 104.11,
+   "type": "token",
+   "text": " position"
+  },
+  {
+   "t": 104.32,
+   "type": "token",
+   "text": ".\n\n"
+  },
+  {
+   "t": 104.53,
+   "type": "token",
+   "text": "The"
+  },
+  {
+   "t": 104.74,
+   "type": "token",
+   "text": " other"
+  },
+  {
+   "t": 104.95,
+   "type": "token",
+   "text": " jobs"
+  },
+  {
+   "t": 105.16,
+   "type": "token",
+   "text": " are"
+  },
+  {
+   "t": 105.36,
+   "type": "token",
+   "text": " either"
+  },
+  {
+   "t": 105.58,
+   "type": "token",
+   "text": " partial"
+  },
+  {
+   "t": 105.79,
+   "type": "token",
+   "text": " or"
+  },
+  {
+   "t": 106.0,
+   "type": "token",
+   "text": " weak"
+  },
+  {
+   "t": 106.21,
+   "type": "token",
+   "text": " fits"
+  },
+  {
+   "t": 106.42,
+   "type": "token",
+   "text": " due"
+  },
+  {
+   "t": 106.62,
+   "type": "token",
+   "text": " to"
+  },
+  {
+   "t": 106.83,
+   "type": "token",
+   "text": " language"
+  },
+  {
+   "t": 107.04,
+   "type": "token",
+   "text": " requirements"
+  },
+  {
+   "t": 107.26,
+   "type": "token",
+   "text": " or"
+  },
+  {
+   "t": 107.47,
+   "type": "token",
+   "text": " missing"
+  },
+  {
+   "t": 107.68,
+   "type": "token",
+   "text": " skills"
+  },
+  {
+   "t": 107.89,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 108.1,
+   "type": "token",
+   "text": " Would"
+  },
+  {
+   "t": 108.3,
+   "type": "token",
+   "text": " you"
+  },
+  {
+   "t": 108.51,
+   "type": "token",
+   "text": " like"
+  },
+  {
+   "t": 108.72,
+   "type": "token",
+   "text": " to"
+  },
+  {
+   "t": 108.94,
+   "type": "token",
+   "text": " explore"
+  },
+  {
+   "t": 109.15,
+   "type": "token",
+   "text": " any"
+  },
+  {
+   "t": 109.35,
+   "type": "token",
+   "text": " of"
+  },
+  {
+   "t": 109.56,
+   "type": "token",
+   "text": " these"
+  },
+  {
+   "t": 109.77,
+   "type": "token",
+   "text": " further"
+  },
+  {
+   "t": 109.97,
+   "type": "token",
+   "text": "?"
+  },
+  {
+   "t": 110.18,
    "type": "done",
-   "text": "The vacancies in Brussels that match your CV are as follows:\n\n1. **Serveur - Job étudiant** at ACCENT Jobs For People (85% fit) - Brussels (id: forem:2151647)\n2. **ETUDIANT  Travailleur de nuit** at Pag - Asa - Pag - Asa vzw (53% fit) - Brussels (id: forem:2165125)\n\nThe best match for your skills and experience is the job as a **Serveur - Job étudiant** at ACCENT Jobs For People.\n\nSource: Le Forem open data.",
+   "text": "Based on your CV, the job that best fits you is:\n\n1. **ETUDIANT  Travailleur de nuit** - Pag - Asa - Pag - Asa vzw, Brussels (id: forem:2165125) - Partial fit: You speak French at an intermediate level, which is required for this position.\n\nThe other jobs are either partial or weak fits due to language requirements or missing skills. Would you like to explore any of these further?",
    "stats": {
-    "eval_count": 255,
-    "eval_duration": 52325232000,
-    "prompt_eval_count": 8961,
-    "total_duration": 119111129400,
+    "eval_count": 216,
+    "eval_duration": 43688744000,
+    "prompt_eval_count": 11155,
+    "total_duration": 107302034700,
     "tool_rounds": 2,
     "tool_runs": 2,
-    "elapsed_s": 122.06,
+    "elapsed_s": 110.18,
     "model": "qwen2.5:7b"
    }
   }

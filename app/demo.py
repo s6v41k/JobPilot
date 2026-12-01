@@ -4,6 +4,7 @@
     python -m app.demo prepare                     # the day before: fresh vacancies, fresh real snapshot, warm-up, pre-flight
     python -m app.demo record --scenario S1        # run a scenario with the REAL model and save everything it does
     python -m app.demo record --scenario S1 --offline   # same, from the saved snapshot (no internet, no Adzuna call)
+    python -m app.demo record --scenario S1 --copy      # same, on a COPY of today's full vacancy list (no Adzuna call, your tracker untouched)
 
 A *recording* is a real run: every token, tool call and tool result of the real model, with the time it took.
 If the model is too slow or breaks during the demo, the UI can **replay** a recording. Replays are always labelled
@@ -181,8 +182,32 @@ def offline_environment(profile_name: str | None = "emma_verbeke") -> str:
     return f"real Le Forem snapshot of {when} ({len(records)} offers), {cv}"
 
 
+def copy_environment(profile_name: str | None = "emma_verbeke") -> str:
+    """Point the app at a throw-away COPY of the real database (the full, current Le Forem list), with a fictional CV
+    and no Adzuna keys. The live app's tracker, profile and Adzuna budget are never touched. Returns a note about the data."""
+    import shutil
+    from eval.run_scenario import sample_profile
+    source = get_settings().db_file
+    if not Path(source).exists():
+        raise RuntimeError("There is no database yet: start the app once so that the vacancy list is downloaded.")
+    target = Path(tempfile.mkdtemp()) / "record.db"
+    shutil.copy(source, target)
+    get_settings().update(db_path=str(target), adzuna_app_id="", adzuna_app_key="")
+    with db.connect() as conn:
+        state = db.forem_mirror_state(conn)
+        if not state or not state["offers"]:
+            raise RuntimeError("The local vacancy list is empty: run `python -m app.demo prepare` first.")
+        conn.execute("DELETE FROM applications")                 # a recording must not show the user's own tracker
+        conn.execute("DELETE FROM searches")
+        if profile_name:
+            profile, cv_text = sample_profile(profile_name)
+            db.save_profile(conn, profile, cv_text=cv_text)
+    cv = f"fictional CV '{profile_name}'" if profile_name else "no CV profile"
+    return f"real Le Forem list of {state['refreshed_at'][:10]} ({state['offers']} offers, copy), {cv}"
+
+
 def record(scenario_id: str | None, question: str | None, model: str | None = None, offline: bool = False,
-           directory: Path | None = None, say: Callable[[str], None] = print) -> Path:
+           directory: Path | None = None, say: Callable[[str], None] = print, copy: bool = False) -> Path:
     """Run a question through the REAL agent and save the recording."""
     from app.agent.agent import Agent
     from app.warmup import BackgroundWarmer
@@ -190,7 +215,8 @@ def record(scenario_id: str | None, question: str | None, model: str | None = No
     question = question or (scenario.prompt if scenario else None)
     if not question:
         raise ValueError("Give --scenario or --question.")
-    note = offline_environment() if offline else "live data (as the app sees it right now)"
+    note = (offline_environment() if offline else copy_environment() if copy
+            else "live data (as the app sees it right now)")
     settings = get_settings()
     model = model or settings.ollama_model
     say(f"Recording '{scenario.id if scenario else 'custom'}' with {model} on {note}")
@@ -274,6 +300,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--question", help="a custom question instead of a scenario")
     r.add_argument("--model")
     r.add_argument("--offline", action="store_true", help="use the saved snapshot, no internet, no Adzuna")
+    r.add_argument("--copy", action="store_true", help="use a copy of today's full vacancy list, no Adzuna, your data untouched")
     args = parser.parse_args(argv)
 
     if args.cmd == "list":
@@ -286,7 +313,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "prepare":
         return 0 if prepare(warm=not args.no_warm) else 1
     try:
-        record(args.scenario, args.question, args.model, args.offline)
+        record(args.scenario, args.question, args.model, args.offline, copy=args.copy)
     except Exception as e:
         print(f"ERROR: {e}")
         return 1

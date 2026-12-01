@@ -4,12 +4,12 @@
  "scenario": "S3",
  "question": "Chercher un job étudiant à Liège",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-11-27T14:22:09+00:00",
- "original_seconds": 23.4,
- "data_note": "real Le Forem snapshot of 2026-11-27 (108 offers), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-01T11:21:48+00:00",
+ "original_seconds": 78.7,
+ "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 7.52,
+   "t": 8.23,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
@@ -19,308 +19,1009 @@
    }
   },
   {
-   "t": 7.54,
+   "t": 8.42,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 20,
+   "duration_ms": 189,
    "data": {
-    "count": 0,
-    "data_source": "live",
+    "count": 4,
+    "data_source": "cached",
     "snapshot_date": null,
-    "notes": [],
+    "notes": [
+     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+    ],
     "attribution": [
      {
       "text": "Le Forem - Open Data Wallonie-Bruxelles (CC BY-SA 4.0)",
       "url": "https://www.odwb.be/explore/dataset/offres-d-emploi-forem/"
      }
     ],
-    "jobs": []
+    "jobs": [
+     {
+      "id": "forem:2167500",
+      "title": "Employé administratif étudiant",
+      "company": "Start People",
+      "city": "Liège",
+      "region": "wallonia",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-27",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2167500",
+      "summary": "Occupation: Opérations administratives. Sector: Autres industries manufacturières. Contract: Etudiant. Workin…"
+     },
+     {
+      "id": "forem:2162344",
+      "title": "Etudiant(s) & Flexi(s) - Serveurs",
+      "company": "Itzu Jobs",
+      "city": "Liège",
+      "region": "wallonia",
+      "job_type": "student",
+      "language": null,
+      "posted_at": "2026-11-25",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2162344",
+      "summary": "Occupation: Service en restauration. Sector: Activités liées à l'emploi. Contract: Etudiant. Working time: Te…"
+     },
+     {
+      "id": "forem:2155802",
+      "title": "Ouvrier Atelier étudiant",
+      "company": "Start People",
+      "city": "Liège",
+      "region": "wallonia",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-19",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2155802",
+      "summary": "Occupation: Réglage d'équipement de formage des plastiques et caoutchoucs. Sector: Autres industries manufact…"
+     },
+     {
+      "id": "forem:2147488",
+      "title": "Etudiant·e infirmier·e et étudiant·e aide-soignant·e",
+      "company": "CROIX JAUNE ET BLANCHE LIEGE-HUY-WAREMME",
+      "city": "Liège",
+      "region": "wallonia",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-12",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2147488",
+      "summary": "Occupation: Aide-soignant / Aide-soignante. Sector: Activités des praticiens de l'art infirmier. Contract: Et…"
+     }
+    ]
    }
   },
   {
-   "t": 13.19,
+   "t": 40.81,
    "type": "token",
-   "text": "D"
+   "text": "Vo"
   },
   {
-   "t": 13.37,
+   "t": 41.03,
    "type": "token",
-   "text": "és"
+   "text": "ici"
   },
   {
-   "t": 13.55,
+   "t": 41.25,
    "type": "token",
-   "text": "ol"
+   "text": " quelques"
   },
   {
-   "t": 13.74,
+   "t": 41.47,
    "type": "token",
-   "text": "é"
+   "text": " off"
   },
   {
-   "t": 13.93,
+   "t": 41.7,
    "type": "token",
-   "text": ","
+   "text": "res"
   },
   {
-   "t": 14.1,
-   "type": "token",
-   "text": " il"
-  },
-  {
-   "t": 14.28,
-   "type": "token",
-   "text": " n"
-  },
-  {
-   "t": 14.46,
-   "type": "token",
-   "text": "'y"
-  },
-  {
-   "t": 14.64,
-   "type": "token",
-   "text": " a"
-  },
-  {
-   "t": 14.82,
-   "type": "token",
-   "text": " act"
-  },
-  {
-   "t": 15.01,
-   "type": "token",
-   "text": "uellement"
-  },
-  {
-   "t": 15.22,
-   "type": "token",
-   "text": " auc"
-  },
-  {
-   "t": 15.41,
-   "type": "token",
-   "text": "une"
-  },
-  {
-   "t": 15.58,
-   "type": "token",
-   "text": " offre"
-  },
-  {
-   "t": 15.76,
-   "type": "token",
-   "text": " de"
-  },
-  {
-   "t": 15.94,
-   "type": "token",
-   "text": " job"
-  },
-  {
-   "t": 16.11,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 16.29,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 16.46,
-   "type": "token",
-   "text": " disponible"
-  },
-  {
-   "t": 16.64,
-   "type": "token",
-   "text": " à"
-  },
-  {
-   "t": 16.81,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 16.99,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 17.16,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 17.34,
-   "type": "token",
-   "text": " Essay"
-  },
-  {
-   "t": 17.51,
-   "type": "token",
-   "text": "ons"
-  },
-  {
-   "t": 17.7,
+   "t": 41.93,
    "type": "token",
    "text": " d"
   },
   {
-   "t": 17.88,
+   "t": 42.15,
    "type": "token",
    "text": "'"
   },
   {
-   "t": 18.07,
+   "t": 42.37,
    "type": "token",
-   "text": "él"
+   "text": "emploi"
   },
   {
-   "t": 18.26,
+   "t": 42.6,
    "type": "token",
-   "text": "arg"
+   "text": " ét"
   },
   {
-   "t": 18.44,
+   "t": 42.86,
    "type": "token",
-   "text": "ir"
+   "text": "udiant"
   },
   {
-   "t": 18.62,
+   "t": 43.1,
    "type": "token",
-   "text": " notre"
+   "text": " à"
   },
   {
-   "t": 18.81,
+   "t": 43.3,
    "type": "token",
-   "text": " recherche"
+   "text": " Li"
   },
   {
-   "t": 18.99,
+   "t": 43.53,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 43.75,
+   "type": "token",
+   "text": " :\n\n"
+  },
+  {
+   "t": 43.99,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 44.22,
+   "type": "token",
+   "text": " Employ"
+  },
+  {
+   "t": 44.44,
+   "type": "token",
+   "text": "é"
+  },
+  {
+   "t": 44.66,
+   "type": "token",
+   "text": " administr"
+  },
+  {
+   "t": 44.86,
+   "type": "token",
+   "text": "atif"
+  },
+  {
+   "t": 45.06,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 45.26,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 45.46,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 45.66,
+   "type": "token",
+   "text": " Start"
+  },
+  {
+   "t": 45.87,
+   "type": "token",
+   "text": " People"
+  },
+  {
+   "t": 46.07,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 46.27,
+   "type": "token",
+   "text": " Li"
+  },
+  {
+   "t": 46.47,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 46.67,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 46.87,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 47.08,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 47.28,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 47.48,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 47.68,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 47.89,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 48.08,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 48.28,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 48.48,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 48.68,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 48.88,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 49.09,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 49.29,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 49.49,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 49.7,
+   "type": "token",
+   "text": " Et"
+  },
+  {
+   "t": 49.9,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 50.1,
+   "type": "token",
+   "text": "(s"
+  },
+  {
+   "t": 50.31,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 50.51,
+   "type": "token",
+   "text": " &"
+  },
+  {
+   "t": 50.71,
+   "type": "token",
+   "text": " Flex"
+  },
+  {
+   "t": 50.91,
+   "type": "token",
+   "text": "i"
+  },
+  {
+   "t": 51.13,
+   "type": "token",
+   "text": "(s"
+  },
+  {
+   "t": 51.33,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 51.53,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 51.74,
+   "type": "token",
+   "text": " Serve"
+  },
+  {
+   "t": 51.94,
+   "type": "token",
+   "text": "urs"
+  },
+  {
+   "t": 52.14,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 52.34,
+   "type": "token",
+   "text": " It"
+  },
+  {
+   "t": 52.53,
+   "type": "token",
+   "text": "zu"
+  },
+  {
+   "t": 52.73,
+   "type": "token",
+   "text": " Jobs"
+  },
+  {
+   "t": 52.93,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 53.13,
+   "type": "token",
+   "text": " Li"
+  },
+  {
+   "t": 53.34,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 53.54,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 53.75,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 53.95,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 54.16,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 54.37,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 54.58,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 54.78,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 54.99,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 55.2,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 55.4,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 55.61,
+   "type": "token",
+   "text": "3"
+  },
+  {
+   "t": 55.81,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 56.01,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 56.21,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 56.41,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 56.61,
+   "type": "token",
+   "text": " O"
+  },
+  {
+   "t": 56.81,
+   "type": "token",
+   "text": "uv"
+  },
+  {
+   "t": 57.01,
+   "type": "token",
+   "text": "rier"
+  },
+  {
+   "t": 57.21,
+   "type": "token",
+   "text": " At"
+  },
+  {
+   "t": 57.41,
+   "type": "token",
+   "text": "elier"
+  },
+  {
+   "t": 57.62,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 57.83,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 58.03,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 58.23,
+   "type": "token",
+   "text": " Start"
+  },
+  {
+   "t": 58.43,
+   "type": "token",
+   "text": " People"
+  },
+  {
+   "t": 58.63,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 58.82,
+   "type": "token",
+   "text": " Li"
+  },
+  {
+   "t": 59.02,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 59.3,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 59.51,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 59.72,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 59.92,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 60.12,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 60.32,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 60.52,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 60.73,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 60.93,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 61.13,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 61.33,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 61.53,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 61.73,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 61.93,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 62.13,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 62.32,
+   "type": "token",
+   "text": " Et"
+  },
+  {
+   "t": 62.53,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 62.73,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 62.93,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 63.16,
+   "type": "token",
+   "text": " inf"
+  },
+  {
+   "t": 63.38,
+   "type": "token",
+   "text": "irm"
+  },
+  {
+   "t": 63.59,
+   "type": "token",
+   "text": "ier"
+  },
+  {
+   "t": 63.79,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 63.99,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 64.2,
+   "type": "token",
+   "text": " et"
+  },
+  {
+   "t": 64.41,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 64.62,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 64.83,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 65.04,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 65.25,
+   "type": "token",
+   "text": " aide"
+  },
+  {
+   "t": 65.45,
+   "type": "token",
+   "text": "-so"
+  },
+  {
+   "t": 65.66,
+   "type": "token",
+   "text": "ignant"
+  },
+  {
+   "t": 65.87,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 66.07,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 66.27,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 66.47,
+   "type": "token",
+   "text": " C"
+  },
+  {
+   "t": 66.67,
+   "type": "token",
+   "text": "RO"
+  },
+  {
+   "t": 66.87,
+   "type": "token",
+   "text": "IX"
+  },
+  {
+   "t": 67.07,
+   "type": "token",
+   "text": " JA"
+  },
+  {
+   "t": 67.27,
+   "type": "token",
+   "text": "UNE"
+  },
+  {
+   "t": 67.48,
+   "type": "token",
+   "text": " ET"
+  },
+  {
+   "t": 67.69,
+   "type": "token",
+   "text": " BL"
+  },
+  {
+   "t": 67.89,
+   "type": "token",
+   "text": "ANC"
+  },
+  {
+   "t": 68.1,
+   "type": "token",
+   "text": "HE"
+  },
+  {
+   "t": 68.3,
+   "type": "token",
+   "text": " L"
+  },
+  {
+   "t": 68.5,
+   "type": "token",
+   "text": "IE"
+  },
+  {
+   "t": 68.7,
+   "type": "token",
+   "text": "GE"
+  },
+  {
+   "t": 68.9,
+   "type": "token",
+   "text": "-H"
+  },
+  {
+   "t": 69.1,
+   "type": "token",
+   "text": "UY"
+  },
+  {
+   "t": 69.3,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 69.5,
+   "type": "token",
+   "text": "WARE"
+  },
+  {
+   "t": 69.7,
+   "type": "token",
+   "text": "M"
+  },
+  {
+   "t": 69.9,
+   "type": "token",
+   "text": "ME"
+  },
+  {
+   "t": 70.11,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 70.31,
+   "type": "token",
+   "text": " Li"
+  },
+  {
+   "t": 70.51,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 70.72,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 70.92,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 71.12,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 71.32,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 71.52,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 71.73,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 71.93,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 72.13,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 72.33,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 72.53,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 72.73,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 72.93,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 73.13,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 73.33,
+   "type": "token",
+   "text": ")\n\n"
+  },
+  {
+   "t": 73.53,
+   "type": "token",
+   "text": "Les"
+  },
+  {
+   "t": 73.73,
+   "type": "token",
+   "text": " off"
+  },
+  {
+   "t": 73.94,
+   "type": "token",
+   "text": "res"
+  },
+  {
+   "t": 74.16,
+   "type": "token",
+   "text": " peuvent"
+  },
+  {
+   "t": 74.37,
+   "type": "token",
+   "text": " changer"
+  },
+  {
+   "t": 74.58,
+   "type": "token",
+   "text": " rapidement"
+  },
+  {
+   "t": 74.79,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 74.99,
+   "type": "token",
+   "text": " alors"
+  },
+  {
+   "t": 75.2,
+   "type": "token",
+   "text": " n"
+  },
+  {
+   "t": 75.43,
+   "type": "token",
+   "text": "'h"
+  },
+  {
+   "t": 75.64,
+   "type": "token",
+   "text": "és"
+  },
+  {
+   "t": 75.84,
+   "type": "token",
+   "text": "itez"
+  },
+  {
+   "t": 76.07,
+   "type": "token",
+   "text": " pas"
+  },
+  {
+   "t": 76.27,
+   "type": "token",
+   "text": " à"
+  },
+  {
+   "t": 76.47,
+   "type": "token",
+   "text": " en"
+  },
+  {
+   "t": 76.67,
+   "type": "token",
+   "text": " savoir"
+  },
+  {
+   "t": 76.87,
+   "type": "token",
+   "text": " plus"
+  },
+  {
+   "t": 77.08,
+   "type": "token",
+   "text": " sur"
+  },
+  {
+   "t": 77.28,
+   "type": "token",
+   "text": " cel"
+  },
+  {
+   "t": 77.48,
+   "type": "token",
+   "text": "les"
+  },
+  {
+   "t": 77.68,
+   "type": "token",
+   "text": " qui"
+  },
+  {
+   "t": 77.88,
+   "type": "token",
+   "text": " vous"
+  },
+  {
+   "t": 78.08,
+   "type": "token",
+   "text": " intéress"
+  },
+  {
+   "t": 78.28,
+   "type": "token",
+   "text": "ent"
+  },
+  {
+   "t": 78.48,
    "type": "token",
    "text": "."
   },
   {
-   "t": 19.17,
-   "type": "token",
-   "text": " Ser"
-  },
-  {
-   "t": 19.38,
-   "type": "token",
-   "text": "ait"
-  },
-  {
-   "t": 19.57,
-   "type": "token",
-   "text": "-il"
-  },
-  {
-   "t": 19.76,
-   "type": "token",
-   "text": " possible"
-  },
-  {
-   "t": 19.94,
-   "type": "token",
-   "text": " de"
-  },
-  {
-   "t": 20.16,
-   "type": "token",
-   "text": " recher"
-  },
-  {
-   "t": 20.35,
-   "type": "token",
-   "text": "cher"
-  },
-  {
-   "t": 20.54,
-   "type": "token",
-   "text": " dans"
-  },
-  {
-   "t": 20.74,
-   "type": "token",
-   "text": " une"
-  },
-  {
-   "t": 20.94,
-   "type": "token",
-   "text": " autre"
-  },
-  {
-   "t": 21.14,
-   "type": "token",
-   "text": " ville"
-  },
-  {
-   "t": 21.35,
-   "type": "token",
-   "text": " pro"
-  },
-  {
-   "t": 21.55,
-   "type": "token",
-   "text": "che"
-  },
-  {
-   "t": 21.75,
-   "type": "token",
-   "text": " comme"
-  },
-  {
-   "t": 21.96,
-   "type": "token",
-   "text": " Nam"
-  },
-  {
-   "t": 22.15,
-   "type": "token",
-   "text": "ur"
-  },
-  {
-   "t": 22.34,
-   "type": "token",
-   "text": " ou"
-  },
-  {
-   "t": 22.56,
-   "type": "token",
-   "text": " Char"
-  },
-  {
-   "t": 22.76,
-   "type": "token",
-   "text": "ler"
-  },
-  {
-   "t": 22.97,
-   "type": "token",
-   "text": "oi"
-  },
-  {
-   "t": 23.18,
-   "type": "token",
-   "text": " ?"
-  },
-  {
-   "t": 23.37,
+   "t": 78.69,
    "type": "done",
-   "text": "Désolé, il n'y a actuellement aucune offre de job étudiant disponible à Liège. Essayons d'élargir notre recherche. Serait-il possible de rechercher dans une autre ville proche comme Namur ou Charleroi ?",
+   "text": "Voici quelques offres d'emploi étudiant à Liège :\n\n- Employé administratif étudiant - Start People, Liège (id: forem:2167500)\n- Etudiant(s) & Flexi(s) - Serveurs - Itzu Jobs, Liège (id: forem:2162344)\n- Ouvrier Atelier étudiant - Start People, Liège (id: forem:2155802)\n- Etudiant·e infirmier·e et étudiant·e aide-soignant·e - CROIX JAUNE ET BLANCHE LIEGE-HUY-WAREMME, Liège (id: forem:2147488)\n\nLes offres peuvent changer rapidement, alors n'hésitez pas à en savoir plus sur celles qui vous intéressent.",
    "stats": {
-    "eval_count": 90,
-    "eval_duration": 16180928000,
-    "prompt_eval_count": 4519,
-    "total_duration": 23307798900,
+    "eval_count": 220,
+    "eval_duration": 44433054000,
+    "prompt_eval_count": 6512,
+    "total_duration": 78451996900,
     "tool_rounds": 1,
     "tool_runs": 1,
-    "elapsed_s": 23.37,
+    "elapsed_s": 78.69,
     "model": "qwen2.5:7b"
    }
   }

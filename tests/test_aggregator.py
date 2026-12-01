@@ -136,3 +136,10 @@ def test_a_language_filter_with_results_is_left_alone(dbp):
     forem = Fake([job(1)])
     out = search_all(JobQuery(language="nl"), forem, Fake(), db_path=dbp)
     assert out.notes == [] and all(q.language == "nl" for q in forem.queries)
+
+
+def test_providers_only_receive_search_filters_never_a_cv_or_a_profile():
+    """Privacy: what a job source can ever be sent is a JobQuery. If someone adds a field, this test makes them think."""
+    from app.providers.base import JobQuery
+    assert set(JobQuery.model_fields) == {"keywords", "job_type", "region", "city", "radius_km", "language",
+                                          "experience_level", "limit"}

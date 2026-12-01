@@ -106,15 +106,35 @@ def invented_titles(answer: str, evidence: str) -> list[str]:
     if '"jobs"' not in evidence:
         return []
     haystack = _plain(evidence)
+    known_titles = _titles_in(evidence)
     missing = []
     for phrase in _BOLD.findall(answer):
         words = _plain(phrase).split()
         title_like = len(words) >= 3 or any(sep in phrase for sep in (" - ", "|", "&", "/"))   # precision over recall
         if not title_like or phrase.strip()[0].isdigit() or _SCORE.search(phrase):
             continue
-        if _plain(phrase) not in haystack:
+        plain = _plain(phrase)
+        # fine when the phrase is in the results, or when it CONTAINS a real title: models often bold the whole line
+        # "Title - Company, City (id: ...)", and in the JSON the title and the company are separate fields
+        if plain not in haystack and not any(title in plain for title in known_titles):
             missing.append(phrase.strip())
     return missing
+
+
+_TITLE_FIELD = re.compile(r'"title":\s*"((?:[^"\\]|\\.)*)"')
+
+
+def _titles_in(evidence: str) -> set[str]:
+    """The vacancy titles (plain form) that the tool results contained. Very short ones are ignored (too easy to match)."""
+    titles = set()
+    for raw in _TITLE_FIELD.findall(evidence):
+        try:
+            plain = _plain(json.loads(f'"{raw}"'))
+        except ValueError:
+            plain = _plain(raw)
+        if len(plain) >= 8:
+            titles.add(plain)
+    return titles
 
 
 def ungrounded_claims(answer: str, evidence: str) -> list[str]:

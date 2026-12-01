@@ -4,471 +4,417 @@
  "scenario": "S4",
  "question": "Is there a job as an astronaut in Mechelen?",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-11-27T14:22:52+00:00",
- "original_seconds": 40.2,
- "data_note": "real Le Forem snapshot of 2026-11-27 (108 offers), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-01T11:22:43+00:00",
+ "original_seconds": 52.4,
+ "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 1.18,
+   "t": 1.38,
    "type": "token",
    "text": "I"
   },
   {
-   "t": 1.36,
+   "t": 1.58,
    "type": "token",
    "text": "'m"
   },
   {
-   "t": 1.53,
+   "t": 1.77,
    "type": "token",
    "text": " sorry"
   },
   {
-   "t": 1.7,
+   "t": 1.97,
    "type": "token",
    "text": ","
   },
   {
-   "t": 1.88,
+   "t": 2.16,
    "type": "token",
    "text": " but"
   },
   {
-   "t": 2.09,
+   "t": 2.36,
    "type": "token",
    "text": " current"
   },
   {
-   "t": 2.29,
+   "t": 2.55,
    "type": "token",
    "text": " job"
   },
   {
-   "t": 2.47,
+   "t": 2.75,
    "type": "token",
    "text": " vacancies"
   },
   {
-   "t": 2.65,
+   "t": 2.95,
    "type": "token",
    "text": " for"
   },
   {
-   "t": 2.83,
+   "t": 3.15,
    "type": "token",
    "text": " astronauts"
   },
   {
-   "t": 3.01,
+   "t": 3.34,
    "type": "token",
    "text": " are"
   },
   {
-   "t": 3.18,
+   "t": 3.53,
    "type": "token",
-   "text": " quite"
+   "text": " very"
   },
   {
-   "t": 3.36,
+   "t": 3.74,
    "type": "token",
    "text": " rare"
   },
   {
-   "t": 3.53,
+   "t": 3.93,
    "type": "token",
    "text": " and"
   },
   {
-   "t": 3.7,
+   "t": 4.13,
    "type": "token",
    "text": " not"
   },
   {
-   "t": 3.88,
+   "t": 4.33,
    "type": "token",
    "text": " typically"
   },
   {
-   "t": 4.06,
+   "t": 4.52,
    "type": "token",
    "text": " found"
   },
   {
-   "t": 4.27,
+   "t": 4.72,
    "type": "token",
    "text": " in"
   },
   {
-   "t": 4.45,
+   "t": 4.91,
    "type": "token",
    "text": " Mech"
   },
   {
-   "t": 4.63,
+   "t": 5.11,
    "type": "token",
    "text": "elen"
   },
   {
-   "t": 4.83,
+   "t": 5.3,
    "type": "token",
    "text": " or"
   },
   {
-   "t": 5.05,
-   "type": "token",
-   "text": " anywhere"
-  },
-  {
-   "t": 5.24,
-   "type": "token",
-   "text": " in"
-  },
-  {
-   "t": 5.42,
+   "t": 5.5,
    "type": "token",
    "text": " Belgium"
   },
   {
-   "t": 5.6,
+   "t": 5.75,
    "type": "token",
    "text": "."
-  },
-  {
-   "t": 5.78,
-   "type": "token",
-   "text": " For"
   },
   {
    "t": 5.95,
    "type": "token",
-   "text": " such"
+   "text": " Astr"
   },
   {
-   "t": 6.12,
+   "t": 6.15,
    "type": "token",
-   "text": " specific"
+   "text": "onaut"
   },
   {
-   "t": 6.29,
+   "t": 6.34,
    "type": "token",
-   "text": " roles"
+   "text": " positions"
   },
   {
-   "t": 6.46,
+   "t": 6.55,
    "type": "token",
-   "text": ","
+   "text": " are"
   },
   {
-   "t": 6.63,
+   "t": 6.75,
    "type": "token",
-   "text": " it"
+   "text": " usually"
   },
   {
-   "t": 6.8,
+   "t": 6.95,
    "type": "token",
-   "text": "'s"
+   "text": " advertised"
   },
   {
-   "t": 6.98,
+   "t": 7.14,
    "type": "token",
-   "text": " best"
+   "text": " by"
   },
   {
-   "t": 7.16,
+   "t": 7.34,
    "type": "token",
-   "text": " to"
-  },
-  {
-   "t": 7.35,
-   "type": "token",
-   "text": " check"
+   "text": " space"
   },
   {
    "t": 7.54,
    "type": "token",
-   "text": " international"
+   "text": " agencies"
   },
   {
-   "t": 7.74,
-   "type": "token",
-   "text": " opportunities"
-  },
-  {
-   "t": 7.92,
-   "type": "token",
-   "text": " or"
-  },
-  {
-   "t": 8.1,
-   "type": "token",
-   "text": " organizations"
-  },
-  {
-   "t": 8.29,
-   "type": "token",
-   "text": " directly"
-  },
-  {
-   "t": 8.49,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 8.68,
-   "type": "token",
-   "text": " Would"
-  },
-  {
-   "t": 8.86,
-   "type": "token",
-   "text": " you"
-  },
-  {
-   "t": 9.06,
+   "t": 7.75,
    "type": "token",
    "text": " like"
   },
   {
-   "t": 9.26,
+   "t": 7.94,
    "type": "token",
-   "text": " to"
+   "text": " ESA"
   },
   {
-   "t": 9.45,
+   "t": 8.14,
    "type": "token",
-   "text": " explore"
+   "text": " ("
   },
   {
-   "t": 9.64,
+   "t": 8.36,
    "type": "token",
-   "text": " other"
+   "text": "European"
   },
   {
-   "t": 9.82,
+   "t": 8.56,
    "type": "token",
-   "text": " job"
+   "text": " Space"
   },
   {
-   "t": 10.0,
+   "t": 8.77,
    "type": "token",
-   "text": " types"
+   "text": " Agency"
   },
   {
-   "t": 10.19,
+   "t": 8.98,
    "type": "token",
-   "text": " in"
+   "text": ")"
   },
   {
-   "t": 10.37,
+   "t": 9.18,
    "type": "token",
-   "text": " Mech"
+   "text": " and"
   },
   {
-   "t": 10.55,
+   "t": 9.39,
    "type": "token",
-   "text": "elen"
+   "text": " NASA"
   },
   {
-   "t": 10.74,
-   "type": "token",
-   "text": " instead"
-  },
-  {
-   "t": 10.92,
-   "type": "token",
-   "text": "?"
-  },
-  {
-   "t": 11.1,
-   "type": "token",
-   "text": " If"
-  },
-  {
-   "t": 11.28,
-   "type": "token",
-   "text": " you"
-  },
-  {
-   "t": 11.46,
-   "type": "token",
-   "text": "'re"
-  },
-  {
-   "t": 11.66,
-   "type": "token",
-   "text": " interested"
-  },
-  {
-   "t": 11.85,
-   "type": "token",
-   "text": " in"
-  },
-  {
-   "t": 12.06,
-   "type": "token",
-   "text": " customer"
-  },
-  {
-   "t": 12.26,
-   "type": "token",
-   "text": " service"
-  },
-  {
-   "t": 12.45,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 12.63,
-   "type": "token",
-   "text": " administration"
-  },
-  {
-   "t": 12.81,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 12.99,
-   "type": "token",
-   "text": " or"
-  },
-  {
-   "t": 13.17,
-   "type": "token",
-   "text": " events"
-  },
-  {
-   "t": 13.37,
-   "type": "token",
-   "text": "—"
-  },
-  {
-   "t": 13.55,
-   "type": "token",
-   "text": "fields"
-  },
-  {
-   "t": 13.75,
-   "type": "token",
-   "text": " where"
-  },
-  {
-   "t": 13.94,
-   "type": "token",
-   "text": " you"
-  },
-  {
-   "t": 14.12,
-   "type": "token",
-   "text": " have"
-  },
-  {
-   "t": 14.3,
-   "type": "token",
-   "text": " experience"
-  },
-  {
-   "t": 14.48,
-   "type": "token",
-   "text": "—"
-  },
-  {
-   "t": 14.66,
-   "type": "token",
-   "text": "there"
-  },
-  {
-   "t": 14.84,
-   "type": "token",
-   "text": " might"
-  },
-  {
-   "t": 15.04,
-   "type": "token",
-   "text": " be"
-  },
-  {
-   "t": 15.23,
-   "type": "token",
-   "text": " some"
-  },
-  {
-   "t": 15.43,
-   "type": "token",
-   "text": " relevant"
-  },
-  {
-   "t": 15.64,
-   "type": "token",
-   "text": " options"
-  },
-  {
-   "t": 15.82,
-   "type": "token",
-   "text": " available"
-  },
-  {
-   "t": 16.01,
+   "t": 9.59,
    "type": "token",
    "text": "."
   },
   {
-   "t": 16.2,
+   "t": 9.78,
    "type": "token",
-   "text": " Shall"
+   "text": " For"
   },
   {
-   "t": 16.37,
+   "t": 10.03,
    "type": "token",
-   "text": " we"
+   "text": " now"
   },
   {
-   "t": 16.55,
+   "t": 10.26,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 10.51,
+   "type": "token",
+   "text": " I"
+  },
+  {
+   "t": 10.74,
+   "type": "token",
+   "text": " can"
+  },
+  {
+   "t": 11.0,
+   "type": "token",
+   "text": " help"
+  },
+  {
+   "t": 11.25,
+   "type": "token",
+   "text": " you"
+  },
+  {
+   "t": 11.48,
    "type": "token",
    "text": " search"
   },
   {
-   "t": 16.72,
+   "t": 11.7,
    "type": "token",
    "text": " for"
   },
   {
-   "t": 16.89,
+   "t": 11.91,
    "type": "token",
-   "text": " those"
+   "text": " other"
   },
   {
-   "t": 17.08,
+   "t": 12.14,
+   "type": "token",
+   "text": " student"
+  },
+  {
+   "t": 12.39,
+   "type": "token",
+   "text": " jobs"
+  },
+  {
+   "t": 12.61,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 12.82,
+   "type": "token",
+   "text": " intern"
+  },
+  {
+   "t": 13.04,
+   "type": "token",
+   "text": "ships"
+  },
+  {
+   "t": 13.26,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 13.52,
+   "type": "token",
+   "text": " or"
+  },
+  {
+   "t": 13.78,
+   "type": "token",
+   "text": " part"
+  },
+  {
+   "t": 14.02,
+   "type": "token",
+   "text": "-time"
+  },
+  {
+   "t": 14.26,
+   "type": "token",
+   "text": " positions"
+  },
+  {
+   "t": 14.48,
+   "type": "token",
+   "text": " in"
+  },
+  {
+   "t": 14.69,
+   "type": "token",
+   "text": " Mech"
+  },
+  {
+   "t": 14.91,
+   "type": "token",
+   "text": "elen"
+  },
+  {
+   "t": 15.14,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 15.41,
+   "type": "token",
+   "text": " Would"
+  },
+  {
+   "t": 15.66,
+   "type": "token",
+   "text": " you"
+  },
+  {
+   "t": 15.88,
+   "type": "token",
+   "text": " like"
+  },
+  {
+   "t": 16.1,
+   "type": "token",
+   "text": " to"
+  },
+  {
+   "t": 16.38,
+   "type": "token",
+   "text": " search"
+  },
+  {
+   "t": 16.68,
+   "type": "token",
+   "text": " for"
+  },
+  {
+   "t": 16.93,
+   "type": "token",
+   "text": " something"
+  },
+  {
+   "t": 17.16,
+   "type": "token",
+   "text": " else"
+  },
+  {
+   "t": 17.38,
    "type": "token",
    "text": "?"
   },
   {
-   "t": 17.25,
+   "t": 17.6,
    "type": "retract",
    "reason": "The model answered without searching."
   },
   {
-   "t": 26.36,
+   "t": 31.84,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
+    "language": "",
+    "limit": 5,
+    "region": "flanders",
     "city": "Mechelen",
-    "keywords": "customer service, administration, events"
+    "job_type": "student",
+    "keywords": "assistant"
    }
   },
   {
-   "t": 26.39,
+   "t": 32.13,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 23,
+   "duration_ms": 283,
    "data": {
     "count": 0,
-    "data_source": "live",
+    "data_source": "cached",
     "snapshot_date": null,
-    "notes": [],
+    "notes": [
+     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+    ],
     "attribution": [
      {
       "text": "Le Forem - Open Data Wallonie-Bruxelles (CC BY-SA 4.0)",
@@ -479,227 +425,282 @@
    }
   },
   {
-   "t": 31.94,
+   "t": 40.2,
    "type": "token",
    "text": "I"
   },
   {
-   "t": 32.15,
+   "t": 40.46,
    "type": "token",
-   "text": "'ve"
+   "text": " checked"
   },
   {
-   "t": 32.4,
-   "type": "token",
-   "text": " searched"
-  },
-  {
-   "t": 32.61,
+   "t": 40.72,
    "type": "token",
    "text": " for"
   },
   {
-   "t": 32.83,
+   "t": 40.96,
+   "type": "token",
+   "text": " student"
+  },
+  {
+   "t": 41.21,
    "type": "token",
    "text": " jobs"
   },
   {
-   "t": 33.03,
-   "type": "token",
-   "text": " related"
-  },
-  {
-   "t": 33.24,
-   "type": "token",
-   "text": " to"
-  },
-  {
-   "t": 33.44,
-   "type": "token",
-   "text": " customer"
-  },
-  {
-   "t": 33.64,
-   "type": "token",
-   "text": " service"
-  },
-  {
-   "t": 33.84,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 34.03,
-   "type": "token",
-   "text": " administration"
-  },
-  {
-   "t": 34.22,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 34.41,
-   "type": "token",
-   "text": " and"
-  },
-  {
-   "t": 34.61,
-   "type": "token",
-   "text": " events"
-  },
-  {
-   "t": 34.8,
+   "t": 41.44,
    "type": "token",
    "text": " in"
   },
   {
-   "t": 34.98,
+   "t": 41.68,
    "type": "token",
    "text": " Mech"
   },
   {
-   "t": 35.16,
+   "t": 41.92,
    "type": "token",
    "text": "elen"
   },
   {
-   "t": 35.34,
+   "t": 42.15,
    "type": "token",
-   "text": ","
+   "text": " with"
   },
   {
-   "t": 35.52,
+   "t": 42.38,
    "type": "token",
-   "text": " but"
+   "text": " the"
   },
   {
-   "t": 35.7,
+   "t": 42.62,
    "type": "token",
-   "text": " there"
+   "text": " keyword"
   },
   {
-   "t": 35.88,
+   "t": 42.83,
    "type": "token",
-   "text": " are"
+   "text": " \""
   },
   {
-   "t": 36.06,
+   "t": 43.05,
+   "type": "token",
+   "text": "assistant"
+  },
+  {
+   "t": 43.28,
+   "type": "token",
+   "text": "\""
+  },
+  {
+   "t": 43.51,
+   "type": "token",
+   "text": " and"
+  },
+  {
+   "t": 43.74,
+   "type": "token",
+   "text": " found"
+  },
+  {
+   "t": 44.0,
    "type": "token",
    "text": " no"
   },
   {
-   "t": 36.24,
+   "t": 44.25,
    "type": "token",
    "text": " current"
   },
   {
-   "t": 36.43,
+   "t": 44.53,
    "type": "token",
    "text": " vacancies"
   },
   {
-   "t": 36.61,
-   "type": "token",
-   "text": " available"
-  },
-  {
-   "t": 36.8,
+   "t": 44.77,
    "type": "token",
    "text": "."
   },
   {
-   "t": 36.99,
+   "t": 45.04,
+   "type": "token",
+   "text": " The"
+  },
+  {
+   "t": 45.26,
+   "type": "token",
+   "text": " data"
+  },
+  {
+   "t": 45.48,
+   "type": "token",
+   "text": " may"
+  },
+  {
+   "t": 45.73,
+   "type": "token",
+   "text": " be"
+  },
+  {
+   "t": 45.98,
+   "type": "token",
+   "text": " outdated"
+  },
+  {
+   "t": 46.23,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 46.45,
+   "type": "token",
+   "text": " as"
+  },
+  {
+   "t": 46.66,
+   "type": "token",
+   "text": " it"
+  },
+  {
+   "t": 46.89,
+   "type": "token",
+   "text": " was"
+  },
+  {
+   "t": 47.1,
+   "type": "token",
+   "text": " last"
+  },
+  {
+   "t": 47.32,
+   "type": "token",
+   "text": " refreshed"
+  },
+  {
+   "t": 47.54,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 47.76,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 47.97,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 48.18,
+   "type": "token",
+   "text": " hours"
+  },
+  {
+   "t": 48.4,
+   "type": "token",
+   "text": " ago"
+  },
+  {
+   "t": 48.62,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 48.84,
    "type": "token",
    "text": " Would"
   },
   {
-   "t": 37.18,
+   "t": 49.08,
    "type": "token",
    "text": " you"
   },
   {
-   "t": 37.38,
+   "t": 49.3,
    "type": "token",
    "text": " like"
   },
   {
-   "t": 37.57,
+   "t": 49.53,
    "type": "token",
    "text": " to"
   },
   {
-   "t": 37.79,
+   "t": 49.75,
    "type": "token",
-   "text": " explore"
+   "text": " search"
   },
   {
-   "t": 37.99,
+   "t": 49.95,
+   "type": "token",
+   "text": " for"
+  },
+  {
+   "t": 50.17,
+   "type": "token",
+   "text": " a"
+  },
+  {
+   "t": 50.39,
+   "type": "token",
+   "text": " different"
+  },
+  {
+   "t": 50.63,
+   "type": "token",
+   "text": " type"
+  },
+  {
+   "t": 50.84,
+   "type": "token",
+   "text": " of"
+  },
+  {
+   "t": 51.06,
    "type": "token",
    "text": " job"
   },
   {
-   "t": 38.18,
-   "type": "token",
-   "text": " opportunities"
-  },
-  {
-   "t": 38.38,
-   "type": "token",
-   "text": " in"
-  },
-  {
-   "t": 38.57,
-   "type": "token",
-   "text": " a"
-  },
-  {
-   "t": 38.76,
-   "type": "token",
-   "text": " different"
-  },
-  {
-   "t": 38.95,
-   "type": "token",
-   "text": " city"
-  },
-  {
-   "t": 39.15,
+   "t": 51.3,
    "type": "token",
    "text": " or"
   },
   {
-   "t": 39.37,
+   "t": 51.51,
    "type": "token",
-   "text": " a"
+   "text": " try"
   },
   {
-   "t": 39.56,
+   "t": 51.71,
    "type": "token",
-   "text": " different"
+   "text": " again"
   },
   {
-   "t": 39.75,
+   "t": 51.94,
    "type": "token",
-   "text": " field"
+   "text": " later"
   },
   {
-   "t": 39.95,
+   "t": 52.15,
    "type": "token",
    "text": "?"
   },
   {
-   "t": 40.17,
+   "t": 52.39,
    "type": "done",
-   "text": "I've searched for jobs related to customer service, administration, and events in Mechelen, but there are no current vacancies available. Would you like to explore job opportunities in a different city or a different field?",
+   "text": "I checked for student jobs in Mechelen with the keyword \"assistant\" and found no current vacancies. The data may be outdated, as it was last refreshed 51 hours ago. Would you like to search for a different type of job or try again later?",
    "stats": {
-    "eval_count": 163,
-    "eval_duration": 30071946000,
-    "prompt_eval_count": 6975,
-    "total_duration": 40082424400,
+    "eval_count": 181,
+    "eval_duration": 38384977000,
+    "prompt_eval_count": 9064,
+    "total_duration": 52033980200,
     "tool_rounds": 1,
     "tool_runs": 1,
-    "elapsed_s": 40.17,
+    "elapsed_s": 52.39,
     "model": "qwen2.5:7b"
    }
   }

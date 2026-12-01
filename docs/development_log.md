@@ -28,7 +28,7 @@ test details in [testing.md](testing.md).
 | 15 | Benchmark (two stages) and model selection | done (final model: qwen2.5:7b); manual letter scores by the team still open |
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | done |
 | 17 | Map and watchlist | done |
-| 18 | README, final docs, polish | |
+| 18 | README, final docs, polish | done (demo rehearsal and manual letter scores still open) |
 
 ## Architecture at a glance
 
@@ -432,3 +432,20 @@ Limits: 20 saved searches, 50 vacancies looked at per search, the same filters a
 4. Live test with the real model (`qwen2.5:7b`, database copy, Adzuna keys blank): "Keep an eye on student jobs in Brussels" -> `save_search`; "Is there anything new?" -> `check_new_jobs`, correct answer. The first answer said "you will be notified", which promised alerts that do not exist: the tool message now says so and the UI hint was rewritten.
 
 **Run:** open the Map tab; Jobs tab -> Watchlist -> "Watch this search" / "Check"; `python -m uitest.smoke`.
+
+## Commit 18 - Final documentation, demo recordings and a guard fix
+**What:** the documents the brief asks for, the demo recordings on the full vacancy list, and one bug that the recording found.
+
+**Documents:** `README.md` rewritten (what it does, screenshots, setup in 5 commands, everyday commands, benchmark result, data honesty, versions, privacy); `docs/architecture.md` (diagram, agent loop, guards, tools, data, teams, memory, robustness);
+`docs/requirements_checklist.md` (every requirement of the assignment -> code -> test, with an honest list of what is still open); `docs/demo_script.md` (final model filled in, optional extras Map / knowledge question / watchlist, plan B for "no internet", two more likely questions including the prompt-injection weakness).
+
+**Demo recordings on the full list.** New option `python -m app.demo record --scenario S1 --copy`: the real agent runs on a **temporary copy** of today's full Le Forem list (24 834 offers) with the fictional CV and **no Adzuna keys**; the user's tracker, searches and Adzuna budget are never touched (test: `test_copy_environment_leaves_the_real_data_alone` compares the real file byte for byte).
+All four scenarios were re-recorded with `qwen2.5:7b`: S1 110 s (`search_jobs`, `match_cv`), S2 59 s, S3 79 s, S4 52 s.
+
+**Bug found by the recording (guard false positive).** The first S1 recording ended with "Sorry, I could not verify any vacancies": the guard had thrown away two **correct** answers. The model had written a whole line in bold, `**Title - Company, City (id: forem:1)**`,
+and the guard looked for that whole phrase in the tool result, where title and company are separate JSON fields, so it never matched. Fix: a bold phrase is accepted when it *contains* a real title from the results; an invented title is still caught (two regression tests).
+The old recordings (2026-11-27) were made before this check existed, which is why nobody saw it earlier. A live demo of S1 would have failed in front of the audience; this is exactly why the recordings are re-made after every change of the guards.
+
+**Other:** new privacy test (`JobQuery` is the only thing a job source can receive); web tests know the Leaflet files and their licences; `docs/img/ui_*.png` for the README.
+
+**Run:** `python -m app.demo record --scenario S1 --copy` (also S2, S3, S4), `python -m app.demo list`.
