@@ -13,7 +13,7 @@ Two kinds of tests, with different purposes.
 
 ## Automated tests
 
-Run all: `.venv\Scripts\python -m pytest` (464 tests at the time of writing, plus 14 JavaScript tests).
+Run all: `.venv\Scripts\python -m pytest` (465 tests at the time of writing, plus 14 JavaScript tests).
 Rule: a commit is made only when this prints **no failures**.
 
 | File | Tests | What it protects |
@@ -63,7 +63,8 @@ Every experiment worth remembering is written down in [experiments_log.md](exper
 | Command | What it checks | Needs |
 |---|---|---|
 | `node --test tests/js/util.test.js` | the JavaScript helpers: HTML escaping, links, lists, SSE parsing, formatting | Node.js |
-| `python -m uitest.smoke` | a real headless Edge clicks through the whole UI (85 checks: chat, Jobs, Map and watchlist, Tracker, Profile incl. agent teams, system check, Demo panel and replay, phone, Ollama down), screenshots to `eval/results/ui/` | Microsoft Edge |
+| `python -m uitest.smoke` | a real headless Edge clicks through the whole UI (90 checks: chat, knowledge question, Jobs, Map and watchlist, Tracker, Profile incl. agent teams, system check, Demo panel and replay, phone, Ollama down), screenshots to `eval/results/ui/` | Microsoft Edge |
+| `python -m uitest.rehearsal --part 1` (also 2, 3, 4) | the demo script played in a real headless Edge against the **real server and the real model** on a temporary copy of the database (no Adzuna, fictional CV), with the time of every step; 45 checks over four parts | Microsoft Edge, Ollama with the model |
 
 `uitest/scripted_server.py` runs the real server, agent loop and tools with a *scripted model*, so a whole conversation takes seconds instead of minutes.
 Everything is real except the words the "model" says and the text of the cover letter.

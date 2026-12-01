@@ -165,7 +165,7 @@ def test_search_knowledge_tool_returns_passages_with_sources(monkeypatch):
     result = call_tool("search_knowledge", {"query": "do dogs bark?"})
     assert result["ok"]
     data = result["data"]
-    assert data["passages"][0]["source"] == "sample.md" and "Source files: sample.md" in data["attribution"]
+    assert data["passages"][0]["source"] == "sample.md" and "Source files: sample.md" in data["sources"]
 
 
 def test_search_knowledge_tool_handles_no_match_and_bad_arguments(monkeypatch):
@@ -236,3 +236,17 @@ def test_forced_lookup_is_not_used_for_ordinary_vacancy_questions():
     a, _ = agent(says("Sure."), says("Still nothing."))
     events = list(a.run("Find student jobs in Brussels"))
     assert [e for e in events if e["type"] == "tool_call"] == []
+
+
+def test_the_tool_gives_its_sources_as_links_like_the_vacancy_tools(monkeypatch):
+    """The web page reads `attribution` as a LIST of {text, url}. A string there once made the whole chat show
+    'Lost the connection' (found in the demo rehearsal), so the shape is tested."""
+    monkeypatch.setattr("app.tools.knowledge.search", lambda q, limit=3: {"method": "vectors", "passages": [
+        {"source": "a.md", "title": "File A", "section": "S", "text": "t", "score": 0.8,
+         "origin": "Source: Example (https://example.org/a). Checked: 2026-01-01."},
+        {"source": "a.md", "title": "File A", "section": "T", "text": "u", "score": 0.7,
+         "origin": "Source: Example (https://example.org/a). Checked: 2026-01-01."},
+        {"source": "b.md", "title": "File B", "section": "S", "text": "v", "score": 0.6, "origin": "Source: team notes."}]})
+    data = call_tool("search_knowledge", {"query": "anything"})["data"]
+    assert data["attribution"] == [{"text": "File A (a.md)", "url": "https://example.org/a"}]      # one per file, only with a URL
+    assert "b.md" in data["sources"]

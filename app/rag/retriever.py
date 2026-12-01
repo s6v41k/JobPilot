@@ -45,7 +45,7 @@ def _by_words(question: str, chunks: list[Chunk]) -> list[tuple[float, Chunk]]:
 def search(question: str, limit: int = 3, chunks: list[Chunk] | None = None) -> dict[str, Any]:
     """The best passages for the question, most similar first.
 
-    Returns {"method": "vectors" | "words", "passages": [{source, section, text, origin, score}]}.
+    Returns {"method": "vectors" | "words", "passages": [{source, title, section, text, origin, score}]}.
     `passages` is empty when nothing in the knowledge files is about the question."""
     chunks = chunks if chunks is not None else load_chunks()
     if not chunks:
@@ -55,6 +55,7 @@ def search(question: str, limit: int = 3, chunks: list[Chunk] | None = None) -> 
     except LLMError:
         scored, method, floor = _by_words(question, chunks), "words", MIN_WORD_OVERLAP
     scored.sort(key=lambda pair: pair[0], reverse=True)
-    passages = [{"source": c.source, "section": c.section, "text": c.text, "origin": c.origin, "score": round(s, 3)}
+    passages = [{"source": c.source, "title": c.title, "section": c.section, "text": c.text, "origin": c.origin,
+                 "score": round(float(s), 3)}
                 for s, c in scored[:limit] if s >= floor]
     return {"method": method, "passages": passages}

@@ -55,7 +55,8 @@ The first start downloads the current Le Forem vacancy list (about 24 000 offers
 .venv\Scripts\python -m app.demo prepare    # the day before the demo: data, snapshot, warm-up, check
 .venv\Scripts\python -m pytest              # all tests (~25 s, no model needed)
 node --test tests/js/util.test.js           # the JavaScript helpers
-.venv\Scripts\python -m uitest.smoke        # clicks through the whole web UI in a headless Edge (85 checks)
+.venv\Scripts\python -m uitest.smoke        # clicks through the whole web UI in a headless Edge (90 checks)
+.venv\Scripts\python -m uitest.rehearsal --part 1  # demo rehearsal with the real model (parts 1-4, safe: works on a copy)
 .venv\Scripts\python -m eval.benchmark screening   # model benchmark (hours, see docs/model_selection.md)
 .venv\Scripts\python -m eval.report         # rebuilds the tables and charts
 ```

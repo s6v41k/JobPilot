@@ -28,7 +28,8 @@ test details in [testing.md](testing.md).
 | 15 | Benchmark (two stages) and model selection | done (final model: qwen2.5:7b); manual letter scores by the team still open |
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | done |
 | 17 | Map and watchlist | done |
-| 18 | README, final docs, polish | done (demo rehearsal and manual letter scores still open) |
+| 18 | README, final docs, polish | done |
+| 19 | Full demo rehearsal with the real model | done (manual letter scores still open) |
 
 ## Architecture at a glance
 
@@ -449,3 +450,32 @@ The old recordings (2026-11-27) were made before this check existed, which is wh
 **Other:** new privacy test (`JobQuery` is the only thing a job source can receive); web tests know the Leaflet files and their licences; `docs/img/ui_*.png` for the README.
 
 **Run:** `python -m app.demo record --scenario S1 --copy` (also S2, S3, S4), `python -m app.demo list`.
+
+## Commit 19 - Full demo rehearsal with the real model (and the bug it found)
+**What:** `python -m uitest.rehearsal --part 1..4` plays the demo script in a real headless browser against the **real server and the real model** (`qwen2.5:7b`), and times every step.
+It is safe: the server runs on a temporary copy of the database, with a fictional CV and without Adzuna keys. It is split into four parts because every part takes a few minutes on the CPU.
+Part 1 Profile + system check + S1; part 2 S2 (Dutch) and S4 (astronaut); part 3 Jobs filter + match + cover letter + Tracker; part 4 Map, a knowledge question, watchlist, and the replay of the recorded scenarios (plan B).
+
+**Result (2026-12-01): 45 of 45 checks passed after one fix.**
+
+| Step | Time |
+|---|---|
+| System check says READY | seconds |
+| S1 find and compare (`search_jobs`, `match_cv`, 5 cards with scores) | 126 s |
+| S2 Dutch internship (answer in Dutch) | 55 s |
+| S4 astronaut (no card, honest answer) | 51 s |
+| Jobs: match 5 internships with the CV | 7 s |
+| Jobs: cover letter (142 words, no placeholders) | 43 s |
+| Knowledge question (650 hours, `search_knowledge`) | 42 s |
+| Replay of the recorded S1 (labelled REPLAY) | works |
+
+**The bug (real, found only by the rehearsal).** Asking the knowledge question in the browser showed **"Lost the connection to the JobPilot server"** although the server was fine and the same question worked through the API.
+Cause: the web page expects `attribution` to be a *list* of `{text, url}` (that is what the vacancy tools return); `search_knowledge` returned a *string* there and `(d.attribution || []).forEach` threw a `TypeError`, which the page reports as a lost connection.
+Fixes: (1) the tool now returns the same shape, one link per knowledge file; the string moved to `sources` for the model; (2) the page checks the shape of every field of a tool result (`list(value)`), so a surprise in one field can never break the chat again;
+(3) the scripted browser test now asks a knowledge question (5 new checks, 90 in total) and `test_the_tool_gives_its_sources_as_links_like_the_vacancy_tools` pins the shape.
+Why the earlier tests missed it: the unit test only looked at the tool result, the browser tests never asked a knowledge question. A rehearsal with the *real* flow is exactly what finds this kind of gap.
+
+**Observation for the presentation (no code change):** S1 names a nursing student job as the "best fit" for the fictional hospitality student, with a modest 47/100. The five Brussels vacancies of that moment simply contain no good match for that CV, and the app says "partial fit" honestly.
+For a clearer demo use a CV that is closer to the vacancies in the list (see `docs/demo_script.md`).
+
+**Run:** `python -m uitest.rehearsal --part 1` (then 2, 3, 4). Run it on the demo laptop the day before.

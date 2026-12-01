@@ -74,8 +74,13 @@ class ScriptedOllama:
                 with db.connect() as conn:
                     db.upsert_job(conn, job.to_row())
                 return tool_call("draft_cover_letter", {"job_id": job.id, "language": "en"})
+            if "hours" in user.lower():                      # a question about the rules of student work
+                return tool_call("search_knowledge", {"query": user})
             return tool_call("search_jobs", {"job_type": "student", "region": "brussels", "limit": 5})
         name = last.get("tool_name")
+        if name == "search_knowledge":
+            return words("A student can work up to 650 hours per year with the reduced contributions. "
+                         "Please confirm the numbers with an official source.")
         if name == "search_jobs":
             jobs = json.loads(last["content"])["data"]["jobs"]
             return tool_call("match_cv", {"job_ids": [j["id"] for j in jobs]})

@@ -1,6 +1,8 @@
 """Tool 7: search_knowledge - facts about student work in Belgium from our own knowledge files (RAG)."""
 from __future__ import annotations
 
+import re
+
 from pydantic import BaseModel, Field
 
 from app.rag.retriever import search
@@ -32,7 +34,19 @@ def search_knowledge(args: SearchKnowledgeArgs) -> dict:
     origins = list(dict.fromkeys(p["origin"] for p in passages if p["origin"]))
     return {
         "passages": [{k: p[k] for k in ("source", "section", "text", "score")} for p in passages],
-        "attribution": "Source files: " + ", ".join(dict.fromkeys(p["source"] for p in passages))
-                       + (". " + " ".join(origins) if origins else ""),
+        # the same shape as the vacancy tools use ([{text, url}]): the app shows it as a "Source: ..." link
+        "attribution": _links(passages),
+        "sources": "Source files: " + ", ".join(dict.fromkeys(p["source"] for p in passages))
+                   + (". " + " ".join(origins) if origins else ""),
         "note": "Rules change often: tell the student to confirm important numbers with an official source.",
     }
+
+
+def _links(passages: list[dict]) -> list[dict]:
+    """One {text, url} per source file: the title of the file and the first web address of its 'Source:' line."""
+    links: dict[str, dict] = {}
+    for p in passages:
+        url = re.search(r"https?://[^\s)\]]+", p.get("origin") or "")
+        if url and p["source"] not in links:
+            links[p["source"]] = {"text": f"{p['title']} ({p['source']})", "url": url.group(0).rstrip(".,;")}
+    return list(links.values())

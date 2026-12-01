@@ -17,6 +17,7 @@ Roles: **Driver** (keyboard), **Speaker** (talks, watches the clock), **Backup**
 .venv\Scripts\python -m app.preflight --chat             # must end with READY
 .venv\Scripts\python -m pytest                           # no failures
 .venv\Scripts\python -m uitest.smoke                     # all checks passed
+.venv\Scripts\python -m uitest.rehearsal --part 1       # the whole script with the REAL model, times every step (then --part 2, 3, 4; safe: works on a copy)
 ```
 Upload the (fictional or your own) CV in **Profile**, press *Analyze my CV*, correct the profile, and leave it saved.
 Commit the new recordings (`data/demo_recordings/`) and the new snapshot (`data/snapshots/`) so nobody loses them.

@@ -166,12 +166,15 @@ const app = createApp({
 
     // Take the useful parts out of a tool result: vacancies, scores, letters, data source.
     function harvest(m, d) {
-      (d.jobs || []).forEach((j) => { m.jobs[j.id] = j; });
-      (d.matches || []).forEach((x) => { m.matches[x.job_id] = x; });
+      // Every field is checked: a tool may return a field in another shape (a string instead of a list) and a
+      // surprise there must never break the whole chat ("Lost the connection" was once caused by exactly that).
+      const list = (value) => (Array.isArray(value) ? value : []);
+      list(d.jobs).forEach((j) => { if (j && j.id) m.jobs[j.id] = j; });
+      list(d.matches).forEach((x) => { if (x && x.job_id) m.matches[x.job_id] = x; });
       if (d.letter) m.letters.push({ text: d.letter, words: d.word_count, job: (d.job && d.job.title) || "" });
       if (d.data_source) m.source = { kind: d.data_source, date: d.snapshot_date };
-      (d.attribution || []).forEach((a) => { if (!m.attribution.some((x) => x.text === a.text)) m.attribution.push(a); });
-      (d.notes || []).forEach((n) => { if (!m.notes.includes(n)) m.notes.push(n); });
+      list(d.attribution).forEach((a) => { if (a && a.text && !m.attribution.some((x) => x.text === a.text)) m.attribution.push(a); });
+      list(d.notes).forEach((n) => { if (typeof n === "string" && !m.notes.includes(n)) m.notes.push(n); });
     }
 
     function cardsOf(m) {

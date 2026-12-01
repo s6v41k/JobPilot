@@ -258,6 +258,20 @@ def map_watch_flow(port: int) -> None:
     api = lambda path: json.load(urllib.request.urlopen(base + path))          # noqa: E731
     try:
         b.goto(base, wait=2.5)
+        # a question answered from the knowledge files (RAG): its result has another shape than a vacancy search
+        b.js("document.querySelector('textarea').focus()")
+        b.type("How many hours can a student work in Belgium?")
+        b.enter()
+        check(b.wait_for("!!document.querySelector('.send') && document.querySelectorAll('.msg.assistant .bubble:not(.thinking)').length > 0", timeout=60),
+              "Knowledge: the question is answered")
+        check(b.js("[...document.querySelectorAll('.msg:last-child .chip b')].map(e => e.innerText)") == ["search_knowledge"],
+              "Knowledge: the agent used search_knowledge")
+        check(not b.js("!!document.querySelector('.msg-error')"), "Knowledge: no 'Lost the connection' error (a tool result in a new shape must not break the chat)")
+        check("650 hours" in text(b, ".msg:last-child .bubble"), "Knowledge: the answer is shown")
+        check("Source:" in text(b, ".msg:last-child .foot"), "Knowledge: the source of the knowledge file is shown under the answer")
+        b.screenshot(SHOTS / "14_knowledge.png")
+        click(b, "button", "New chat")
+        b.pump(0.5)
         check(b.js("typeof L !== 'undefined' && !!L.markerClusterGroup"), "Map: Leaflet and its cluster plugin are loaded from this computer")
         tab_button(b, "Map")
         check(b.wait_for("document.querySelectorAll('.leaflet-container').length === 1", timeout=20), "Map: the map is drawn")
