@@ -41,7 +41,8 @@ def start_real_server() -> tuple[subprocess.Popen, Path]:
     work = Path(tempfile.mkdtemp())
     target = work / "rehearsal.db"
     shutil.copy(source, target)
-    env = {**os.environ, "DB_PATH": str(target), "ADZUNA_APP_ID": "", "ADZUNA_APP_KEY": "", "LOG_DIR": str(work / "logs")}
+    env = {**os.environ, "DB_PATH": str(target), "ADZUNA_APP_ID": "", "ADZUNA_APP_KEY": "", "AUTO_REFRESH": "0",
+           "LOG_DIR": str(work / "logs")}
     seed_code = ("from app import db\n"
                  "from eval.run_scenario import sample_profile\n"
                  "profile, cv_text = sample_profile('emma_verbeke')\n"
@@ -233,7 +234,7 @@ def part4(b: Browser) -> None:
     # plan B on stage: replay of a recorded real run, clearly labelled
     tab_button(b, "Chat")
     new_chat(b)
-    click(b, ".linkbtn")
+    click(b, ".composer button", "Demo")
     check(count(b, ".demo-row") == 4, "Demo: the panel lists the four scenarios")
     enabled = b.js("[...document.querySelectorAll('.demo-row')].map(r => !r.querySelectorAll('.btn')[1].disabled)")
     check(enabled == [True, True, True, True], f"Demo: every scenario has a recording to replay ({enabled})")

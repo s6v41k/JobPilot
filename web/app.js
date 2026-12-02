@@ -39,6 +39,7 @@ const app = createApp({
       "Find student jobs in Antwerp",
       "Zoek een stage in Leuven",
       "Chercher un job étudiant à Liège",
+      "Suche einen Studentenjob in Brüssel",
       "Which jobs fit my CV best?",
     ];
 

@@ -135,7 +135,7 @@ def test_a_language_filter_that_hides_everything_is_dropped_before_adzuna_is_tri
 def test_a_language_filter_with_results_is_left_alone(dbp):
     forem = Fake([job(1)])
     out = search_all(JobQuery(language="nl"), forem, Fake(), db_path=dbp)
-    assert out.notes == [] and all(q.language == "nl" for q in forem.queries)
+    assert not any("language" in n for n in out.notes) and all(q.language == "nl" for q in forem.queries)
 
 
 def test_providers_only_receive_search_filters_never_a_cv_or_a_profile():
@@ -143,3 +143,33 @@ def test_providers_only_receive_search_filters_never_a_cv_or_a_profile():
     from app.providers.base import JobQuery
     assert set(JobQuery.model_fields) == {"keywords", "job_type", "region", "city", "radius_km", "language",
                                           "experience_level", "limit"}
+
+
+# ---------------------------------------- the free data covers Flanders only partly: never look like a total
+def test_flemish_results_carry_a_coverage_note(dbp):
+    from app.providers.aggregator import FLANDERS_NOTE
+    out = search_all(JobQuery(city="Gent"), Fake([job(1)]), Fake(), db_path=dbp)
+    assert FLANDERS_NOTE in out.notes
+
+
+def test_walloon_results_carry_no_coverage_note(dbp):
+    from app.providers.aggregator import FLANDERS_NOTE
+    out = search_all(JobQuery(city="Liège"), Fake([job(1, city="Liège", region="wallonia")]), Fake(), db_path=dbp)
+    assert FLANDERS_NOTE not in out.notes
+
+
+def test_an_empty_search_in_flanders_also_says_the_data_is_partial(dbp):
+    from app.providers.aggregator import FLANDERS_NOTE
+    out = search_all(JobQuery(region="flanders", keywords="zzzz"), Fake([]), Fake([]), db_path=dbp)
+    assert out.jobs == [] and FLANDERS_NOTE in out.notes
+
+
+def test_german_job_words_are_searched_in_dutch_and_french():
+    assert expand_keywords("Kellner") == ["Kellner", "ober", "serveur"]
+    assert expand_keywords("Praktikum") == ["Praktikum", "stage", "stagiair"]
+
+
+def test_german_city_names_are_understood():
+    from app.geo import city_variants, is_brussels
+    assert "Liege" in city_variants("Lüttich") and "Leuven" in city_variants("Löwen") and "Brugge" in city_variants("Brügge")
+    assert is_brussels("Brüssel")

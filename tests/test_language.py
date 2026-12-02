@@ -12,7 +12,9 @@ from tests.test_agent import agent, calls, kinds, says
     ("Quel emploi me convient le mieux ?", "fr"),
     ("Find student jobs in Brussels and tell me which one fits my CV best", "en"),
     ("Is there a job as an astronaut in Mechelen?", "en"),
-    ("Найди подработку в Брюсселе", "ru"),
+    ("Найди подработку в Брюсселе", "ru"),                      # still recognised, but no longer advertised
+    ("Suche einen Studentenjob in Brüssel", "de"),
+    ("Welche Stellen gibt es für mich?", "de"),
     ("hi", None),
     ("", None),
 ])
@@ -23,12 +25,15 @@ def test_guess_language_on_short_messages(text, expected):
 def test_reply_hint_only_for_other_languages_than_english():
     assert reply_hint("Zoek een stage in Antwerpen") == "\n\n(Reply in Dutch.)"
     assert "French" in reply_hint("Chercher un job étudiant à Liège") and "Russian" in reply_hint("Найди работу")
+    assert reply_hint("Suche einen Studentenjob in Brüssel") == "\n\n(Reply in German.)"
     assert reply_hint("Find me a job") == "" and reply_hint("hi") == ""
 
 
 @pytest.mark.parametrize("text,expected", [
     ("Zoek een stage in Antwerpen", True), ("Chercher un job étudiant à Liège", True), ("Find student jobs", True),
-    ("Welke vacature past bij mij?", True), ("Найди подработку", True), ("Are there openings in Gent?", True),
+    ("Welke vacature past bij mij?", True), ("Найди подработку", True), ("Gibt es ein Praktikum in Antwerpen?", True),
+    ("How many interships position now are open in Antwerpen?", True),                 # a real question, typo included
+    ("Ich suche einen Ferienjob", True), ("Wo kann ich mich bewerben?", True), ("Are there openings in Gent?", True),
     ("Y a-t-il un poste de pilote de Formule 1 à Namur ?", True), ("Is er werk voor mij in Gent?", True),
     ("Je cherche du travail à Bruxelles", True), ("Quelles sont les candidatures ouvertes ?", True),
     ("What can you do?", False), ("hello", False), ("Thanks!", False),
@@ -77,3 +82,14 @@ def test_questions_that_are_not_about_vacancies_are_never_nudged():
 def test_an_answer_after_a_tool_call_is_not_nudged():
     a, _ = agent(calls("search_jobs", {}), says("Here is one (id: t:1)."))
     assert "retract" not in kinds(list(a.run("Find me a job")))
+
+
+def test_the_prompt_has_no_example_number_a_small_model_could_copy():
+    """A rule once said 'for example "I found 2"' and the model answered 'I found 2 internships' WITHOUT searching
+    (found in a live check). Examples with numbers in the system prompt are dangerous for small models."""
+    import re
+    from app.agent.prompts import build_system_prompt
+    for line in build_system_prompt().splitlines():
+        if "how many" in line.lower():
+            assert not re.search(r"\d", re.sub(r"^\d+\.\s*", "", line)), line        # (the rule's own number does not count)
+    assert "I found" not in build_system_prompt()

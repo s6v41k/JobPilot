@@ -24,6 +24,8 @@ from app.providers.snapshot import SnapshotProvider
 # Adzuna has a tiny free quota (25 calls/month), so it is used ONLY when Le Forem found nothing at all
 # (or failed). A Jobs-tab click or a chat question must never spend it just because results were few.
 MIN_RESULTS_BEFORE_ADZUNA = 1
+FLANDERS_NOTE = ("Le Forem's free data covers Flanders only partly, so there may be more vacancies than shown "
+                 "(for example on VDAB or Jobat).")
 STALE_AFTER_HOURS_FOR_LABEL = 24      # a local copy older than this is labelled "cached", not "live"
 
 
@@ -102,6 +104,8 @@ def search_all(
             out.notes.append(str(e))
 
     out.jobs = out.jobs[: query.limit]
+    if (local.region == "flanders" or any(j.region == "flanders" for j in out.jobs)) and adzuna_module.ATTRIBUTION not in out.attribution:
+        out.notes.append(FLANDERS_NOTE)
 
     # Save live results locally (powers get_job_details, the Jobs tab and the cache fallback).
     if out.jobs:

@@ -48,12 +48,11 @@
       <div class="col">
         <div v-if="!messages.length" class="empty">
           <h1>Job<span>Pilot</span></h1>
-          <p>Ask in English, Dutch, French or Russian. I search real vacancies in Belgium,<br>
+          <p>Ask in English, Dutch, French or German. I search real vacancies in Belgium,<br>
              compare them with your CV and help you apply.</p>
           <div class="suggestions">
             <button v-for="s in suggestions" :key="s" @click="send(s)">{{ s }}</button>
           </div>
-          <p><button class="linkbtn" v-if="demo.length" @click="showDemo = !showDemo">Demo scenarios for the presentation</button></p>
         </div>
 
         <div v-for="m in messages" :key="m.id" class="msg" :class="m.role">

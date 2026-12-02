@@ -49,7 +49,7 @@ def chat_flow(port: int) -> None:
     try:
         b.goto(base, wait=2.5)
         check(b.js("document.title") == "JobPilot", "page loads and shows the JobPilot title")
-        check(b.js("document.querySelectorAll('.suggestions button').length") == 4, "empty chat offers 4 suggestions")
+        check(b.js("document.querySelectorAll('.suggestions button').length") == 5, "empty chat offers 5 suggestions (EN, NL, FR, DE and the CV question)")
         check("qwen2.5:7b" in text(b, ".pill"), "status bar shows the active model")
         b.screenshot(SHOTS / "1_empty.png")
 
@@ -314,7 +314,7 @@ def demo_flow(port: int) -> None:
     b = Browser(port=9337)
     try:
         b.goto(f"http://127.0.0.1:{port}/", wait=2.5)
-        click(b, ".linkbtn")
+        click(b, ".composer button", "Demo")
         check(count(b, ".demo-row") == 4, "Demo: the panel lists the four scripted scenarios")
         replay_enabled = b.js("[...document.querySelectorAll('.demo-row')].map(r => !r.querySelectorAll('.btn')[1].disabled)")
         check(replay_enabled == [True, False, False, False], "Demo: Replay is only enabled where a recording exists")

@@ -40,9 +40,9 @@ _PROVINCE_REGION: list[tuple[str, str]] = [
 # The same city has different names in Dutch / French / English. Job sites use the local
 # one, but students type whatever they know ("Antwerp", "Ghent", "Louvain").
 _CITY_GROUPS = [
-    ["Antwerpen", "Anvers", "Antwerp"], ["Gent", "Gand", "Ghent"], ["Brugge", "Bruges"],
-    ["Leuven", "Louvain"], ["Mechelen", "Malines"], ["Oostende", "Ostende", "Ostend"],
-    ["Kortrijk", "Courtrai"], ["Liege", "Luik"], ["Mons", "Bergen"], ["Namur", "Namen"],
+    ["Antwerpen", "Anvers", "Antwerp"], ["Gent", "Gand", "Ghent"], ["Brugge", "Bruges", "Brügge"],
+    ["Leuven", "Louvain", "Löwen"], ["Mechelen", "Malines", "Mecheln"], ["Oostende", "Ostende", "Ostend"],
+    ["Kortrijk", "Courtrai", "Kortrijk"], ["Liege", "Luik", "Lüttich"], ["Mons", "Bergen"], ["Namur", "Namen", "Namür"],
     ["Tournai", "Doornik"], ["Ieper", "Ypres"], ["Nivelles", "Nijvel"], ["Wavre", "Waver"],
     ["Aalst", "Alost"], ["Tongeren", "Tongres"], ["Hasselt"], ["Genk"], ["Turnhout"],
     ["Roeselare", "Roulers"], ["Dendermonde", "Termonde"], ["Charleroi"], ["Verviers"],

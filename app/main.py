@@ -45,7 +45,8 @@ _warmer = warmup.BackgroundWarmer()
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     """On start-up keep the local copy of the Le Forem data fresh (in the background, never blocking)."""
-    _refresher.start()
+    if get_settings().auto_refresh:
+        _refresher.start()
     _warmer.start()                 # load the model + read the system prompt before the first question
     yield
     _refresher.stop()

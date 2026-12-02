@@ -291,6 +291,13 @@ Observations:
 - With no CV that fits, `match_cv` honestly gives low scores (best 53, worst 29). For the presentation the CV in the Profile tab decides how impressive S1 looks: a CV closer to the vacancies shown gives a clearer "best fit".
 - S4: the model chose the keyword "assistant" instead of "astronaut". Harmless (the answer is honest), but it shows that a small model does not always copy the user's words into the search.
 
+## 19. First review round (2026-12-02)
+
+- **Portal limit.** The vacancy list was 80 h old because the open-data portal refused further downloads ("daily request limit reached"): repeated rehearsal servers had each downloaded the list. The app degraded exactly as designed (saved copy, honest label). Lesson: every automatic test run that starts a server must switch the background download off (`AUTO_REFRESH=0`).
+- **Prompt examples with numbers are copied by small models.** A rule with the example "I found 2" made `qwen2.5:7b` answer a count question *without a tool* with "I found 2 internships". The answer was by chance correct, which is the dangerous kind of wrong. No numbers in examples; the guard also learned the words "positions" and the typo "interships".
+- **German live check** (`qwen2.5:7b`, copy of the database, no Adzuna): "Suche einen Studentenjob in Brüssel" -> `search_jobs`, the answer is in German, five real offers with ids (the first answer took 214 s because the model had to be loaded again; later German questions took about 65 s). "Wie viele Praktikumsstellen gibt es in Antwerpen?" -> searched, two offers, answered in German. The German answer did not repeat the partial-coverage warning of Flanders; the note is shown under the answer in the page anyway.
+- A student sees "2 internships in Antwerp" and may think that is all of Antwerp. With Le Forem as the main source this is a **data limit, not a model mistake**; hence the explicit note.
+
 ---
 
 ## Open questions

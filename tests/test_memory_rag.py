@@ -190,6 +190,8 @@ def test_the_prompt_teaches_the_knowledge_tool_only_when_it_is_allowed():
     ("Do I need a signed agreement for an internship?", True),
     ("Tips for a job interview as a student?", True),
     ("Can a non-EU student work 20 hours a week?", True),
+    ("Wie viele Stunden darf ein Student arbeiten?", True),
+    ("Wie läuft ein Vorstellungsgespräch ab?", True),
     ("Find student jobs in Brussels", False),
     ("What is the capital of France?", False),
     ("Thanks, that is all", False),

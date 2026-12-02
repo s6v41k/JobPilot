@@ -21,7 +21,7 @@ The model decides by itself which tools to call and in which order (at most 6 ro
 | Ask | The agent uses |
 |---|---|
 | "Find student jobs in Brussels and tell me which one fits my CV best" | `search_jobs` then `match_cv` |
-| "Zoek een stage in Antwerpen" (Dutch, French, English and Russian work) | `search_jobs`, answers in your language |
+| "Zoek een stage in Antwerpen" (Dutch, French, German and English work) | `search_jobs`, answers in your language |
 | "Write a letter for the second one" | `draft_cover_letter` |
 | "Save the first one and mark it as applied" | `save_application`, `update_application_status` |
 | "How many hours can a student work?" | `search_knowledge` (our own source-cited knowledge files) |

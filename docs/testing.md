@@ -13,7 +13,7 @@ Two kinds of tests, with different purposes.
 
 ## Automated tests
 
-Run all: `.venv\Scripts\python -m pytest` (465 tests at the time of writing, plus 14 JavaScript tests).
+Run all: `.venv\Scripts\python -m pytest` (480 tests at the time of writing, plus 14 JavaScript tests).
 Rule: a commit is made only when this prints **no failures**.
 
 | File | Tests | What it protects |

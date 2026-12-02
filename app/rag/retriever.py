@@ -1,7 +1,7 @@
 """Step 2 of RAG: find the passages that answer a question.
 
 Normal path: the question and the passages become vectors (embedding model bge-m3, which understands Dutch,
-French, English and Russian, so a Dutch question finds an English passage) and the closest passages win.
+French, English and German, so a Dutch question finds an English passage) and the closest passages win.
 Passage vectors are cached in SQLite (app/matching.py: embed_cached), so only the question is embedded each time.
 Fallback: if the embedding model is not available, plain word overlap is used, so the tool still answers.
 """

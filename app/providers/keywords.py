@@ -33,6 +33,20 @@ SYNONYMS: dict[str, list[str]] = {
     "administrative": ["administratief", "administratif"], "manager": ["manager", "responsable"],
 }
 
+# The same idea for German (keys without accents, because normalize() strips them): German word -> Dutch and French.
+SYNONYMS.update({
+    "kellner": ["ober", "serveur"], "kellnerin": ["ober", "serveuse"], "kassierer": ["kassamedewerker", "caissier"],
+    "verkaufer": ["verkoper", "vendeur"], "koch": ["kok", "cuisinier"], "fahrer": ["chauffeur", "livreur"],
+    "reinigungskraft": ["schoonmaker", "nettoyage"], "lehrer": ["leerkracht", "enseignant"],
+    "krankenschwester": ["verpleegkundige", "infirmier"], "pfleger": ["verpleegkundige", "infirmier"],
+    "buchhalter": ["boekhouder", "comptable"], "entwickler": ["ontwikkelaar", "développeur"],
+    "sekretarin": ["secretaresse", "secrétaire"], "empfang": ["onthaal", "réceptionniste"],
+    "gartner": ["tuinman", "jardinier"], "mechaniker": ["mecanicien", "mécanicien"],
+    "elektriker": ["elektricien", "électricien"], "praktikum": ["stage", "stagiair"],
+    "praktikant": ["stagiair", "stagiaire"], "lager": ["magazijn", "entrepôt"], "verkauf": ["verkoop", "vente"],
+    "studentenjob": ["jobstudent", "étudiant"], "aushilfe": ["jobstudent", "étudiant"],
+})
+
 
 def expand_keywords(keywords: str, max_variants: int = 3) -> list[str]:
     """Return the original keyword first, then up to max_variants-1 translations.

@@ -29,7 +29,8 @@ test details in [testing.md](testing.md).
 | 16 | Memory (rolling summary, `num_ctx`) and RAG knowledge tool | done |
 | 17 | Map and watchlist | done |
 | 18 | README, final docs, polish | done |
-| 19 | Full demo rehearsal with the real model | done (manual letter scores still open) |
+| 19 | Full demo rehearsal with the real model | done |
+| 20 | First review round (German, demo link, incomplete-data note) | done; more review rounds expected |
 
 ## Architecture at a glance
 
@@ -479,3 +480,23 @@ Why the earlier tests missed it: the unit test only looked at the tool result, t
 For a clearer demo use a CV that is closer to the vacancies in the list (see `docs/demo_script.md`).
 
 **Run:** `python -m uitest.rehearsal --part 1` (then 2, 3, 4). Run it on the demo laptop the day before.
+
+## Commit 20 - First review round: German instead of Russian, no demo link, honest about incomplete data
+Changes asked for after the first look at the screenshots, and what they led to.
+
+**1. German instead of Russian.** The welcome text and the system prompt now say *English, Dutch, French or German*; a German suggestion button was added ("Suche einen Studentenjob in Brüssel").
+Behind it: German word list for the language hint (the model is told "Reply in German."), German job words (Praktikum, Stelle, Studentenjob, bewerben ...) and German rule words (Studentenvertrag, Vorstellungsgespräch ...) for the tool-first guard, German city names (Brüssel, Lüttich, Löwen, Mecheln, Brügge, Namür) and German job titles that are searched in Dutch and French (Kellner, Praktikum, Verkäufer ...).
+The German word list avoids words that are also Dutch or English ("in", "die", "was"), because the same word lists score the *answers* of the benchmark: the report was rebuilt and **nothing in `docs/model_selection.md` changed**.
+Limits, stated openly: the filter "language of the ad" and the cover letters still offer Dutch, French and English only (German ads exist in Eupen, but few). Russian is still *recognised* in the code (it keeps the stored benchmark scores unchanged; one benchmark case is in Russian) but it is no longer offered anywhere.
+
+**2. The demo link is gone.** "Demo scenarios for the presentation" under the suggestions was removed. The small **Demo** button next to *New chat* stays: it opens the same panel and is plan B (replay of a recording).
+
+**3. A count question is not a total.** Screenshot: "How many internships are open in Antwerpen?" -> "Currently there are 2 internship positions open". Two real vacancies were found, but the free Le Forem data covers Flanders only partly, so the sentence suggested a total that does not exist.
+Now: a search in Flanders adds the note *"Le Forem's free data covers Flanders only partly, so there may be more vacancies than shown (for example on VDAB or Jobat)"* (shown under the answer and passed to the model), and a prompt rule says to report what the search *returned*, never a total.
+
+**4. A bug in my own fix, caught by a live check.** The first version of that rule said 'for example "I found 2"'. The real model then answered the Antwerp question **without searching** and wrote "I found 2 internships": it had copied the example. (The number happened to be right.) Fixes: no numbers in prompt examples (test `test_the_prompt_has_no_example_number_a_small_model_could_copy`), and the tool-first guard now recognises "positions", "interships" (typo) and similar as vacancy questions. After that the model searched in English and German.
+
+**5. Why the list was "80 hours old".** The app tried to refresh it and the open-data portal answered *daily request limit reached*. The cause was my rehearsals: every test server started a background download. The app behaved correctly (kept the saved copy, labelled the data *Cached real data*, said how old it is) and retries every hour, so the list refreshes by itself once the limit resets.
+New setting **`AUTO_REFRESH=false`** (in `.env.example`) switches the background download off; the rehearsal script uses it, so rehearsals and recordings no longer touch the portal.
+
+**Tests:** 480 pytest (was 465), 14 JS, 90 browser checks.

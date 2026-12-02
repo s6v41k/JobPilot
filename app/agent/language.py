@@ -23,17 +23,25 @@ _WORDS = {
            "étudiant", "etudiant", "à", "a", "au", "du", "trouve", "trouver", "veux", "peux", "mieux", "quoi",
            "il", "pas", "ne", "est", "sont", "en", "que", "ce", "cela", "aucun", "aucune", "désolé", "non", "oui",
            "ni", "ailleurs", "existe", "n'y", "y", "qu'", "si", "ou", "plus", "sur", "par", "vos", "votre", "nos"},
+    # German: mostly words that are NOT also Dutch or English ("in", "die", "was" are left out on purpose)
+    "de": {"suche", "ich", "einen", "eine", "nach", "mit", "und", "der", "das", "dem", "gibt", "wie", "viele",
+           "welche", "welcher", "passt", "mein", "meine", "meinem", "lebenslauf", "praktikum", "stelle", "stellen",
+           "arbeit", "arbeiten", "darf", "kann", "bitte", "zeige", "zeig", "finde", "nicht", "auch", "ist", "sind",
+           "derzeit", "gerade", "offen", "offene", "studentenjob", "ferienjob", "habe", "möchte", "brauche"},
     "en": {"find", "search", "the", "me", "for", "and", "with", "which", "what", "is", "are", "there", "any", "my",
            "a", "an", "to", "in", "of", "jobs", "job", "student", "write", "show", "tell", "best", "fits", "can",
            "i", "you", "about", "please", "how", "do", "does", "there", "no", "not", "this", "that", "here", "have",
            "has", "but", "sorry", "your", "at", "on", "it", "its", "if", "would", "like", "currently"},
 }
-_NAMES = {"nl": "Dutch", "fr": "French", "ru": "Russian", "en": "English"}
+_NAMES = {"nl": "Dutch", "fr": "French", "de": "German", "ru": "Russian", "en": "English"}
 
 _JOB_WORDS = re.compile(
     r"\b(jobs?|vacanc\w*|vacatures?|stages?|stagiair\w*|stagiaire\w*|internships?|banen|baan|studentenjob\w*|"
     r"jobstudent\w*|emplois?|offres?|boulots?|jobistes?|hiring|opening|openings|career|carriere|carri\w+re|"
-    r"postes?|recrut\w*|candidatures?|travail|werk|werken|functies?|solliciteer\w*|solliciteren)\b"
+    r"postes?|recrut\w*|candidatures?|travail|werk|werken|functies?|solliciteer\w*|solliciteren|"
+    r"stellen?|stellenangebot\w*|stellenanzeige\w*|praktik\w+|studentenjob\w*|ferienjob\w*|werkstudent\w*|"
+    r"nebenjob\w*|minijob\w*|arbeitsstelle\w*|arbeitsplatz\w*|arbeitsplaetze|bewerb\w*|arbeit|arbeiten|"
+    r"positions?|inter\w*ships?|interns?|apprentice\w*|traineeships?)\b"
     r"|работ\w*|ваканс\w*|стаж\w*|подработ\w*",
     re.IGNORECASE)
 
@@ -44,8 +52,10 @@ _KNOWLEDGE_WORDS = re.compile(
     r"permis de travail|stageovereenkomst|internship agreement|convention de stage|sollicitatiegesprek|"
     r"job interview|interview tips|entretien d'embauche|motivation letter|motivatiebrief|"
     r"lettre de motivation|social security|sociale zekerheid|s[eé]curit[eé] sociale)\b"
-    r"|\b(?:how many|hoeveel|combien)\b.{0,25}\b(?:hours|uren|heures)\b"
-    r"|\b(?:mag|may|can|peux|puis)\b.{0,25}\b(?:werken|work|travailler)\b",
+    r"|\b(?:vorstellungsgespr\w+|bewerbungsschreiben|motivationsschreiben|arbeitserlaubnis|studentenvertrag|"
+    r"praktikumsvertrag|sozialversicherung)\b"
+    r"|\b(?:wie viele|wieviele|how many|hoeveel|combien)\b.{0,25}\b(?:stunden|hours|uren|heures)\b"
+    r"|\b(?:mag|may|can|peux|puis|darf|kann)\b.{0,25}\b(?:werken|work|travailler|arbeiten)\b",
     re.IGNORECASE)
 
 
@@ -87,7 +97,7 @@ def language_name(code: str | None) -> str | None:
 def reply_hint(user_text: str) -> str:
     """Text appended to the question the MODEL sees (not shown in the UI) when the user does not write English."""
     code = guess_language(user_text)
-    if code in ("nl", "fr", "ru"):
+    if code in ("nl", "fr", "de", "ru"):
         return f"\n\n(Reply in {_NAMES[code]}.)"
     return ""
 

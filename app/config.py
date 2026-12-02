@@ -46,6 +46,9 @@ class Settings:
     # Pretend today is this date (YYYY-MM-DD) when hiding expired offers. Only for offline demo recordings made
     # from an older snapshot; leave empty normally.
     today_override: str = ""
+    # Download the vacancy list in the background when it is old. Tests and rehearsals switch this off (AUTO_REFRESH=0):
+    # the open-data portal has a daily request limit and every server start would use some of it.
+    auto_refresh: bool = True
     user_agent: str = "JobPilot/0.1 (student project; local use)"
 
     # --- Storage ---
@@ -104,6 +107,7 @@ def load_settings() -> Settings:
         adzuna_monthly_budget=int(_env("ADZUNA_MONTHLY_BUDGET", str(Settings.adzuna_monthly_budget))),
         scrape_delay_seconds=float(_env("SCRAPE_DELAY_SECONDS", str(Settings.scrape_delay_seconds))),
         today_override=_env("TODAY_OVERRIDE", ""),
+        auto_refresh=_env("AUTO_REFRESH", "true").lower() not in ("0", "false", "no", "off"),
         db_path=_env("DB_PATH", Settings.db_path),
         log_dir=_env("LOG_DIR", Settings.log_dir),
     )

@@ -22,6 +22,8 @@ RULES: list[tuple[str | None, str]] = [
     (None, "Only mention vacancies that a tool returned. Copy titles, companies and cities exactly. Write each "
            "vacancy on ONE short line: Title - Company, City (id: forem:123). Do not repeat links or descriptions; "
            "the app shows them as cards."),
+    (None, "Never say how many vacancies exist in total: the data is incomplete (Flanders especially). Say how many "
+           "your search RETURNED. Never give a number that no search returned."),
     (None, "You may call several tools one after another. If you still need a tool, call it IMMEDIATELY - do not "
            "write a list or an introduction first. Stop calling tools as soon as you can answer."),
     ("match_cv", "To compare or rank vacancies, call match_cv ONCE with ALL the ids returned by the search."),
@@ -36,7 +38,7 @@ RULES: list[tuple[str | None, str]] = [
     (None, "If a search finds nothing, say so and suggest one broader search (other city, fewer keywords). Vacancy "
            "titles are mostly Dutch or French, so try those words too."),
     (None, 'If a tool result says the data is "cached" or a "snapshot", tell the user the vacancies may be outdated.'),
-    (None, "Reply in the SAME language the user writes in (English, Dutch, French or Russian). Keep answers SHORT: "
+    (None, "Reply in the SAME language the user writes in (English, Dutch, French or German). Keep answers SHORT: "
            "one intro line, at most 5 vacancies, one closing line."),
     ("extract_profile", 'Call extract_profile ONLY when the user just uploaded or pasted a CV. If "What you know '
                         'about the user" appears below, the profile already exists: do NOT call extract_profile again.'),

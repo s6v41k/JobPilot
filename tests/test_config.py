@@ -41,3 +41,14 @@ def test_runtime_update_and_unknown_key():
     assert s.ollama_model == "x:1b" and s.think is True
     with pytest.raises(KeyError):
         s.update(nope=1)
+
+
+def test_auto_refresh_can_be_switched_off(monkeypatch):
+    """Tests and rehearsals must not use up the open-data portal's daily request limit."""
+    from app.config import load_settings
+    monkeypatch.setenv("AUTO_REFRESH", "0")
+    assert load_settings().auto_refresh is False
+    monkeypatch.setenv("AUTO_REFRESH", "true")
+    assert load_settings().auto_refresh is True
+    monkeypatch.delenv("AUTO_REFRESH")
+    assert load_settings().auto_refresh is True

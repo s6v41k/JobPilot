@@ -192,7 +192,8 @@ def test_fresh_copy_is_labelled_live(dbp):
     filled(dbp)
     out = search_all(JobQuery(limit=3), ForemProvider(db_path=dbp, today=TODAY), db_path=dbp,
                      adzuna=type("A", (), {"settings": type("S", (), {"adzuna_configured": False})()})())
-    assert out.jobs and out.data_source == "live" and out.notes == []
+    assert out.jobs and out.data_source == "live"
+    assert all("Flanders" in n for n in out.notes)                    # the only note allowed: partial coverage of Flanders
 
 
 # ------------------------------------------------------------------- background

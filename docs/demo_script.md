@@ -102,6 +102,7 @@ a replay shortens the waits but changes nothing else, and the UI always shows th
 - **Where do the vacancies come from?** Le Forem's official open data (CC BY-SA 4.0): about 24 000 current offers, also covering Flanders and Brussels through partner agencies. Adzuna is only a last resort (25 free calls a month).
 - **Why not scrape Jobat or VDAB?** They block scripts (HTTP 403); we do not circumvent that.
 - **Can the AI invent vacancies?** Small models try. Every answer is checked: links, ids and scores must come from a tool result, otherwise the answer is discarded and the model must search.
+- **Why does it say "there may be more vacancies"?** The free official data covers Flanders only partly (Wallonia and Brussels well). The app says so instead of presenting a partial count as a total.
 - **Why is it slow?** It runs a 7B model on a laptop CPU (about 5 tokens/s). That is why we warm the model up and compared smaller ones (see the model-selection slide).
 - **Can someone trick it?** Honest answer: yes, a plain "ignore your instructions" works on every model we tested (we measured it and tried a prompt rule; it did not help). The agent only has the app's own tools, so it cannot read files or send data, but it can be talked out of its job. The guards that do work are in code: answers must match tool results.
 - **How do you know the knowledge answers are right?** They are only as good as the source files; each file names its source and the date it was checked, the agent names the file in its answer and says to confirm numbers with an official source.
