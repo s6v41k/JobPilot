@@ -113,7 +113,7 @@
       </div>
     </div>
 
-    <div class="demo-panel" v-if="showDemo && demo.length">
+    <div class="demo-panel" v-if="demoMode && showDemo && demo.length">
       <div class="col">
         <div class="demo-head"><b>Demo scenarios</b> <span class="meta">Run live with the model, or replay a real recording (clearly labelled) if the model is too slow.</span>
           <button class="linkbtn" @click="showDemo = false">close</button></div>
@@ -133,7 +133,7 @@
         <button v-if="busy" type="button" class="stop" @click="stop">Stop</button>
         <button v-else type="submit" class="send" :disabled="!input.trim()">Send</button>
         <button type="button" class="stop" @click="newChat" :disabled="busy" title="Forget this conversation">New chat</button>
-        <button type="button" class="stop" v-if="demo.length" @click="showDemo = !showDemo" title="Scripted scenarios for the presentation">Demo</button>
+        <button type="button" class="stop" v-if="demoMode && demo.length" @click="showDemo = !showDemo" title="Scripted scenarios for the presentation">Demo</button>
       </div>
       <div class="privacy">Runs on your computer. Your CV never leaves it; only search words go to the job sources.</div>
     </form>

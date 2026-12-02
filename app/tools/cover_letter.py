@@ -16,8 +16,9 @@ from app.tools.job_details import find_job
 MAX_WORDS = 150            # the brief: short, about motivation and personal qualities
 HARD_LIMIT_WORDS = 175     # above this we ask for a shorter version / cut at a sentence
 
-LANGUAGE_NAMES = {"nl": "Dutch", "fr": "French", "en": "English"}
-GREETINGS = {"nl": "Beste team,", "fr": "Madame, Monsieur,", "en": "Dear hiring team,"}
+LANGUAGE_NAMES = {"nl": "Dutch", "fr": "French", "de": "German", "en": "English"}
+GREETINGS = {"nl": "Beste team,", "fr": "Madame, Monsieur,", "de": "Sehr geehrte Damen und Herren,",
+             "en": "Dear hiring team,"}
 TONES = {
     "friendly": "warm, natural and polite, like a motivated student writing to a real person",
     "professional": "formal, correct and concise",
@@ -39,7 +40,7 @@ Rules:
 
 class CoverLetterArgs(BaseModel):
     job_id: str = Field(description="The vacancy id exactly as returned by search_jobs, e.g. 'forem:2151647'.")
-    language: Literal["nl", "fr", "en"] | None = Field(
+    language: Literal["nl", "fr", "de", "en"] | None = Field(
         default=None, description="Language of the letter. Leave empty to use the language of the vacancy "
                                   "(or English if the user does not speak it).")
     tone: Literal["friendly", "professional", "enthusiastic"] = Field(
@@ -94,8 +95,9 @@ _PLACEHOLDER = re.compile(r"\s*\[[^\]]{1,60}\]")
 
 
 _INSTITUTION = re.compile(
-    r"\b(?:Universit\w+|Hogeschool|Hautes?\s+[ÉE]cole\w*|KU\s+Leuven|UGent|VUB|ULB|UCLouvain|ULi[eè]ge)\b[^.,;\n]{0,30}")
-_GENERIC = {"universit", "universiteit", "université", "university", "hogeschool", "haute", "hautes", "école", "ecole"}
+    r"\b(?:Universit\w+|Hogeschool|Hochschule|Fachhochschule|Hautes?\s+[ÉE]cole\w*|KU\s+Leuven|UGent|VUB|ULB|UCLouvain|ULi[eè]ge)\b[^.,;\n]{0,30}")
+_GENERIC = {"universit", "universiteit", "université", "university", "universität", "hogeschool", "hochschule",
+            "fachhochschule", "haute", "hautes", "école", "ecole"}
 
 
 def invented_institutions(letter: str, facts: str) -> list[str]:
@@ -123,7 +125,7 @@ def problems_in(letter: str, profile: dict, language: str) -> list[str]:
         found.append(f"It had {word_count(letter)} words. Write it again in at most {MAX_WORDS - 20} words.")
     if _PLACEHOLDER.search(letter):
         found.append("It contained [placeholders]. Never use square brackets: greet 'Dear hiring team,' "
-                     "(or 'Beste,' / 'Madame, Monsieur,').")
+                     "(or 'Beste team,' / 'Madame, Monsieur,' / 'Sehr geehrte Damen und Herren,').")
     first_line = letter.strip().splitlines()[0] if letter.strip() else ""
     if candidate_name and candidate_name.split()[0].lower() in first_line.lower():
         found.append("It greeted the candidate. The letter is written BY the candidate TO the hiring team.")
@@ -147,7 +149,7 @@ def write_letter(job: dict, profile: dict, language: str, tone: str, model: str 
 
 
 def fix_greeting(letter: str, language: str) -> str:
-    """Models often copy the English example greeting into a Dutch/French letter: replace it."""
+    """Models often copy the English example greeting into a Dutch/French/German letter: replace it."""
     first, _, rest = letter.partition("\n")
     if language != "en" and re.match(r"\s*dear\b", first, re.IGNORECASE):
         return GREETINGS[language] + ("\n" + rest if rest else "")

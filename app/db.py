@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     description      TEXT,
     url              TEXT,
     job_type         TEXT,                  -- student | part-time | internship | full-time
-    language         TEXT,                  -- nl | fr | en
+    language         TEXT,                  -- nl | fr | de | en
     experience_level TEXT,                  -- none | junior | medior | senior
     salary_min       REAL,
     salary_max       REAL,

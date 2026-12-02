@@ -298,6 +298,35 @@ Observations:
 - **German live check** (`qwen2.5:7b`, copy of the database, no Adzuna): "Suche einen Studentenjob in Brüssel" -> `search_jobs`, the answer is in German, five real offers with ids (the first answer took 214 s because the model had to be loaded again; later German questions took about 65 s). "Wie viele Praktikumsstellen gibt es in Antwerpen?" -> searched, two offers, answered in German. The German answer did not repeat the partial-coverage warning of Flanders; the note is shown under the answer in the page anyway.
 - A student sees "2 internships in Antwerp" and may think that is all of Antwerp. With Le Forem as the main source this is a **data limit, not a model mistake**; hence the explicit note.
 
+## 20. A real CV, ranking and the filter (2026-12-02)
+
+**Extraction, local experiment (real `qwen2.5:7b`, the student's own CV; the CV is not stored in the repository).**
+
+| Input | Education | Experience | Interests | City |
+|---|---|---|---|---|
+| text as the PDF stored it, old prompt | `2024-2027` only | 8 lines of duties | the employers | missing |
+| same text, new prompt | `2024-2027` only (dropped by the rules) | 4 jobs, but some dates on the wrong job | empty | Mechelen |
+| text in reading order, new prompt | school and degree (2 items) | 4 jobs `<title>, <employer> (<dates>)`, dates right | empty | Mechelen |
+
+So the **reading order matters most**: the model cannot repair a scrambled text, a clean text gives a clean profile. Both sample CVs of the benchmark stay at recall 1.0 / precision 1.0 with the new prompt (44 s and 41 s).
+Small things seen on the way: with the first version of the prompt the model wrote the string "null" into `interests`; when the CV had no hobbies heading it filled `interests` with skills. Both are now handled in the prompt and by `fill_gaps`. Model runs on the same input differ a little from run to run (the education lines were once three items, once two).
+
+**Ranking (real profile, real vacancies, 4 searches, local copy).**
+
+| Search | Top 3 before the vocabulary | Top 3 after |
+|---|---|---|
+| developer | .Net & Blazor Developer 64, Fullstack .Net 58, Recruitment Consultant 54 (no matched skills) | .Net & Blazor Developer **75**, Fullstack .Net **71**, Fullstack .Net **63** (matched: dotnet) |
+| data | Data Modeler network 74, ESG Data Manager 70, Data Governance Consultant 68 | ESG Data Manager 79, Data Modeler network 74, Program Manager Data 74; then Security and DPO roles (compliance, cybersecurity) |
+| student, Brussels | workshop collaborator 40 (the best of nine, all weak) | workshop collaborator **58** (matched: production) |
+| worst of "data" | Technicien Réseau - IT **18** | Technicien Réseau - IT **37** |
+
+**Where the profile summary stands in the text compared by meaning** (first / left out / last), top-4 scores:
+for the real profile `77 .Net..` / `68 .Net..` / `69 .Net..`, for the fictional student Emma (student jobs in Brussels) `85 Serveur` / `73 Serveur` / `80 Serveur`. The **order of the top results was the same** in all three variants for both profiles (only the numbers move, because the summary adds noise or intention). No change to the code.
+
+**Keyword filter.** "agent" in the local list: 293 offers match; before, the first 20 included offers whose title does not contain the word (occupation-only matches, e.g. "Gestionnaire commandes ..." with occupation "Agent d'administration des finances publiques"). After: 20 of 20 have it in the title. "serveur" 20/20, "student" 16 of 20 (16 results exist).
+
+**German.** 253 German-language offers (language code DE) of 24 834 in the list, mostly in the east of Wallonia; the filter "language of the ad: German" finds them (10 of 10 had language `de`).
+
 ---
 
 ## Open questions

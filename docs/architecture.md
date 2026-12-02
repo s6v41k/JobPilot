@@ -80,7 +80,7 @@ validates its arguments, catches **all** exceptions and returns `{"ok", "data", 
 |---|---|---|
 | `search_jobs` | search real vacancies (filters: keywords, type, region, city, language) | no |
 | `get_job_details` | everything known about one vacancy | no |
-| `extract_profile` | read the CV into a structured profile (skills, languages, education ...) | yes (role `cv_analyst`) + plain rules fill gaps |
+| `extract_profile` | read the CV into a structured profile (skills, languages, education ...); a PDF is first read in reading order, column by column (`app/cv.py`) | yes (role `cv_analyst`) + plain rules fill gaps |
 | `match_cv` | score 0-100: embedding similarity + skill overlap + language fit, with matched / missing skills | embeddings only |
 | `draft_cover_letter` | a short letter (about 150 words) in the language of the ad | yes (role `writer`) |
 | `save_application`, `update_application_status`, `list_applications` | the tracker (interested, applied, interview, offer, rejected) | no |

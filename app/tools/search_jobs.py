@@ -22,7 +22,7 @@ class SearchJobsArgs(BaseModel):
     city: str | None = Field(default=None, description="City or municipality, e.g. 'Antwerp', 'Leuven'.")
     radius_km: int | None = Field(default=None, ge=1, le=200,
                                   description="Search radius around the city in km. Leave empty normally.")
-    language: Literal["nl", "fr", "en"] | None = Field(
+    language: Literal["nl", "fr", "de", "en"] | None = Field(
         default=None, description="Language the vacancy text is written in. Leave EMPTY unless the user "
                                   "explicitly asks for ads in one language. Do NOT set it to the language "
                                   "the user writes in.")

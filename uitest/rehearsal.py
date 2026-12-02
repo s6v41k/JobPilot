@@ -232,8 +232,8 @@ def part4(b: Browser) -> None:
     check(b.wait_for("document.querySelector('.watch').innerText.includes('Nothing new since the last check')", timeout=60), "Watchlist: a check right after saving reports nothing new")
 
     # plan B on stage: replay of a recorded real run, clearly labelled
-    tab_button(b, "Chat")
-    new_chat(b)
+    b.goto(f"http://127.0.0.1:{PORT}/?demo=1", wait=3)                # the hidden plan B: the page with ?demo=1
+    wait_ready(b)
     click(b, ".composer button", "Demo")
     check(count(b, ".demo-row") == 4, "Demo: the panel lists the four scenarios")
     enabled = b.js("[...document.querySelectorAll('.demo-row')].map(r => !r.querySelectorAll('.btn')[1].disabled)")

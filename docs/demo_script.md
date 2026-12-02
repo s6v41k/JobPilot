@@ -30,7 +30,7 @@ Commit the new recordings (`data/demo_recordings/`) and the new snapshot (`data/
 - Open a second terminal in the project folder (plan B), and keep `docs/demo_script.md` open on another screen.
 
 ### Five minutes before
-`New chat`, browser zoom 110-125 % so the back row can read, close the Demo panel, go to the **Chat** tab.
+`New chat`, browser zoom 110-125 % so the back row can read, go to the **Chat** tab (the Demo panel is hidden: it only opens at `/?demo=1`).
 
 ---
 
@@ -40,7 +40,7 @@ Commit the new recordings (`data/demo_recordings/`) and the new snapshot (`data/
 |---|---|---|---|
 | 0:00 - 1:00 | slide | - | The problem: a student in Belgium searches jobs on many sites in three languages, and nobody tells them which job fits *them*. JobPilot is a local AI agent: it runs on this laptop, reads the CV, searches **real** vacancies and decides by itself which tools to use. |
 | 1:00 - 1:45 | Profile | open **Profile**, scroll to the profile form, then **System check -> Quick check** | The CV never leaves the laptop. The agent works from this profile, which the student can correct. The check shows Ollama, the models and the data are ready. |
-| 1:45 - 5:15 | Chat | click **Demo**, **S1 - Run live** (or type the prompt) | *"Find student jobs in Brussels and tell me which one fits my CV best."* Nobody told it to compare with the CV - watch the chips: it **searches**, then **matches** all five vacancies by itself. (While the model works: "a 7-billion-parameter model on a laptop CPU, no cloud".) |
+| 1:45 - 5:15 | Chat | type the S1 prompt (the Demo button is hidden on purpose, see plan B) | *"Find student jobs in Brussels and tell me which one fits my CV best."* Nobody told it to compare with the CV - watch the chips: it **searches**, then **matches** all five vacancies by itself. (While the model works: "a 7-billion-parameter model on a laptop CPU, no cloud".) |
 | 5:15 - 6:15 | Chat | expand **Tool trace** | Every decision is visible: which tool, which arguments, how long. The cards and scores come from the *tool results*, not from the model's text. |
 | 6:15 - 7:30 | Chat | **S2 - Run live**: *"Zoek een stage in Antwerpen"* | Answers in Dutch because I wrote in Dutch. Same agent, other language. |
 | 7:30 - 9:00 | Chat | **S4 - Run live**: *"Is there a job as an astronaut in Mechelen?"* | When there is nothing, it says so. If a model ever invents a vacancy, the answer is **thrown away** before you see it (show the guard in the slide/Q&A). |
@@ -69,7 +69,7 @@ Decide in **10 seconds**. Speaker keeps talking; Backup runs the fix.
 
 | Problem | What the audience sees | Do this |
 |---|---|---|
-| No first answer after **90 s** | spinner "Thinking... 95 s" | Driver clicks **Demo -> Replay** for that scenario. Speaker says it plainly: *"The laptop is slow today, this is a recording of a real run from <date>"* - the screen shows the **REPLAY** label. |
+| No first answer after **90 s** | spinner "Thinking... 95 s" | Driver opens **http://127.0.0.1:8000/?demo=1** (the Demo button only exists on this address, so the audience never sees it), clicks **Demo -> Replay** for that scenario. Speaker says it plainly: *"The laptop is slow today, this is a recording of a real run from <date>"* - the screen shows the **REPLAY** label. |
 | The model gives a wrong or odd answer | text | Keep calm: *"small local model; that is why the app checks answers against the tool results."* Then **Replay** or move on. |
 | Ollama stopped / "Cannot reach Ollama" | red banner (it explains itself) | Backup starts Ollama from the tray; Jobs and Tracker keep working meanwhile - switch to them. Then `python -m app.preflight`. |
 | No internet / Wi-Fi gone | nothing - searches use the **local** vacancy list | Carry on. (The status bar shows how old the list is.) On the **Map** tab the background turns plain and a yellow note appears: the pins still work, say so. |

@@ -177,3 +177,46 @@ def test_match_cv_survives_a_dead_embedding_model(home, monkeypatch):
     store(job(1))
     res = call_tool("match_cv", {"job_ids": ["t:1"]})
     assert res["ok"] and "unavailable" in res["data"]["matches"][0]["reason"]
+
+
+# ------------------------------------------- the vocabulary also knows technical and production work
+@pytest.mark.parametrize("text,expected", [
+    ("C# and .NET developer, Blazor", {"dotnet"}),
+    ("Experience with MongoDB and SQL", {"nosql", "sql"}),
+    ("Technicien Réseau - IT", {"it support"}),
+    ("Network Fundamentals, TCP/IP", {"it support"}),
+    ("Cybersecurity basics, information security", {"cybersecurity"}),
+    ("GDPR and data protection, risk management", {"compliance"}),
+    ("Quality control and packaging on the production line", {"quality control", "production"}),
+    ("Business analyst, project manager, Power BI", {"business analysis", "project management", "data analysis"}),
+    ("Finance basics and process automation", {"finance", "automation"}),
+])
+def test_technical_and_production_skills_are_found(text, expected):
+    assert find_skills(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "Security guard at night",                   # "security" alone is not cybersecurity
+    "Réseaux sociaux et community management",   # "reseaux sociaux" is social media, not computer networks
+    "Cleaning and sandwiches",
+])
+def test_the_new_skills_do_not_fire_on_similar_words(text):
+    found = find_skills(text)
+    assert not found & {"cybersecurity", "it support", "dotnet", "quality control", "production"}
+
+
+# ----------------------------------------------------------------------------------- German
+def test_german_language_levels_and_ads():
+    assert language_levels(["German (fluent)", "Dutch (basic)"]) == {"de": 3, "nl": 1}
+    assert language_levels(["Deutsch (Muttersprache)", "Französisch"]) == {"de": 3}
+    assert language_levels(["Allemand (notions)"]) == {"de": 1}
+    from app.providers.base import detect_language
+    assert detect_language("Wir suchen Mitarbeiter für unser Team in Eupen, Erfahrung ist von Vorteil und Sie werden gut betreut") == "de"
+    assert detect_language("We are looking for a friendly waiter to join our team and you will work with us") == "en"
+
+
+def test_the_match_note_names_german():
+    from app.matching import language_fit
+    score, note = language_fit("de", {"languages": ["German (fluent)"]})
+    assert score == 100.0 and "German" in note
+    assert language_fit("de", {"languages": ["Dutch (native)"]}) == (0.0, "the ad is in German, which is not in your CV")

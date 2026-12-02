@@ -16,7 +16,7 @@ class SaveSearchArgs(BaseModel):
         default=None, description="Kind of work: student job, part-time, internship or full-time.")
     region: Literal["flanders", "wallonia", "brussels"] | None = Field(default=None, description="Belgian region.")
     city: str | None = Field(default=None, description="City or municipality, e.g. 'Antwerp'.")
-    language: Literal["nl", "fr", "en"] | None = Field(
+    language: Literal["nl", "fr", "de", "en"] | None = Field(
         default=None, description="Language of the ad. Leave EMPTY unless the user explicitly asks for one.")
     name: str | None = Field(default=None, max_length=80, description="Optional short name for the search.")
 

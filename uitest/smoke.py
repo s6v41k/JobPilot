@@ -314,6 +314,9 @@ def demo_flow(port: int) -> None:
     b = Browser(port=9337)
     try:
         b.goto(f"http://127.0.0.1:{port}/", wait=2.5)
+        check(not b.js("[...document.querySelectorAll('button')].some(e => e.innerText.trim() === 'Demo')"),
+              "Demo: the normal page shows no Demo button (the audience never sees it)")
+        b.goto(f"http://127.0.0.1:{port}/?demo=1", wait=2.5)           # plan B on stage: the same page with ?demo=1
         click(b, ".composer button", "Demo")
         check(count(b, ".demo-row") == 4, "Demo: the panel lists the four scripted scenarios")
         replay_enabled = b.js("[...document.querySelectorAll('.demo-row')].map(r => !r.querySelectorAll('.btn')[1].disabled)")

@@ -26,6 +26,79 @@ def clean_text(text: str) -> str:
     return text.strip()
 
 
+# ----------------------------------------------------------------------------- reading order of a PDF page
+# Many CV templates (Canva, Word design templates) put the text in separate boxes, and the PDF stores the boxes in
+# ANY order: the plain text of such a CV mixes the columns (the employer comes after the duties, the school after the
+# skills ...). The language model then files things under the wrong heading. So we read a page the way a person does:
+# in "layout" mode every word keeps its place on the page, then we cut the page into columns and blocks and read them
+# column by column, top to bottom. No rule here knows anything about a particular CV.
+MIN_GUTTER = 3             # blank characters in a row (over the whole height) that separate two columns
+
+
+def _blank_runs(flags: list[bool], inside_only: bool = True) -> list[tuple[int, int]]:
+    """Runs [start, end) of True in `flags`. With inside_only the leading and trailing runs are ignored."""
+    runs, start = [], None
+    for i, flag in enumerate(flags + [False]):
+        if flag and start is None:
+            start = i
+        elif not flag and start is not None:
+            runs.append((start, i))
+            start = None
+    if inside_only:
+        runs = [r for r in runs if r[0] > 0 and r[1] < len(flags)]
+    return runs
+
+
+def _widest_gutter(lines: list[str]) -> tuple[int, int] | None:
+    """The widest vertical band (at least MIN_GUTTER characters) that is empty in every line, between two texts."""
+    width = max((len(line) for line in lines), default=0)
+    padded = [line.ljust(width) for line in lines]
+    empty = [all(line[i] == " " for line in padded) for i in range(width)]
+    # the text must exist on both sides of the band
+    runs = [r for r in _blank_runs(empty) if r[1] - r[0] >= MIN_GUTTER]
+    return max(runs, key=lambda r: r[1] - r[0]) if runs else None
+
+
+def _blocks(lines: list[str]) -> list[str]:
+    """Cut a block of layout text into columns and bands and return the pieces in reading order."""
+    while lines and not lines[0].strip():
+        lines = lines[1:]
+    while lines and not lines[-1].strip():
+        lines = lines[:-1]
+    if not lines:
+        return []
+    gutter = _widest_gutter(lines)
+    if gutter:                                              # two columns side by side: left first, then right
+        width = max(len(line) for line in lines)
+        padded = [line.ljust(width) for line in lines]
+        return _blocks([line[:gutter[0]] for line in padded]) + _blocks([line[gutter[1]:] for line in padded])
+    # No column gutter over the whole height. A full-width header (the name) may cross the columns below it:
+    # cut at the first blank line after which the rest does have a gutter, and read the header first.
+    for i, line in enumerate(lines):
+        if not line.strip() and 0 < i < len(lines) - 1:
+            above, below = lines[:i], lines[i + 1:]
+            if _widest_gutter(below) and not _widest_gutter(above):
+                return _blocks(above) + _blocks(below)
+    return ["\n".join(line.rstrip() for line in lines)]
+
+
+def reading_order(layout_text: str) -> str:
+    """Text of one page in 'layout' mode -> the same words in reading order (columns one after the other)."""
+    pieces = _blocks(layout_text.replace("\t", " ").split("\n"))
+    return "\n\n".join(re.sub(r"(?m)^[ ]+", "", piece) for piece in pieces)
+
+
+def _page_text(page) -> str:
+    """The text of a PDF page in reading order; falls back to the plain text when layout mode fails or loses words."""
+    plain = page.extract_text() or ""
+    try:
+        ordered = reading_order(page.extract_text(extraction_mode="layout") or "")
+    except Exception:
+        return plain
+    words = lambda text: len(re.findall(r"\w+", text))                    # noqa: E731
+    return ordered if words(ordered) >= 0.9 * words(plain) else plain
+
+
 def read_cv(data: bytes, filename: str = "") -> str:
     """Return the text of an uploaded CV. Raises CVError with a helpful message."""
     if not data:
@@ -38,7 +111,7 @@ def read_cv(data: bytes, filename: str = "") -> str:
             reader = PdfReader(io.BytesIO(data))
             if reader.is_encrypted:
                 raise CVError("The PDF is password protected. Remove the password and upload it again.")
-            pages = [(page.extract_text() or "") for page in reader.pages[:MAX_PAGES]]
+            pages = [_page_text(page) for page in reader.pages[:MAX_PAGES]]
         except CVError:
             raise
         except Exception:

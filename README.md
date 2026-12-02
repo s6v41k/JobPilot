@@ -22,7 +22,7 @@ The model decides by itself which tools to call and in which order (at most 6 ro
 |---|---|
 | "Find student jobs in Brussels and tell me which one fits my CV best" | `search_jobs` then `match_cv` |
 | "Zoek een stage in Antwerpen" (Dutch, French, German and English work) | `search_jobs`, answers in your language |
-| "Write a letter for the second one" | `draft_cover_letter` |
+| "Write a letter for the second one" (Dutch, French, German or English) | `draft_cover_letter` |
 | "Save the first one and mark it as applied" | `save_application`, `update_application_status` |
 | "How many hours can a student work?" | `search_knowledge` (our own source-cited knowledge files) |
 | "Keep an eye on student jobs in Brussels" / "anything new?" | `save_search`, `check_new_jobs` |
@@ -55,7 +55,7 @@ The first start downloads the current Le Forem vacancy list (about 24 000 offers
 .venv\Scripts\python -m app.demo prepare    # the day before the demo: data, snapshot, warm-up, check
 .venv\Scripts\python -m pytest              # all tests (~25 s, no model needed)
 node --test tests/js/util.test.js           # the JavaScript helpers
-.venv\Scripts\python -m uitest.smoke        # clicks through the whole web UI in a headless Edge (90 checks)
+.venv\Scripts\python -m uitest.smoke        # clicks through the whole web UI in a headless Edge (91 checks)
 .venv\Scripts\python -m uitest.rehearsal --part 1  # demo rehearsal with the real model (parts 1-4, safe: works on a copy)
 .venv\Scripts\python -m eval.benchmark screening   # model benchmark (hours, see docs/model_selection.md)
 .venv\Scripts\python -m eval.report         # rebuilds the tables and charts
@@ -86,7 +86,7 @@ A model that "thinks" first was four times slower and not more accurate.
 ## Demo
 
 The 15-minute plan, with plan B and C for everything that can go wrong, is in [docs/demo_script.md](docs/demo_script.md).
-The app has a Demo panel with four scripted scenarios; a real recorded run can be replayed, always with a visible REPLAY label.
+The app has a hidden Demo panel (open `http://127.0.0.1:8000/?demo=1`) with four scripted scenarios; a real recorded run can be replayed, always with a visible REPLAY label.
 
 ## Documentation
 

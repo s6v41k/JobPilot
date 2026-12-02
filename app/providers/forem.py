@@ -21,7 +21,7 @@ import httpx
 
 from app import db
 from app.config import Settings, get_settings
-from app.geo import city_variants, region_from_area
+from app.geo import city_variants, normalize, region_from_area
 from app.providers.base import (
     Job, JobProvider, JobQuery, ProviderError,
     detect_language, infer_experience, infer_job_type, matches,
@@ -44,6 +44,19 @@ _NUTS = {"brussels": "BE1", "flanders": "BE2", "wallonia": "BE3"}
 def _q(text: str) -> str:
     """Make user text safe inside an ODSQL string literal (drops quotes/backslashes)."""
     return re.sub(r'["\\]', "", text).strip()
+
+
+def title_matches_first(jobs: list[Job], keywords: str) -> list[Job]:
+    """Keep the order (newest first) inside two groups: titles that start a word with EVERY keyword, then the rest."""
+    words = db._words(keywords or "")
+    if not words:
+        return jobs
+
+    def in_title(job: Job) -> bool:
+        title = normalize(job.title)
+        return all(re.search(rf"(?<![a-z0-9]){re.escape(word)}", title) for word in words)
+
+    return sorted(jobs, key=lambda job: 0 if in_title(job) else 1)          # sorted() is stable
 
 
 class ForemProvider(JobProvider):
@@ -97,15 +110,23 @@ class ForemProvider(JobProvider):
         return self.search_live(query)
 
     def search_local(self, query: JobQuery, cap: int = 200) -> list[Job]:
-        """Same filters as the live query, but answered from the SQLite copy."""
+        """Same filters as the live query, but answered from the SQLite copy.
+
+        A keyword is looked for in the title AND in the official occupation of the offer (so "serveur" also finds
+        "Etudiant(s) & Flexi(s) - Serveurs"). Offers that have the word in their TITLE come first, the ones that
+        only match by occupation after them: otherwise "agent" shows "Gestionnaire commandes" (occupation "Agent
+        d'administration ...") between real "Agent ..." titles and looks like a broken filter."""
+        pool = query.limit * 2
+        if query.keywords.strip():
+            pool = max(pool, 300)              # look at more candidates, or newer occupation-only matches hide the title matches
         with db.connect(self._db_path) as conn:
             raw = db.forem_search(
                 conn, today=(self._today or date.today()).isoformat(), keywords=query.keywords,
                 places=city_variants(query.city) if query.city else None,
                 nuts=_NUTS[query.region] if query.region else None,
-                job_type=query.job_type, language=query.language, limit=query.limit * 2, cap=cap)
-        jobs = self.parse({"results": raw})
-        return [j for j in jobs if matches(j, query)][: query.limit]
+                job_type=query.job_type, language=query.language, limit=pool, cap=max(cap, pool))
+        jobs = [j for j in self.parse({"results": raw}) if matches(j, query)]
+        return title_matches_first(jobs, query.keywords)[: query.limit]
 
     def search_live(self, query: JobQuery) -> list[Job]:
         params = {

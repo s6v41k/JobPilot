@@ -4,6 +4,7 @@
     python -m app.demo prepare                     # the day before: fresh vacancies, fresh real snapshot, warm-up, pre-flight
     python -m app.demo record --scenario S1        # run a scenario with the REAL model and save everything it does
     python -m app.demo record --scenario S1 --offline   # same, from the saved snapshot (no internet, no Adzuna call)
+    python -m app.demo seed-tracker                     # fill an EMPTY tracker with real current vacancies in different columns (for the demo)
     python -m app.demo record --scenario S1 --copy      # same, on a COPY of today's full vacancy list (no Adzuna call, your tracker untouched)
 
 A *recording* is a real run: every token, tool call and tool result of the real model, with the time it took.
@@ -23,6 +24,7 @@ from pathlib import Path
 from typing import Callable, Iterator
 
 from app import db
+from app.providers.base import JobQuery
 from app.config import ROOT_DIR, get_settings
 
 RECORDINGS_DIR = ROOT_DIR / "data" / "demo_recordings"
@@ -286,6 +288,60 @@ def prepare(say: Callable[[str], None] = print, warm: bool = True) -> bool:
     return summary["ready"]
 
 
+# ------------------------------------------------------------------- a filled tracker for the demo
+# (searches to try in order, column, note). The vacancies are REAL and current (the local Le Forem list); only their
+# columns are for show. The notes are tasks, not made-up events ("Call on Monday" would claim something that never happened).
+# Several searches per row: the first one that finds a vacancy wins (a student-friendly choice, not tied to one profile).
+SAMPLE_TRACKER = [
+    ([JobQuery(job_type="student", keywords="data"), JobQuery(job_type="student", keywords="IT"),
+      JobQuery(job_type="student", keywords="administrat"), JobQuery(job_type="student", keywords="office")],
+     "interested", None),
+    ([JobQuery(keywords="data analyst"), JobQuery(keywords="analyst"), JobQuery(keywords="data")],
+     "interested", "Check the working hours"),
+    ([JobQuery(job_type="internship", keywords="data"), JobQuery(job_type="internship", keywords="IT"),
+      JobQuery(job_type="internship")], "applied", None),
+    ([JobQuery(job_type="student", keywords="customer"), JobQuery(keywords="helpdesk"),
+      JobQuery(job_type="student", keywords="support")], "applied", None),
+    ([JobQuery(keywords="support"), JobQuery(keywords="technician"), JobQuery(keywords="assistant")],
+     "interview", "Prepare questions about the schedule and the contract"),
+    ([JobQuery(job_type="student", keywords="assistant"), JobQuery(job_type="student", keywords="administration"),
+      JobQuery(job_type="student", region="wallonia")], "rejected", None),
+]
+
+
+def seed_tracker(search: Callable | None = None, say: Callable[[str], None] = print) -> list[dict]:
+    """Put real, current vacancies into an EMPTY tracker so that the Tracker tab shows all columns. Returns what was saved.
+    A tracker that already has entries is left alone. Uses only the local list: no live call, no Adzuna call."""
+    from app.providers.aggregator import search_all
+    search = search or search_all
+    with db.connect() as conn:
+        if db.list_applications(conn):
+            say("The tracker already has entries: nothing changed.")
+            return []
+    saved: list[dict] = []
+    used: set[str] = set()
+    for queries, status, note in SAMPLE_TRACKER:
+        jobs: list = []
+        for query in queries:                                           # the first search that finds something wins
+            try:
+                jobs = [j for j in search(query, allow_adzuna=False).jobs if j.id not in used]
+            except Exception as e:                                      # one failed search must not stop the others
+                say(f"Search failed ({e}); trying the next one.")
+                continue
+            if jobs:
+                break
+        if not jobs:
+            continue
+        job = jobs[0]
+        used.add(job.id)
+        with db.connect() as conn:
+            db.upsert_job(conn, job.to_row())
+            saved.append(db.save_application(conn, job.id, status, note))
+        say(f"  {status:10s} {job.title[:60]} - {job.company or ''}")
+    say(f"{len(saved)} vacancies saved to the tracker.")
+    return saved
+
+
 # ------------------------------------------------------------------------------- CLI
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
@@ -295,6 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("list", help="show scenarios and recordings")
     p = sub.add_parser("prepare", help="get everything ready the day before")
     p.add_argument("--no-warm", action="store_true", help="skip loading the model")
+    sub.add_parser("seed-tracker", help="fill an empty tracker with real current vacancies (for the demo)")
     r = sub.add_parser("record", help="record a real run")
     r.add_argument("--scenario", help="S1, S2, ...")
     r.add_argument("--question", help="a custom question instead of a scenario")
@@ -310,6 +367,8 @@ def main(argv: list[str] | None = None) -> int:
             status = f"recorded {rec['recorded_at'][:10]} ({rec['model']}, {rec['original_seconds']} s)" if rec else "no recording yet"
             print(f"{sc.id}  {sc.title:<22} ~{sc.minutes} min live   {status}\n    \"{sc.prompt}\"")
         return 0
+    if args.cmd == "seed-tracker":
+        return 0 if seed_tracker() else 1
     if args.cmd == "prepare":
         return 0 if prepare(warm=not args.no_warm) else 1
     try:

@@ -171,7 +171,7 @@ def jobs(
     job_type: Literal["student", "part-time", "internship", "full-time"] | None = None,
     region: Literal["flanders", "wallonia", "brussels"] | None = None,
     city: str | None = Query(None, max_length=60),
-    language: Literal["nl", "fr", "en"] | None = None,
+    language: Literal["nl", "fr", "de", "en"] | None = None,
     experience_level: Literal["none", "junior", "medior", "senior"] | None = None,
     limit: int = Query(20, ge=1, le=50),
     match: bool = Query(False, description="add a match score for each vacancy (needs a profile)"),
@@ -403,7 +403,7 @@ def map_data(
     job_type: Literal["student", "part-time", "internship", "full-time"] | None = None,
     region: Literal["flanders", "wallonia", "brussels"] | None = None,
     city: str | None = Query(None, max_length=60),
-    language: Literal["nl", "fr", "en"] | None = None,
+    language: Literal["nl", "fr", "de", "en"] | None = None,
     limit: int = Query(300, ge=1, le=mapdata.MAX_POINTS),
 ) -> dict:
     """Vacancies with a position, for the Map tab. Only data on this computer: no live call, no Adzuna call."""
@@ -417,7 +417,7 @@ class NewSearch(BaseModel):
     job_type: Literal["student", "part-time", "internship", "full-time"] | None = None
     region: Literal["flanders", "wallonia", "brussels"] | None = None
     city: str | None = Field(None, max_length=60)
-    language: Literal["nl", "fr", "en"] | None = None
+    language: Literal["nl", "fr", "de", "en"] | None = None
     name: str | None = Field(None, max_length=80)
 
 

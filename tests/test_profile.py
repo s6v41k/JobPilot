@@ -223,3 +223,37 @@ def test_profile_goes_into_the_system_prompt():
     prompt = build_system_prompt({"name": "Emma", "skills": ["Excel", "Teamwork"], "education": ["BSc Business"]})
     assert "Emma" in prompt and "Excel, Teamwork" in prompt and "BSc Business" in prompt
     assert "What you know about the user (from their CV):" not in build_system_prompt(None)
+
+
+# ----------------------------------------------- a profile is cleaned and completed by plain rules
+def test_list_items_that_say_nothing_are_dropped():
+    from app.tools.profile_tools import Profile, _clean_lists
+    profile = Profile(education=["2024-2027", "Bachelor X, Example College"], interests=["null", "None", "Chess"],
+                      experience=["2022", "Waiter, Cafe Y (2022-2023)"], skills=["n/a", "Excel"], languages=["-", "Dutch (native)"])
+    _clean_lists(profile)
+    assert profile.education == ["Bachelor X, Example College"] and profile.interests == ["Chess"]
+    assert profile.experience == ["Waiter, Cafe Y (2022-2023)"] and profile.skills == ["Excel"]
+    assert profile.languages == ["Dutch (native)"]
+
+
+@pytest.mark.parametrize("text,city", [
+    ("Contact\n2800, Mechelen Belgium\nphone", "Mechelen"),
+    ("BE-1000 Brussels, Belgium", "Brussels"),
+    ("9000 Gent België", "Gent"),
+    ("4000 Liège, Belgique", "Liège"),
+    ("1050 Sint-Pieters-Leeuw Belgium", "Sint-Pieters-Leeuw"),
+    ("School: Example College (Mechelen, Belgium)", None),          # a school's place is not where the person lives
+    ("3000 Leuven", None),                                           # without the country word it could be anything
+])
+def test_city_from_an_address_line(text, city):
+    from app.tools.profile_tools import _city_from_text
+    assert _city_from_text(text) == city
+
+
+def test_fill_gaps_cleans_the_city_and_uses_the_address_when_the_model_found_none():
+    from app.tools.profile_tools import Profile, fill_gaps
+    cv = "JANE EXAMPLE\n\nCONTACT\n2800, Mechelen Belgium\n\nSKILLS\nExcel, Teamwork\n"
+    assert fill_gaps(Profile(city=None), cv).city == "Mechelen"
+    assert fill_gaps(Profile(city="Gent, Belgium"), cv).city == "Gent"
+    done = fill_gaps(Profile(city="Gent", skills=["Excel"], interests=["null"]), cv)
+    assert done.city == "Gent" and done.interests == [] and done.skills == ["Excel"]

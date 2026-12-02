@@ -205,3 +205,38 @@ def test_background_refresher_runs_once_and_stops(monkeypatch):
     refresher.stop()
     refresher._thread.join(timeout=3)
     assert seen == [1] and refresher.last_message == "ok" and not refresher._thread.is_alive()
+
+
+def test_titles_with_the_keyword_come_before_offers_that_only_match_by_occupation(dbp):
+    """The screenshot of the first review: "agent" showed 'Gestionnaire commandes', which only matches by occupation.
+    TEST DATA: copies of a real record with other titles and dates."""
+    base = SNAPSHOT[0]
+    def record(number, title, occupation, start):
+        return {**base, "numerooffreforem": str(number), "titreoffre": title, "metier": occupation,
+                "datedebutdiffusion": start, "datefindiffusion": "2026-12-31"}
+    with db.connect(dbp) as conn:
+        db.forem_replace_all(conn, [
+            record(1, "Gestionnaire commandes (H/F/X)", "Agent / Agente d'administration", "2026-11-27"),   # newest, occupation only
+            record(2, "Agent de nettoyage (H/F/X)", "Nettoyage industriel", "2026-11-20"),
+            record(3, "Agents call center (H/F/X)", "Conseiller contact center", "2026-11-10"),
+            record(4, "Comptable (H/F/X)", "Comptabilite", "2026-11-26"),                                  # no match at all
+        ])
+    found = ForemProvider(db_path=dbp, today=TODAY, limiter=RateLimiter(0)).search_local(JobQuery(keywords="agent", limit=10))
+    assert [j.external_id for j in found] == ["2", "3", "1"]          # titles first (newest first), occupation-only last
+    # without keywords nothing is reordered: newest first
+    every = ForemProvider(db_path=dbp, today=TODAY, limiter=RateLimiter(0)).search_local(JobQuery(limit=10))
+    assert [j.external_id for j in every] == ["1", "4", "2", "3"]
+
+
+def test_every_keyword_must_start_a_word_of_the_title_to_count_as_a_title_match():
+    from app.providers.base import Job
+    from app.providers.forem import title_matches_first
+    jobs = [Job(id=f"t:{i}", source="t", external_id=str(i), title=t) for i, t in
+            enumerate(["Student kassa", "Kassamedewerker voor studenten", "Kassa student", "Verkoper"])]
+    order = [j.title for j in title_matches_first(jobs, "kassa student")]
+    # "kassamedewerker" starts with "kassa" and "studenten" starts with "student": the first three are title matches,
+    # in their original order; "Verkoper" has neither word in its title
+    assert order == ["Student kassa", "Kassamedewerker voor studenten", "Kassa student", "Verkoper"]
+    # no title has BOTH words: nothing counts as a title match and the order stays as it was
+    assert [j.title for j in title_matches_first(jobs, "kassa verkoper")] == [j.title for j in jobs]
+

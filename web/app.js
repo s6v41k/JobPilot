@@ -34,6 +34,8 @@ const app = createApp({
 
     const demo = ref([]);                          // scripted scenarios for the presentation (+ recordings)
     const showDemo = ref(false);
+    // The Demo panel (replay of recorded runs = plan B on stage) is hidden for the audience: open the page as /?demo=1 to get it.
+    const demoMode = new URLSearchParams(window.location.search).has("demo");
 
     const suggestions = [
       "Find student jobs in Antwerp",
@@ -308,7 +310,7 @@ const app = createApp({
       tabs, tab, tabLabel, health, messages, input, busy, saved, suggestions, scroller, box,
       ollamaOk, hasProfile, modelName, warmText, modelTitle, vacanciesLabel, vacanciesTitle, allBanners,
       render, fmt, sourceText, cardsOf, waitingText, speed,
-      demo, showDemo, replayDate, toasts, closeToast, send, stop, newChat, saveJob, copy, dismiss, grow, notify, onProfileChanged, onTrackerChanged,
+      demo, showDemo, demoMode, replayDate, toasts, closeToast, send, stop, newChat, saveJob, copy, dismiss, grow, notify, onProfileChanged, onTrackerChanged,
     };
   },
 });

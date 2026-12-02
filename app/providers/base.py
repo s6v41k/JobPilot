@@ -32,7 +32,7 @@ class JobQuery(BaseModel):
     region: Literal["flanders", "wallonia", "brussels"] | None = None
     city: str | None = None
     radius_km: int | None = Field(default=None, ge=1, le=200)
-    language: Literal["nl", "fr", "en"] | None = None
+    language: Literal["nl", "fr", "de", "en"] | None = None
     experience_level: Literal["none", "junior", "medior", "senior"] | None = None
     limit: int = Field(default=20, ge=1, le=50)
 
@@ -101,6 +101,8 @@ _STOPWORDS = {
     "nl": {"de", "het", "een", "en", "van", "voor", "met", "je", "wij", "bij", "als", "ervaring", "functie"},
     "fr": {"le", "la", "les", "des", "une", "et", "pour", "avec", "vous", "nous", "dans", "expérience", "poste"},
     "en": {"the", "and", "for", "with", "you", "our", "will", "experience", "to", "of", "is", "are"},
+    "de": {"und", "der", "das", "wir", "sie", "mit", "für", "bei", "ein", "eine", "ihre", "unser", "sind", "werden",
+           "erfahrung", "stelle", "gesucht", "mitarbeiter"},
 }
 
 
@@ -125,7 +127,7 @@ def infer_experience(title: str, description: str = "") -> str | None:
 
 
 def detect_language(text: str) -> str | None:
-    """Guess nl / fr / en by counting common words. None if the text is too short."""
+    """Guess nl / fr / de / en by counting common words. None if the text is too short."""
     words = re.findall(r"[a-zà-ÿ']+", (text or "").lower())
     if len(words) < 8:
         return None

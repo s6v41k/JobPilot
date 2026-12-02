@@ -194,3 +194,28 @@ def test_saving_twice_updates_instead_of_duplicating(home):
     call_tool("save_application", {"job_id": "t:1", "status": "offer"})
     data = call_tool("list_applications", {})["data"]
     assert data["count"] == 1 and data["applications"][0]["status"] == "offer"
+
+
+# --------------------------------------------------------------------------------- German
+def test_a_german_letter_gets_the_german_prompt_and_greeting(home, fake):
+    client = fake("Dear hiring team,\n\nIch möchte sehr gern bei TestCo arbeiten.\n\nMit freundlichen Grüßen\nEmma Verbeke")
+    store()
+    res = call_tool("draft_cover_letter", {"job_id": "t:1", "language": "de"})
+    assert res["ok"] and res["data"]["language"] == "de"
+    system = client.calls[0]["messages"][0]["content"]
+    assert "Write in German" in system and "Sehr geehrte Damen und Herren," in system
+    assert res["data"]["letter"].startswith("Sehr geehrte Damen und Herren,\n\nIch möchte")      # English greeting replaced
+
+
+def test_a_german_ad_gets_a_german_letter_only_when_the_student_speaks_german(home, fake):
+    german_ad = {"language": "de"}
+    assert choose_language(None, german_ad, {"languages": ["German (fluent)", "English (basic)"]}) == "de"
+    assert choose_language(None, german_ad, {"languages": ["Deutsch (Muttersprache)"]}) == "de"
+    assert choose_language(None, german_ad, {"languages": ["Dutch (native)", "English (fluent)"]}) == "en"
+    assert choose_language("de", german_ad, {"languages": []}) == "de"                      # asked for: always honoured
+
+
+def test_an_invented_german_college_is_caught():
+    from app.tools.cover_letter import invented_institutions
+    assert invented_institutions("Ich studiere an der Hochschule Musterstadt.", "Education: Bachelor X") != []
+    assert invented_institutions("Ich studiere an der Hochschule Musterstadt.", "Education: Bachelor X, Hochschule Musterstadt") == []

@@ -266,3 +266,46 @@ def test_cli_list_and_missing_arguments(capsys):
     assert "S1" in out and "no recording yet" in out and "Zoek een stage in Antwerpen" in out
     assert demo.main(["record"]) == 1
     assert "Give --scenario or --question" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------- a filled tracker for the demo
+def test_seed_tracker_fills_an_empty_tracker_with_one_vacancy_per_search(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from app.providers.base import Job
+    monkeypatch.setattr(get_settings(), "db_path", str(tmp_path / "t.db"))
+    counter = iter(range(100))
+
+    def fake_search(query, **kwargs):                       # TEST DATA: one fake vacancy per search, never Adzuna
+        assert kwargs == {"allow_adzuna": False}
+        n = next(counter)
+        return SimpleNamespace(jobs=[Job(id=f"t:{n}", source="t", external_id=str(n), title=f"Test job {n}", company="TestCo")])
+    saved = demo.seed_tracker(search=fake_search, say=lambda t: None)
+    assert [a["status"] for a in saved] == ["interested", "interested", "applied", "applied", "interview", "rejected"]
+    with db.connect() as conn:
+        rows = db.list_applications(conn)
+        assert len(rows) == 6 and all(r["title"].startswith("Test job") for r in rows)       # joined with the saved vacancy
+    assert demo.seed_tracker(search=fake_search, say=lambda t: None) == []                   # not empty any more: untouched
+
+
+def test_seed_tracker_survives_failing_and_empty_searches(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from app.providers.base import Job
+    monkeypatch.setattr(get_settings(), "db_path", str(tmp_path / "t.db"))
+    calls = []
+
+    def flaky(query, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("boom")
+        if len(calls) == 2:
+            return SimpleNamespace(jobs=[])
+        return SimpleNamespace(jobs=[Job(id=f"t:{len(calls)}", source="t", external_id="x", title="Test job")])
+    saved = demo.seed_tracker(search=flaky, say=lambda t: None)
+    # the first search of row 1 failed and the second returned nothing: row 1 is filled by its third search;
+    # every other row is filled by its first search
+    assert len(saved) == 6 and len(calls) == 8
+
+
+def test_the_sample_notes_are_tasks_and_not_invented_events():
+    notes = [note for _, _, note in demo.SAMPLE_TRACKER if note]
+    assert notes and all(not any(word in n.lower() for word in ("called", "monday", "told me", "interview on")) for n in notes)

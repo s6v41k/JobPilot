@@ -30,7 +30,8 @@ test details in [testing.md](testing.md).
 | 17 | Map and watchlist | done |
 | 18 | README, final docs, polish | done |
 | 19 | Full demo rehearsal with the real model | done |
-| 20 | First review round (German, demo link, incomplete-data note) | done; more review rounds expected |
+| 20 | First review round (German, demo link, incomplete-data note) | done |
+| 21 | Second review round (real CV, ranking, filter, German letters, tracker) | done; more review rounds expected |
 
 ## Architecture at a glance
 
@@ -500,3 +501,28 @@ Now: a search in Flanders adds the note *"Le Forem's free data covers Flanders o
 New setting **`AUTO_REFRESH=false`** (in `.env.example`) switches the background download off; the rehearsal script uses it, so rehearsals and recordings no longer touch the portal.
 
 **Tests:** 480 pytest (was 465), 14 JS, 90 browser checks.
+
+## Commit 21 - Second review round: the CV of a real user, the filter, German letters, tracker
+The student who owns the laptop pasted a real CV (a designed two-column PDF) and found that the profile was filed badly and the vacancies ranked poorly. The fixes are **general**: no rule knows anything about this CV, and the CV itself is not in the repository (the tests use fictional CVs).
+
+**1. Why the profile was wrong: the PDF reader.** `pypdf` returns text in the order the boxes are stored in the PDF; a designed template stores them in any order. The employer came after the duties, the school after the skills, so the model filed employers under "Interests" and found only "2024-2027" for education.
+New: `app/cv.py` reads each page in *layout* mode (every word keeps its place), cuts it into columns at blank vertical bands and bands at blank lines (a full-width header is read first), and reads column by column. If layout mode fails or loses words, the plain text is used. Tests build small PDFs whose text boxes are stored in scrambled order (`tests/test_cv_layout.py`).
+**2. The prompt.** Experience is now one item per job (*job title, employer (dates)*), education one item per study (*degree, school (years)*), interests only with a heading such as Interests or Hobbies (and never employers or skills), no "null" in lists. Placeholders in angle brackets, **no concrete example text** (small models copy examples, see commit 20).
+**3. Plain rules after the model (`fill_gaps`).** Items that say nothing ("null", "2024-2027") are dropped, "Mechelen, Belgium" becomes "Mechelen", and a missing city is read from an address line with postal code *and* country word (`2800, Mechelen Belgium`).
+**Check on the fictional CVs:** skills recall and precision still 1.0, 0 invented items (both sample CVs).
+
+**4. Why the ranking was poor.** The skill vocabulary (`app/skills.py`) knew cafes, shops and warehouses but not IT, networks, security, quality or production: "Technicien Réseau - IT" got 18 points (the worst of its search) because nothing matched the CV's "Network Fundamentals", and a ".Net & Blazor Developer" showed no matching skill for "C#".
+New groups: .NET/C#, NoSQL, cybersecurity, compliance/GDPR, business analysis, finance, automation, quality control, production, and more words for data, networks (also French "réseau") and project management. Guard tests make sure that "security guard" and "réseaux sociaux" do not match.
+Result for the real profile: the .NET developers are first (75, 71, 63 instead of 64, 58, 54 without any matched skill), data and security roles follow, "Technicien Réseau - IT" rose from 18 to 37.
+*Tried and rejected:* putting the profile summary last or leaving it out of the text that is compared by meaning. The order of the top results did not change for the real profile nor for the fictional one, so the code stays as it was (numbers: `docs/experiments_log.md`, section 20).
+
+**5. The filter.** A keyword is searched in the title **and** in the official occupation of the offer. "agent" therefore showed "Gestionnaire commandes & service client" (occupation: *Agent d'administration*). Useful (it is how "serveur" finds "Etudiant(s) & Flexi(s) - Serveurs") but it looked broken. Now offers whose **title** has the keyword come first and occupation-only matches after them (`title_matches_first`); the search looks at 300 candidates instead of 40 so that the title matches are not hidden behind newer occupation-only ones. Real list: 20 of 20 results of "agent" have it in the title, 167 ms.
+
+**6. German letters.** Letters, the "language of the ad" filter, the language levels of a CV ("Deutsch (Muttersprache)") and the language detection of ads now know German; 253 German-language offers are in the local list. The greeting is *Sehr geehrte Damen und Herren,*. A German ad gets a German letter only if the CV shows German (level 2 or higher), otherwise English; asking for German always works.
+Live check (`qwen2.5:7b`): a real German ad (chef de rang, Saint-Vith) -> 134 words, correct greeting, no problems found by the checks, but with English leftovers ("people-oriented", "Waitress"): a small model writes German less well than Dutch or French.
+
+**7. Demo button hidden.** The **Demo** button is gone from the normal page. Plan B (replay of a recorded run) is still there at `http://127.0.0.1:8000/?demo=1`.
+
+**8. A filled tracker.** `python -m app.demo seed-tracker` fills an **empty** tracker with six **real, current** vacancies from the local list in different columns (several searches per row, first hit wins, never Adzuna). The notes are tasks ("Check the working hours"), not made-up events. Existing entries are never touched. Run on the real database: 2 interested, 2 applied, 1 interview, 1 rejected.
+
+**Tests:** 519 pytest (was 480), 14 JS, 91 browser checks, rehearsal part 4 16 of 16.

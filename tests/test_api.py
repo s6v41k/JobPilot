@@ -329,3 +329,12 @@ def test_unexpected_server_error_is_a_calm_json_message(client, monkeypatch):
 def test_homepage_is_served(client):
     res = client.get("/")
     assert res.status_code == 200 and "JobPilot" in res.text
+
+
+def test_the_german_language_filter_is_accepted(client, monkeypatch):
+    from app.providers.aggregator import SearchOutcome
+    seen = []
+    monkeypatch.setattr("app.main.search_all", lambda q: seen.append(q) or SearchOutcome(jobs=[]))
+    assert client.get("/api/jobs?language=de").status_code == 200
+    assert seen[0].language == "de"
+    assert client.get("/api/jobs?language=ru").status_code == 422

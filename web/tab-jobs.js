@@ -87,7 +87,7 @@ JPUI.JobsTab = {
           </select>
           <input v-model.trim="f.city" maxlength="60" placeholder="City, e.g. Antwerp" aria-label="City">
           <select v-model="f.language" aria-label="Language of the ad">
-            <option value="">Any language</option><option value="nl">Dutch</option><option value="fr">French</option><option value="en">English</option>
+            <option value="">Any language</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="en">English</option>
           </select>
           <select v-model.number="f.limit" aria-label="How many"><option :value="20">20 results</option><option :value="50">50 results</option></select>
           <label class="check" :title="hasProfile ? 'Score every vacancy against your CV' : 'Upload your CV in the Profile tab first'">
@@ -124,7 +124,7 @@ JPUI.JobsTab = {
           <p class="meta">{{ letter.job.title }} - {{ letter.job.company }}</p>
           <div class="row" v-if="!letter.loading">
             <label>Language
-              <select v-model="letter.language"><option value="">Same as the ad</option><option value="nl">Dutch</option><option value="fr">French</option><option value="en">English</option></select>
+              <select v-model="letter.language"><option value="">Same as the ad</option><option value="nl">Dutch</option><option value="fr">French</option><option value="de">German</option><option value="en">English</option></select>
             </label>
             <label>Tone
               <select v-model="letter.tone"><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="enthusiastic">Enthusiastic</option></select>

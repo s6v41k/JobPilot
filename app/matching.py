@@ -25,7 +25,7 @@ WEIGHTS = {"meaning": 0.5, "skills": 0.3, "language": 0.2}
 # to ~0.69 (clearly related). Stretch 0.40..0.70 to 0..100.
 COS_LOW, COS_HIGH = 0.40, 0.70
 ONE_SIGNAL_CAP = 65     # with a single known signal we never claim a 'strong' fit
-LANGUAGE_NAMES = {"nl": "Dutch", "fr": "French", "en": "English"}
+LANGUAGE_NAMES = {"nl": "Dutch", "fr": "French", "de": "German", "en": "English"}
 
 
 # ----------------------------------------------------------------- texts
