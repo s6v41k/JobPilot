@@ -15,6 +15,7 @@ import urllib.request
 from websockets.sync.client import connect
 
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+CALL_TIMEOUT = 90          # seconds a single browser command may take (a screenshot of a big page is the slowest)
 
 
 class Browser:
@@ -45,7 +46,12 @@ class Browser:
     def call(self, method: str, **params):
         self.n += 1
         self.ws.send(json.dumps({"id": self.n, "method": method, "params": params}))
+        # One overall limit per call: a page that keeps sending events but never answers must end as a clear error
+        # ("the browser did not answer"), not as a test run that hangs for minutes (seen once, in a fresh clone).
+        deadline = time.time() + CALL_TIMEOUT
         while True:
+            if time.time() > deadline:
+                raise TimeoutError(f"The browser did not answer {method} within {CALL_TIMEOUT:.0f} s")
             msg = json.loads(self.ws.recv(timeout=60))
             self._note(msg)
             if msg.get("id") == self.n:

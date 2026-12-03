@@ -308,6 +308,11 @@ def rescore(records: list[dict], stage: str) -> list[dict]:
     return records
 
 
+def model_memory(sizes: dict[str, float], name: str) -> float | None:
+    """GB of a candidate. A variant such as 'qwen3:8b+think' is the same model with another setting: same memory."""
+    return sizes.get(name) or sizes.get(name.split("+")[0])
+
+
 def memory_map(results_dir: Path) -> dict[str, float]:
     path = results_dir / "model_memory.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -326,7 +331,7 @@ def build_sections(results_dir: Path, weights: dict, img_dir: Path, stages: list
             continue
         sizes = memory_map(results_dir)
         for r in records:        # the dedicated measurement (python -m eval.benchmark memory) beats the value noted during a run,
-            r["memory_gb"] = sizes.get(r["model"]) or r.get("memory_gb")      # which can still see the previous model
+            r["memory_gb"] = model_memory(sizes, r["model"]) or r.get("memory_gb")      # which can still see the previous model
         ranked = rank_models(records, weights)
         runs = len(records)
         chart_scores(ranked, title, img_dir / f"{stage}_scores.png")

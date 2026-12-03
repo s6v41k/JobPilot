@@ -369,7 +369,7 @@ The top three are **within noise of each other** (98.5 / 97.9 / 96.0 with 20 run
 | 1 | `qwen2.5:7b` | **86.7** | 66.7 | 100 | 51 | 0 |
 | 2 | `qwen3:8b` | **86.6** | 75.0 | 96.2 | 66 | 1 |
 | 3 | `qwen3:4b-instruct` | **84.9** | 58.3 | 100 | 48 | 0 |
-| 4 | `qwen3:8b+think` | 72.7 | 66.7 | 100 | 214 | 4 |
+| 4 | `qwen3:8b+think` | 72.2 | 66.7 | 100 | 214 | 4 |
 
 The three Qwen models are within noise; we chose by failure type (stability, honesty, the CV role, no model switching), not by one point.
 

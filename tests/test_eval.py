@@ -531,3 +531,11 @@ def test_gap_filling_repairs_a_model_that_leaves_skills_and_languages_empty():
     fixed = report.with_gap_filling([record])[0]["scores"]
     assert fixed["skills_recall"] == 1.0 and fixed["skills_precision"] == 1.0 and fixed["languages_ok"]
     assert record["scores"]["skills_recall"] == 0.0                     # the stored record itself is not changed
+
+
+def test_a_think_variant_has_the_memory_of_its_base_model():
+    """The report once showed 5.09 GB (another model) for 'qwen3:8b+think' because the variant was not in model_memory.json."""
+    sizes = {"qwen3:8b": 6.22, "qwen2.5:7b": 5.09}
+    assert report.model_memory(sizes, "qwen3:8b+think") == 6.22
+    assert report.model_memory(sizes, "qwen3:8b") == 6.22
+    assert report.model_memory(sizes, "unknown:1b") is None
