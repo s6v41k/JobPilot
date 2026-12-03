@@ -2,7 +2,7 @@
 
 What was tested, how, with which result, what the tests found, and what they cannot prove.
 Everything here was run on **2026-12-03** on the development laptop (Windows 11, 16 GB RAM, **no GPU**, Python 3.11.1, Ollama 0.40.19, model `qwen2.5:7b`)
-against the repository state on GitHub (`s6v41k/JobPilot`, commit `13afa59`).
+against the repository state on GitHub (`s6v41k/JobPilot`, commit `2374563`; the later commits only change documents).
 
 ## 1. Result in one table
 
