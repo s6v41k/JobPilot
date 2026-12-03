@@ -31,7 +31,8 @@ test details in [testing.md](testing.md).
 | 18 | README, final docs, polish | done |
 | 19 | Full demo rehearsal with the real model | done |
 | 20 | First review round (German, demo link, incomplete-data note) | done |
-| 21 | Second review round (real CV, ranking, filter, German letters, tracker) | done; more review rounds expected |
+| 21 | Second review round (real CV, ranking, filter, German letters, tracker) | done |
+| 22 | Full test from a fresh clone, chain-completion guard | done; more review rounds expected |
 
 ## Architecture at a glance
 
@@ -526,3 +527,12 @@ Live check (`qwen2.5:7b`): a real German ad (chef de rang, Saint-Vith) -> 134 wo
 **8. A filled tracker.** `python -m app.demo seed-tracker` fills an **empty** tracker with six **real, current** vacancies from the local list in different columns (several searches per row, first hit wins, never Adzuna). The notes are tasks ("Check the working hours"), not made-up events. Existing entries are never touched. Run on the real database: 2 interested, 2 applied, 1 interview, 1 rejected.
 
 **Tests:** 519 pytest (was 480), 14 JS, 91 browser checks, rehearsal part 4 16 of 16.
+
+## Commit 22 - Full test of the whole application, and a guard that finishes a two-step question
+**What:** the whole application was tested from a **fresh clone of the GitHub repository** (new folder, new virtual environment, `pip install -r requirements.txt`), and then with the real model. Details and numbers: `docs/test_report.md`.
+
+**A bug found by that test.** In the real-model rehearsal, scenario S1 ("find student jobs in Brussels and tell me which one fits my CV best") once stopped after the search: the model wrote "Let's compare them" and did not call `match_cv`. The benchmark had already shown that a 7B model finishes a two-step chain only about two times out of three (stage 2, category *chain*); on the stage this would be the main scenario.
+**Fix (general, not tied to one prompt):** when the question asks which vacancy fits the person (a compare word in English, Dutch, French or German *and* a word about the person such as "my" / "mijn" / "mon" / "meinem"), a search has returned vacancies, a profile exists and `match_cv` was not called, the answer is thrown away **once** and the model is told to call `match_cv` now, with the ids of the search. Tests: 15 new (`looks_like_compare_request` in four languages; the guard fires once, stays quiet without a profile, without the tool, for ordinary searches and when the comparison already happened).
+After the fix the rehearsal passed 46 of 46 checks (S1 once needed the extra round: **233 s instead of 110 s**, so the demo plan now says "2 to 4 minutes" for S1).
+
+**Tests:** 534 pytest, 14 JS, 91 browser checks, 46 rehearsal checks with the real model.

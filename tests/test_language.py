@@ -93,3 +93,17 @@ def test_the_prompt_has_no_example_number_a_small_model_could_copy():
         if "how many" in line.lower():
             assert not re.search(r"\d", re.sub(r"^\d+\.\s*", "", line)), line        # (the rule's own number does not count)
     assert "I found" not in build_system_prompt()
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Find student jobs in Brussels and tell me which one fits my CV best", True),
+    ("Zoek studentenjobs in Brussel en zeg welke het best bij mijn cv past", True),
+    ("Cherche des jobs étudiants à Bruxelles et dis-moi lequel me convient le mieux", True),
+    ("Finde Studentenjobs in Brüssel, welcher passt am besten zu meinem Lebenslauf?", True),
+    ("Which jobs fit my CV best?", True),
+    ("Find student jobs in Brussels", False), ("What is the best paying job in Gent?", False),
+    ("Zoek een stage in Antwerpen", False), ("How many hours can a student work?", False),
+])
+def test_looks_like_compare_request(text, expected):
+    from app.agent.language import looks_like_compare_request
+    assert looks_like_compare_request(text) is expected

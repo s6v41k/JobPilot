@@ -37,7 +37,8 @@ import ollama
 from app import db
 from app.geo import normalize
 from app.agent import roles
-from app.agent.language import looks_like_job_request, looks_like_knowledge_request, reply_hint
+from app.agent.language import (looks_like_compare_request, looks_like_job_request, looks_like_knowledge_request,
+                                reply_hint)
 from app.agent.memory import SessionNotes
 from app.agent.prompts import build_system_prompt
 from app.config import Settings, get_settings
@@ -328,7 +329,9 @@ class Agent:
         totals = Counter()
         rounds = tool_runs = 0
         final_text = ""
-        nudged = retried = tool_nudged = forced_lookup = False
+        nudged = retried = tool_nudged = forced_lookup = compare_nudged = False
+        found_ids: list[str] = []                 # the vacancy ids of the last successful search
+        matched = False                           # did the model call match_cv in this turn?
 
         try:
             while True:
@@ -385,6 +388,20 @@ class Agent:
                             {"function": {"name": "search_knowledge", "arguments": args}}]})
                         messages.append({"role": "tool", "tool_name": "search_knowledge", "content": _compact(result)})
                         continue
+                    # "Find jobs and tell me which one fits my CV": small models often search, announce "let's compare"
+                    # and stop. The comparison is half of the question, so the model is told ONCE to finish the chain.
+                    if (use_tools and final_text and not compare_nudged and not matched and found_ids and profile
+                            and looks_like_compare_request(user_text)
+                            and any(s["function"]["name"] == "match_cv" for s in active)):
+                        compare_nudged = True
+                        yield {"type": "retract", "reason": "The model did not compare the vacancies with the CV."}
+                        asked = {"role": "assistant", "content": final_text}
+                        fix = {"role": "user", "content": "STOP: the user asked which vacancy fits their CV, so the search is "
+                               "only the first half. Call match_cv NOW, once, with ALL these ids: "
+                               + ", ".join(found_ids[:8]) + ". Then answer ONLY from its scores."}
+                        messages += [asked, fix]
+                        synthetic += [asked, fix]
+                        continue
                     if not final_text and not nudged:           # empty answer: ask once more
                         nudged = True
                         nudge = {"role": "user", "content": "Please answer the question now, "
@@ -439,6 +456,10 @@ class Agent:
                     yield {"type": "tool_result", "name": name, "ok": result["ok"], "error": result["error"],
                            "duration_ms": round((time.perf_counter() - t0) * 1000), "data": result["data"]}
                     messages.append({"role": "tool", "tool_name": name, "content": _compact(result)})
+                    if name == "search_jobs" and result["ok"]:
+                        found_ids = [j["id"] for j in ((result["data"] or {}).get("jobs") or []) if j.get("id")]
+                    if name == "match_cv":
+                        matched = True
         except AgentError as e:
             yield {"type": "error", "message": str(e)}          # history untouched: failed turn is forgotten
             return

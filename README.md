@@ -27,7 +27,7 @@ The model decides by itself which tools to call and in which order (at most 6 ro
 | "How many hours can a student work?" | `search_knowledge` (our own source-cited knowledge files) |
 | "Keep an eye on student jobs in Brussels" / "anything new?" | `save_search`, `check_new_jobs` |
 
-Eleven tools in total, see [docs/architecture.md](docs/architecture.md). Answers are checked before you see them: a vacancy, link or score that
+Eleven tools in total, see [docs/architecture.md](docs/architecture.md). Answers are checked before you see them (and a two-step question such as "which one fits my CV" is finished even if the model stops halfway): a vacancy, link or score that
 no tool returned is thrown away and the model must search (the hallucination guard).
 
 ## Setup (5 commands)

@@ -86,7 +86,7 @@ Decide in **10 seconds**. Speaker keeps talking; Backup runs the fix.
 
 | ID | Prompt | Tools we expect | Live time |
 |---|---|---|---|
-| S1 | Find student jobs in Brussels and tell me which one fits my CV best | `search_jobs`, `match_cv` | ~2 min (measured 110 s) |
+| S1 | Find student jobs in Brussels and tell me which one fits my CV best | `search_jobs`, `match_cv` | 2 to 4 min (measured 108 s, 110 s and 233 s: when the model forgets the comparison the app asks once more) |
 | S2 | Zoek een stage in Antwerpen | `search_jobs` | ~1 min (59 s) |
 | S3 | Chercher un job étudiant à Liège | `search_jobs` | ~1 min (79 s) |
 | S4 | Is there a job as an astronaut in Mechelen? | `search_jobs` | ~1 min (52 s) |

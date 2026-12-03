@@ -320,3 +320,56 @@ def test_a_whole_line_in_bold_is_fine_when_it_contains_a_real_title():
     assert ungrounded_claims(real, evidence) == []
     invented = "1. **Barista Supreme - Coffee Corner Co, Anderlecht (id: forem:7)**"        # real id, invented title
     assert ungrounded_claims(invented, evidence) == ["title: Barista Supreme - Coffee Corner Co, Anderlecht (id: forem:7)"]
+
+
+# ------------------------------------------ "find jobs and tell me which fits my CV": finish the two-step chain
+FITS = "Find student jobs in Brussels and tell me which one fits my CV best"
+CV = {"name": "Test Student", "skills": ["Excel"]}                      # a stored profile (test data)
+
+
+def fake_match_cv(monkeypatch):
+    """match_cv needs a database and an embedding model: replace it, keep the real search_jobs."""
+    import app.agent.agent as agent_module
+    real = agent_module.call_tool
+
+    def call(name, args):
+        if name == "match_cv":
+            return {"ok": True, "error": None, "data": {"matches": [{"job_id": "t:1", "title": "Test barista", "score": 61}]}}
+        return real(name, args)
+    monkeypatch.setattr(agent_module, "call_tool", call)
+
+
+def test_a_search_without_the_comparison_is_completed_once(monkeypatch):
+    fake_match_cv(monkeypatch)
+    a, client = agent(calls("search_jobs", {}), says("I found one job. Let's compare it with your CV."),
+                      calls("match_cv", {"job_ids": ["t:1"]}), says("Best fit: Test barista, 61/100 (id: t:1)"), profile=CV)
+    events = list(a.run(FITS))
+    assert [e["name"] for e in events if e["type"] == "tool_call"] == ["search_jobs", "match_cv"]
+    assert "retract" in kinds(events) and events[-1]["text"] == "Best fit: Test barista, 61/100 (id: t:1)"
+    nudge = client.requests[2]["messages"][-1]["content"]
+    assert "match_cv" in nudge and "t:1" in nudge                          # the ids of the search are handed over
+
+
+def test_the_chain_guard_asks_only_once(monkeypatch):
+    fake_match_cv(monkeypatch)
+    a, _ = agent(calls("search_jobs", {}), says("Let's compare."), says("Here they are (id: t:1)"), profile=CV)
+    events = list(a.run(FITS))
+    assert kinds(events).count("retract") == 1 and events[-1]["text"] == "Here they are (id: t:1)"      # then it gives up
+
+
+@pytest.mark.parametrize("question,profile,tools", [
+    ("Find student jobs in Brussels", CV, None),                      # not a comparison
+    (FITS, None, None),                                               # no CV stored: match_cv cannot work
+    (FITS, CV, ["search_jobs"]),                                      # the agent may not use match_cv
+])
+def test_the_chain_guard_stays_quiet_when_it_does_not_apply(monkeypatch, question, profile, tools):
+    fake_match_cv(monkeypatch)
+    a, _ = agent(calls("search_jobs", {}), says("Found one (id: t:1)"), profile=profile, tool_names=tools)
+    events = list(a.run(question))
+    assert "retract" not in kinds(events) and events[-1]["text"] == "Found one (id: t:1)"
+
+
+def test_a_comparison_that_already_happened_is_not_asked_for_again(monkeypatch):
+    fake_match_cv(monkeypatch)
+    a, _ = agent(calls("search_jobs", {}), calls("match_cv", {"job_ids": ["t:1"]}), says("Best: 61/100 (id: t:1)"), profile=CV)
+    assert "retract" not in kinds(list(a.run(FITS)))

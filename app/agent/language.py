@@ -106,6 +106,21 @@ def looks_like_job_request(text: str) -> bool:
     return bool(_JOB_WORDS.search(normalize(text or "")) or _JOB_WORDS.search(text or ""))
 
 
+# "which one fits my CV / is best for me" in the four languages: the user wants the vacancies compared with their CV
+_COMPARE_WORDS = re.compile(
+    r"\b(?:fits?|suits?|matches|match|best|better|compare|rank|which one|which job|which of|"
+    r"past|passen|beste|vergelijk\w*|welke|"
+    r"convient|conviennent|convenir|meilleur\w*|compar\w+|lequel|laquelle|lesquel\w*|"
+    r"passt|passend\w*|vergleich\w*|welche\w*)\b", re.IGNORECASE)
+_ABOUT_ME = re.compile(
+    r"\b(?:my|me|cv|resume|profile|profiel|profil|mij|mijn|mon|ma|mes|moi|mich|mir|mein\w*|lebenslauf)\b", re.IGNORECASE)
+
+
+def looks_like_compare_request(text: str) -> bool:
+    """The question asks which vacancy fits the person (a compare word AND a word about the person)."""
+    return bool(_COMPARE_WORDS.search(text or "") and _ABOUT_ME.search(text or ""))
+
+
 def looks_like_knowledge_request(text: str) -> bool:
     """A question about the rules of student work (hours, contracts, flexi-jobs, permits, interviews ...)."""
     return bool(_KNOWLEDGE_WORDS.search(text or ""))
