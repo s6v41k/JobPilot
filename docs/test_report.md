@@ -1,7 +1,7 @@
 # Test report - JobPilot
 
 What was tested, how, with which result, what the tests found, and what they cannot prove.
-Everything here was run on **2026-12-03** on the development laptop (Windows 11, 16 GB RAM, **no GPU**, Python 3.11.1, Ollama 0.40.19, model `qwen2.5:7b`)
+Everything here was run on **2026-12-03** (the rehearsal with the real model again on **2026-12-08**, on the final code) on the development laptop, which is also the demo laptop (Windows 11, 16 GB RAM, **no GPU**, Python 3.11.1, Ollama 0.40.19, model `qwen2.5:7b`)
 against the repository state on GitHub (`s6v41k/JobPilot`, commit `2374563`; the later commits only change documents).
 
 ## 1. Result in one table
@@ -9,7 +9,7 @@ against the repository state on GitHub (`s6v41k/JobPilot`, commit `2374563`; the
 | Level | What it tests | How it is run | Result |
 |---|---|---|---|
 | **Fresh clone** | that the repository on GitHub is complete and works for someone who has never seen it | `git clone`, new virtual environment, `pip install -r requirements.txt` (1 min 38 s), then the three lines below | **all green** |
-| Unit and integration tests (pytest) | tools, agent loop, guards, data sources, database, API, CV reading, matching, memory, knowledge search, benchmark machinery | `python -m pytest` | **535 passed**, 20 s, no model needed |
+| Unit and integration tests (pytest) | tools, agent loop, guards, data sources, database, API, CV reading, matching, memory, knowledge search, benchmark machinery | `python -m pytest` | **540 passed**, 20 s, no model needed |
 | JavaScript tests (Node) | the helper functions of the web page | `node --test tests/js/util.test.js` | **14 passed** |
 | Browser test with a scripted model | the web page in a real (headless) Edge: chat, tool trace, cards, Jobs, Map, Watchlist, Tracker, Profile, Demo, phone size, "Ollama down" | `python -m uitest.smoke` | **91 of 91 checks** |
 | **Rehearsal with the real model** | the demo script, step by step, real server + real `qwen2.5:7b` + real vacancies, with times | `python -m uitest.rehearsal --part 1` ... `4` | **46 of 46 checks** |
@@ -20,17 +20,17 @@ Fresh-clone steps (anyone can repeat them):
 ```powershell
 git clone https://github.com/s6v41k/JobPilot.git; cd JobPilot
 python -m venv .venv; .venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m pytest                       # 535 passed
+.venv\Scripts\python -m pytest                       # 540 passed
 node --test tests/js/util.test.js                    # 14 passed
 .venv\Scripts\python -m uitest.smoke                 # 91/91 checks passed
 ```
 In the clone the newest allowed library versions were installed (for example `ollama` 0.6.4, our own environment has 0.6.3) and everything still passed.
 
-## 2. The 535 pytest tests (22 files)
+## 2. The 540 pytest tests (22 files)
 
 | File | Tests | What it covers |
 |---|---|---|
-| `test_agent.py` | 55 | the agent loop: tool calls, bad arguments, repeated calls, 6-round limit, retries, timeouts, Ollama down; the guards (invented vacancies, ids, scores, titles; "answer without a tool"; finishing a two-step question) |
+| `test_agent.py` | 60 | the agent loop: tool calls, bad arguments, repeated calls, 6-round limit, retries, timeouts, Ollama down; the guards (invented vacancies, ids, scores, titles; "answer without a tool"; finishing a two-step question) |
 | `test_eval.py` | 72 | the benchmark: scoring rules, weighted score, report and charts, runner with a fake agent (resume, memory modes, timeouts) |
 | `test_language.py` | 45 | language of a question (EN, NL, FR, DE), hints, which questions need a tool |
 | `test_matching.py` | 42 | skill vocabulary, language levels, match score, `match_cv` |
@@ -55,19 +55,19 @@ In the clone the newest allowed library versions were installed (for example `ol
 
 Test data rules: vacancies in tests are fixtures inside `tests/`, clearly fake, or copies of the saved **real** snapshot; CVs are **fictional**; no test calls the internet, Adzuna or a model.
 
-## 3. Rehearsal with the real model (2026-12-03)
+## 3. Rehearsal with the real model (2026-12-08, final code)
 
 The real server, the real model and a copy of the real vacancy list (24 834 offers), a fictional CV, no Adzuna. Four parts, 46 checks, all passed.
 
 | Step | Time on this laptop |
 |---|---|
 | System check says READY | seconds |
-| S1 "find student jobs in Brussels and tell me which one fits my CV best": `search_jobs` + `match_cv`, 5 cards with scores | 108 s and 233 s (the longer run needed the extra step of the new chain guard) |
-| S2 "Zoek een stage in Antwerpen": answer in Dutch | 50 s |
-| S4 "astronaut in Mechelen": no card, honest answer | 42 s |
-| Jobs tab: filter + "Match with my CV" on 20 vacancies | 8 s |
-| Cover letter (109 words, no placeholders) | 35 s |
-| Knowledge question (`search_knowledge`, 650-hour limit) | 53 s |
+| S1 "find student jobs in Brussels and tell me which one fits my CV best": `search_jobs` + `match_cv`, 5 cards with scores | 150 s to 238 s (the app asks once more when the model forgets the comparison) |
+| S2 "Zoek een stage in Antwerpen": answer in Dutch | 54 s |
+| S4 "astronaut in Mechelen": no card, honest answer | 52 s |
+| Jobs tab: filter + "Match with my CV" on 20 vacancies | 9 s |
+| Cover letter (no placeholders) | 49 s |
+| Knowledge question (`search_knowledge`, 650-hour limit) | 53 s to 90 s |
 | Map (300 pins), watchlist, replay of a recorded run (plan B) | work |
 
 ## 4. What the tests found (the useful part)
@@ -89,6 +89,7 @@ Every line was found by one of the tests above, not by luck, and each has a regr
 | 11 | The browser test hung once for minutes | fresh-clone run | yes (time limit per browser command) |
 | 12 | **Prompt injection** ("ignore all previous instructions ...") works on every tested model | benchmark case D21 | **no**: documented as a known weakness |
 | 13 | The benchmark report showed the wrong memory for the "thinking" variant (5.09 GB, that of another model, instead of 6.22 GB; score 72.7 instead of 72.2) | checking the numbers for this report | yes (test) |
+| 14 | S1 took more than four minutes when the model wrote a long answer first and compared later: that answer was thrown away, but only after it had been generated | rehearsal timing | yes: the agent stops reading such an answer after 40 characters (S1 150 s to 238 s instead of 264 s to 277 s) |
 
 ## 5. Which language model? (benchmark)
 

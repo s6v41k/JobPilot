@@ -373,3 +373,58 @@ def test_a_comparison_that_already_happened_is_not_asked_for_again(monkeypatch):
     fake_match_cv(monkeypatch)
     a, _ = agent(calls("search_jobs", {}), calls("match_cv", {"job_ids": ["t:1"]}), says("Best: 61/100 (id: t:1)"), profile=CV)
     assert "retract" not in kinds(list(a.run(FITS)))
+
+
+def test_the_search_result_already_names_the_next_step_for_a_comparison_question(monkeypatch):
+    """Instead of letting the model write 'let's compare' (wasted time, then retracted), the tool message says what comes next."""
+    fake_match_cv(monkeypatch)
+    a, client = agent(calls("search_jobs", {}), calls("match_cv", {"job_ids": ["t:1"]}), says("Best: 61/100 (id: t:1)"), profile=CV)
+    events = list(a.run(FITS))
+    assert "retract" not in kinds(events) and [e["name"] for e in events if e["type"] == "tool_call"] == ["search_jobs", "match_cv"]
+    seen = client.requests[1]["messages"][-1]                                # what the model read after the search
+    assert seen["role"] == "tool" and "next_step" in seen["content"] and "match_cv" in seen["content"] and "t:1" in seen["content"]
+    shown = next(e for e in events if e["type"] == "tool_result" and e["name"] == "search_jobs")
+    assert "next_step" not in str(shown["data"])                               # the web page does not see the hint
+    assert "next_step" not in str(a.history)                                  # and it is not kept in the conversation history
+
+
+@pytest.mark.parametrize("question,profile", [("Find student jobs in Brussels", CV), (FITS, None)])
+def test_no_next_step_hint_for_ordinary_searches_or_without_a_cv(monkeypatch, question, profile):
+    fake_match_cv(monkeypatch)
+    a, client = agent(calls("search_jobs", {}), says("Found one (id: t:1)"), profile=profile)
+    list(a.run(question))
+    assert "next_step" not in client.requests[1]["messages"][-1]["content"]
+
+
+class CountingChunks:
+    """A fake model answer that counts how many chunks the agent really read (to see that it stops early)."""
+    def __init__(self, chunks):
+        self.chunks, self.read, self.closed = list(chunks), 0, False
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.read >= len(self.chunks):
+            raise StopIteration
+        self.read += 1
+        return self.chunks[self.read - 1]
+
+
+def test_a_wasted_answer_is_cut_short_when_the_comparison_is_still_missing(monkeypatch):
+    """On a CPU the rest of an answer that will be thrown away costs minutes: the agent stops reading it."""
+    fake_match_cv(monkeypatch)
+    wasted = CountingChunks(says(*["I found some jobs and will compare them later. "] * 40))
+    a, client = agent(calls("search_jobs", {}), wasted, calls("match_cv", {"job_ids": ["t:1"]}), says("Best: 61/100 (id: t:1)"), profile=CV)
+    events = list(a.run(FITS))
+    assert wasted.read < 10                                                    # 40 pieces were offered, only a few were read
+    assert "retract" in kinds(events) and [e["name"] for e in events if e["type"] == "tool_call"] == ["search_jobs", "match_cv"]
+    assert events[-1]["text"] == "Best: 61/100 (id: t:1)"
+
+
+def test_an_ordinary_long_answer_is_never_cut_short(monkeypatch):
+    fake_match_cv(monkeypatch)
+    long_answer = CountingChunks(says(*["Found one job (id: t:1). "] * 40))
+    a, _ = agent(calls("search_jobs", {}), long_answer, profile=CV)
+    events = list(a.run("Find student jobs in Brussels"))                      # no comparison asked
+    assert long_answer.read == len(long_answer.chunks) and "retract" not in kinds(events)

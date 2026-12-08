@@ -4,33 +4,33 @@
  "scenario": "S3",
  "question": "Chercher un job étudiant à Liège",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-12-01T11:21:48+00:00",
- "original_seconds": 78.7,
- "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-08T12:34:22+00:00",
+ "original_seconds": 86.2,
+ "data_note": "real Le Forem list of 2026-12-03 (24404 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 8.23,
+   "t": 8.35,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
+    "language": "fr",
     "city": "Liège",
-    "job_type": "student",
-    "region": "wallonia"
+    "job_type": "student"
    }
   },
   {
-   "t": 8.42,
+   "t": 8.5,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 189,
+   "duration_ms": 153,
    "data": {
     "count": 4,
     "data_source": "cached",
     "snapshot_date": null,
     "notes": [
-     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+     "The vacancy list was last refreshed 123 hours ago, so some offers may be gone."
     ],
     "attribution": [
      {
@@ -40,28 +40,16 @@
     ],
     "jobs": [
      {
-      "id": "forem:2167500",
-      "title": "Employé administratif étudiant",
-      "company": "Start People",
+      "id": "forem:2170328",
+      "title": "Etudiant(e) vendeur/se (Liège) (F/H/X)",
+      "company": "SYNERGIE BELGIUM",
       "city": "Liège",
       "region": "wallonia",
       "job_type": "student",
       "language": "fr",
-      "posted_at": "2026-11-27",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2167500",
-      "summary": "Occupation: Opérations administratives. Sector: Autres industries manufacturières. Contract: Etudiant. Workin…"
-     },
-     {
-      "id": "forem:2162344",
-      "title": "Etudiant(s) & Flexi(s) - Serveurs",
-      "company": "Itzu Jobs",
-      "city": "Liège",
-      "region": "wallonia",
-      "job_type": "student",
-      "language": null,
-      "posted_at": "2026-11-25",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2162344",
-      "summary": "Occupation: Service en restauration. Sector: Activités liées à l'emploi. Contract: Etudiant. Working time: Te…"
+      "posted_at": "2026-12-01",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2170328",
+      "summary": "Occupation: Vente en habillement et accessoires de la personne. Sector: Activités liées à l'emploi. Contract:…"
      },
      {
       "id": "forem:2155802",
@@ -86,942 +74,1049 @@
       "posted_at": "2026-11-12",
       "url": "https://www.leforem.be/recherche-offres/offre-detail/2147488",
       "summary": "Occupation: Aide-soignant / Aide-soignante. Sector: Activités des praticiens de l'art infirmier. Contract: Et…"
+     },
+     {
+      "id": "forem:2130147",
+      "title": "Aide-chef sushi (flexi-job ou étudiant)  – Kiosque Sushi Kazumi au Delhaize Battice",
+      "company": "Entreprise anonyme",
+      "city": "Battice",
+      "region": "wallonia",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-02",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2130147",
+      "summary": "Occupation: Chef / Cheffe de cuisine. Sector: Restauration à service restreint, à l'exclusion de restauration…"
      }
     ]
    }
   },
   {
-   "t": 40.81,
+   "t": 42.75,
    "type": "token",
    "text": "Vo"
   },
   {
-   "t": 41.03,
+   "t": 42.96,
    "type": "token",
    "text": "ici"
   },
   {
-   "t": 41.25,
+   "t": 43.16,
    "type": "token",
    "text": " quelques"
   },
   {
-   "t": 41.47,
+   "t": 43.38,
    "type": "token",
-   "text": " off"
+   "text": " opport"
   },
   {
-   "t": 41.7,
+   "t": 43.63,
    "type": "token",
-   "text": "res"
+   "text": "unit"
   },
   {
-   "t": 41.93,
-   "type": "token",
-   "text": " d"
-  },
-  {
-   "t": 42.15,
-   "type": "token",
-   "text": "'"
-  },
-  {
-   "t": 42.37,
-   "type": "token",
-   "text": "emploi"
-  },
-  {
-   "t": 42.6,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 42.86,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 43.1,
-   "type": "token",
-   "text": " à"
-  },
-  {
-   "t": 43.3,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 43.53,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 43.75,
-   "type": "token",
-   "text": " :\n\n"
-  },
-  {
-   "t": 43.99,
-   "type": "token",
-   "text": "-"
-  },
-  {
-   "t": 44.22,
-   "type": "token",
-   "text": " Employ"
-  },
-  {
-   "t": 44.44,
-   "type": "token",
-   "text": "é"
-  },
-  {
-   "t": 44.66,
-   "type": "token",
-   "text": " administr"
-  },
-  {
-   "t": 44.86,
-   "type": "token",
-   "text": "atif"
-  },
-  {
-   "t": 45.06,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 45.26,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 45.46,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 45.66,
-   "type": "token",
-   "text": " Start"
-  },
-  {
-   "t": 45.87,
-   "type": "token",
-   "text": " People"
-  },
-  {
-   "t": 46.07,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 46.27,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 46.47,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 46.67,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 46.87,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 47.08,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 47.28,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 47.48,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 47.68,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 47.89,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 48.08,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 48.28,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 48.48,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 48.68,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 48.88,
-   "type": "token",
-   "text": "0"
-  },
-  {
-   "t": 49.09,
-   "type": "token",
-   "text": "0"
-  },
-  {
-   "t": 49.29,
-   "type": "token",
-   "text": ")\n"
-  },
-  {
-   "t": 49.49,
-   "type": "token",
-   "text": "-"
-  },
-  {
-   "t": 49.7,
-   "type": "token",
-   "text": " Et"
-  },
-  {
-   "t": 49.9,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 50.1,
-   "type": "token",
-   "text": "(s"
-  },
-  {
-   "t": 50.31,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 50.51,
-   "type": "token",
-   "text": " &"
-  },
-  {
-   "t": 50.71,
-   "type": "token",
-   "text": " Flex"
-  },
-  {
-   "t": 50.91,
-   "type": "token",
-   "text": "i"
-  },
-  {
-   "t": 51.13,
-   "type": "token",
-   "text": "(s"
-  },
-  {
-   "t": 51.33,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 51.53,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 51.74,
-   "type": "token",
-   "text": " Serve"
-  },
-  {
-   "t": 51.94,
-   "type": "token",
-   "text": "urs"
-  },
-  {
-   "t": 52.14,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 52.34,
-   "type": "token",
-   "text": " It"
-  },
-  {
-   "t": 52.53,
-   "type": "token",
-   "text": "zu"
-  },
-  {
-   "t": 52.73,
-   "type": "token",
-   "text": " Jobs"
-  },
-  {
-   "t": 52.93,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 53.13,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 53.34,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 53.54,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 53.75,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 53.95,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 54.16,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 54.37,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 54.58,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 54.78,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 54.99,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 55.2,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 55.4,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 55.61,
-   "type": "token",
-   "text": "3"
-  },
-  {
-   "t": 55.81,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 56.01,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 56.21,
-   "type": "token",
-   "text": ")\n"
-  },
-  {
-   "t": 56.41,
-   "type": "token",
-   "text": "-"
-  },
-  {
-   "t": 56.61,
-   "type": "token",
-   "text": " O"
-  },
-  {
-   "t": 56.81,
-   "type": "token",
-   "text": "uv"
-  },
-  {
-   "t": 57.01,
-   "type": "token",
-   "text": "rier"
-  },
-  {
-   "t": 57.21,
-   "type": "token",
-   "text": " At"
-  },
-  {
-   "t": 57.41,
-   "type": "token",
-   "text": "elier"
-  },
-  {
-   "t": 57.62,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 57.83,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 58.03,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 58.23,
-   "type": "token",
-   "text": " Start"
-  },
-  {
-   "t": 58.43,
-   "type": "token",
-   "text": " People"
-  },
-  {
-   "t": 58.63,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 58.82,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 59.02,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 59.3,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 59.51,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 59.72,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 59.92,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 60.12,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 60.32,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 60.52,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 60.73,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 60.93,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 61.13,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 61.33,
-   "type": "token",
-   "text": "8"
-  },
-  {
-   "t": 61.53,
-   "type": "token",
-   "text": "0"
-  },
-  {
-   "t": 61.73,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 61.93,
-   "type": "token",
-   "text": ")\n"
-  },
-  {
-   "t": 62.13,
-   "type": "token",
-   "text": "-"
-  },
-  {
-   "t": 62.32,
-   "type": "token",
-   "text": " Et"
-  },
-  {
-   "t": 62.53,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 62.73,
-   "type": "token",
-   "text": "·"
-  },
-  {
-   "t": 62.93,
-   "type": "token",
-   "text": "e"
-  },
-  {
-   "t": 63.16,
-   "type": "token",
-   "text": " inf"
-  },
-  {
-   "t": 63.38,
-   "type": "token",
-   "text": "irm"
-  },
-  {
-   "t": 63.59,
-   "type": "token",
-   "text": "ier"
-  },
-  {
-   "t": 63.79,
-   "type": "token",
-   "text": "·"
-  },
-  {
-   "t": 63.99,
-   "type": "token",
-   "text": "e"
-  },
-  {
-   "t": 64.2,
-   "type": "token",
-   "text": " et"
-  },
-  {
-   "t": 64.41,
-   "type": "token",
-   "text": " ét"
-  },
-  {
-   "t": 64.62,
-   "type": "token",
-   "text": "udiant"
-  },
-  {
-   "t": 64.83,
-   "type": "token",
-   "text": "·"
-  },
-  {
-   "t": 65.04,
-   "type": "token",
-   "text": "e"
-  },
-  {
-   "t": 65.25,
-   "type": "token",
-   "text": " aide"
-  },
-  {
-   "t": 65.45,
-   "type": "token",
-   "text": "-so"
-  },
-  {
-   "t": 65.66,
-   "type": "token",
-   "text": "ignant"
-  },
-  {
-   "t": 65.87,
-   "type": "token",
-   "text": "·"
-  },
-  {
-   "t": 66.07,
-   "type": "token",
-   "text": "e"
-  },
-  {
-   "t": 66.27,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 66.47,
-   "type": "token",
-   "text": " C"
-  },
-  {
-   "t": 66.67,
-   "type": "token",
-   "text": "RO"
-  },
-  {
-   "t": 66.87,
-   "type": "token",
-   "text": "IX"
-  },
-  {
-   "t": 67.07,
-   "type": "token",
-   "text": " JA"
-  },
-  {
-   "t": 67.27,
-   "type": "token",
-   "text": "UNE"
-  },
-  {
-   "t": 67.48,
-   "type": "token",
-   "text": " ET"
-  },
-  {
-   "t": 67.69,
-   "type": "token",
-   "text": " BL"
-  },
-  {
-   "t": 67.89,
-   "type": "token",
-   "text": "ANC"
-  },
-  {
-   "t": 68.1,
-   "type": "token",
-   "text": "HE"
-  },
-  {
-   "t": 68.3,
-   "type": "token",
-   "text": " L"
-  },
-  {
-   "t": 68.5,
-   "type": "token",
-   "text": "IE"
-  },
-  {
-   "t": 68.7,
-   "type": "token",
-   "text": "GE"
-  },
-  {
-   "t": 68.9,
-   "type": "token",
-   "text": "-H"
-  },
-  {
-   "t": 69.1,
-   "type": "token",
-   "text": "UY"
-  },
-  {
-   "t": 69.3,
-   "type": "token",
-   "text": "-"
-  },
-  {
-   "t": 69.5,
-   "type": "token",
-   "text": "WARE"
-  },
-  {
-   "t": 69.7,
-   "type": "token",
-   "text": "M"
-  },
-  {
-   "t": 69.9,
-   "type": "token",
-   "text": "ME"
-  },
-  {
-   "t": 70.11,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 70.31,
-   "type": "token",
-   "text": " Li"
-  },
-  {
-   "t": 70.51,
-   "type": "token",
-   "text": "ège"
-  },
-  {
-   "t": 70.72,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 70.92,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 71.12,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 71.32,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 71.52,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 71.73,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 71.93,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 72.13,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 72.33,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 72.53,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 72.73,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 72.93,
-   "type": "token",
-   "text": "8"
-  },
-  {
-   "t": 73.13,
-   "type": "token",
-   "text": "8"
-  },
-  {
-   "t": 73.33,
-   "type": "token",
-   "text": ")\n\n"
-  },
-  {
-   "t": 73.53,
-   "type": "token",
-   "text": "Les"
-  },
-  {
-   "t": 73.73,
-   "type": "token",
-   "text": " off"
-  },
-  {
-   "t": 73.94,
-   "type": "token",
-   "text": "res"
-  },
-  {
-   "t": 74.16,
-   "type": "token",
-   "text": " peuvent"
-  },
-  {
-   "t": 74.37,
-   "type": "token",
-   "text": " changer"
-  },
-  {
-   "t": 74.58,
-   "type": "token",
-   "text": " rapidement"
-  },
-  {
-   "t": 74.79,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 74.99,
-   "type": "token",
-   "text": " alors"
-  },
-  {
-   "t": 75.2,
-   "type": "token",
-   "text": " n"
-  },
-  {
-   "t": 75.43,
-   "type": "token",
-   "text": "'h"
-  },
-  {
-   "t": 75.64,
+   "t": 43.84,
    "type": "token",
    "text": "és"
   },
   {
-   "t": 75.84,
+   "t": 44.05,
    "type": "token",
-   "text": "itez"
+   "text": " de"
   },
   {
-   "t": 76.07,
+   "t": 44.28,
    "type": "token",
-   "text": " pas"
+   "text": " stages"
   },
   {
-   "t": 76.27,
+   "t": 44.54,
+   "type": "token",
+   "text": " disponibles"
+  },
+  {
+   "t": 44.79,
    "type": "token",
    "text": " à"
   },
   {
-   "t": 76.47,
+   "t": 45.01,
    "type": "token",
-   "text": " en"
+   "text": " Li"
   },
   {
-   "t": 76.67,
+   "t": 45.21,
    "type": "token",
-   "text": " savoir"
+   "text": "ège"
   },
   {
-   "t": 76.87,
+   "t": 45.44,
    "type": "token",
-   "text": " plus"
+   "text": " :\n\n"
   },
   {
-   "t": 77.08,
+   "t": 45.66,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 45.88,
+   "type": "token",
+   "text": " Et"
+  },
+  {
+   "t": 46.11,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 46.36,
+   "type": "token",
+   "text": "(e"
+  },
+  {
+   "t": 46.58,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 46.8,
+   "type": "token",
+   "text": " v"
+  },
+  {
+   "t": 47.01,
+   "type": "token",
+   "text": "ende"
+  },
+  {
+   "t": 47.23,
+   "type": "token",
+   "text": "ur"
+  },
+  {
+   "t": 47.47,
+   "type": "token",
+   "text": "(se"
+  },
+  {
+   "t": 47.7,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 47.92,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 48.14,
+   "type": "token",
+   "text": "Li"
+  },
+  {
+   "t": 48.36,
+   "type": "token",
+   "text": "ège"
+  },
+  {
+   "t": 48.58,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 48.83,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 49.05,
+   "type": "token",
+   "text": " SY"
+  },
+  {
+   "t": 49.26,
+   "type": "token",
+   "text": "NER"
+  },
+  {
+   "t": 49.46,
+   "type": "token",
+   "text": "G"
+  },
+  {
+   "t": 49.67,
+   "type": "token",
+   "text": "IE"
+  },
+  {
+   "t": 49.93,
+   "type": "token",
+   "text": " BEL"
+  },
+  {
+   "t": 50.17,
+   "type": "token",
+   "text": "GI"
+  },
+  {
+   "t": 50.4,
+   "type": "token",
+   "text": "UM"
+  },
+  {
+   "t": 50.62,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 50.82,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 51.03,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 51.3,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 51.58,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 51.83,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 52.05,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 52.26,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 52.5,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 52.73,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 53.02,
+   "type": "token",
+   "text": "3"
+  },
+  {
+   "t": 53.24,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 53.45,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 53.67,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 53.89,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 54.11,
+   "type": "token",
+   "text": " O"
+  },
+  {
+   "t": 54.33,
+   "type": "token",
+   "text": "uv"
+  },
+  {
+   "t": 54.55,
+   "type": "token",
+   "text": "rier"
+  },
+  {
+   "t": 54.77,
+   "type": "token",
+   "text": " At"
+  },
+  {
+   "t": 54.99,
+   "type": "token",
+   "text": "elier"
+  },
+  {
+   "t": 55.21,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 55.43,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 55.65,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 55.87,
+   "type": "token",
+   "text": " Start"
+  },
+  {
+   "t": 56.09,
+   "type": "token",
+   "text": " People"
+  },
+  {
+   "t": 56.31,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 56.54,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 56.77,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 56.99,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 57.21,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 57.44,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 57.66,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 57.91,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 58.14,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 58.37,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 58.59,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 58.8,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 59.01,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 59.21,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 59.44,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 59.67,
+   "type": "token",
+   "text": " Et"
+  },
+  {
+   "t": 59.89,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 60.12,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 60.34,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 60.56,
+   "type": "token",
+   "text": " inf"
+  },
+  {
+   "t": 60.77,
+   "type": "token",
+   "text": "irm"
+  },
+  {
+   "t": 60.98,
+   "type": "token",
+   "text": "ier"
+  },
+  {
+   "t": 61.19,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 61.39,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 61.6,
+   "type": "token",
+   "text": " et"
+  },
+  {
+   "t": 61.8,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 62.01,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 62.23,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 62.45,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 62.68,
+   "type": "token",
+   "text": " aide"
+  },
+  {
+   "t": 62.91,
+   "type": "token",
+   "text": "-so"
+  },
+  {
+   "t": 63.12,
+   "type": "token",
+   "text": "ignant"
+  },
+  {
+   "t": 63.34,
+   "type": "token",
+   "text": "·"
+  },
+  {
+   "t": 63.55,
+   "type": "token",
+   "text": "e"
+  },
+  {
+   "t": 63.76,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 63.97,
+   "type": "token",
+   "text": " C"
+  },
+  {
+   "t": 64.18,
+   "type": "token",
+   "text": "RO"
+  },
+  {
+   "t": 64.39,
+   "type": "token",
+   "text": "IX"
+  },
+  {
+   "t": 64.61,
+   "type": "token",
+   "text": " JA"
+  },
+  {
+   "t": 64.81,
+   "type": "token",
+   "text": "UNE"
+  },
+  {
+   "t": 65.01,
+   "type": "token",
+   "text": " ET"
+  },
+  {
+   "t": 65.21,
+   "type": "token",
+   "text": " BL"
+  },
+  {
+   "t": 65.42,
+   "type": "token",
+   "text": "ANC"
+  },
+  {
+   "t": 65.62,
+   "type": "token",
+   "text": "HE"
+  },
+  {
+   "t": 65.82,
+   "type": "token",
+   "text": " L"
+  },
+  {
+   "t": 66.02,
+   "type": "token",
+   "text": "IE"
+  },
+  {
+   "t": 66.22,
+   "type": "token",
+   "text": "GE"
+  },
+  {
+   "t": 66.42,
+   "type": "token",
+   "text": "-H"
+  },
+  {
+   "t": 66.62,
+   "type": "token",
+   "text": "UY"
+  },
+  {
+   "t": 66.83,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 67.02,
+   "type": "token",
+   "text": "WARE"
+  },
+  {
+   "t": 67.23,
+   "type": "token",
+   "text": "M"
+  },
+  {
+   "t": 67.43,
+   "type": "token",
+   "text": "ME"
+  },
+  {
+   "t": 67.63,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 67.83,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 68.03,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 68.23,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 68.43,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 68.63,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 68.83,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 69.03,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 69.23,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 69.43,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 69.63,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 69.84,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 70.04,
+   "type": "token",
+   "text": "8"
+  },
+  {
+   "t": 70.25,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 70.45,
+   "type": "token",
+   "text": "-"
+  },
+  {
+   "t": 70.65,
+   "type": "token",
+   "text": " A"
+  },
+  {
+   "t": 70.85,
+   "type": "token",
+   "text": "ide"
+  },
+  {
+   "t": 71.07,
+   "type": "token",
+   "text": "-ch"
+  },
+  {
+   "t": 71.33,
+   "type": "token",
+   "text": "ef"
+  },
+  {
+   "t": 71.61,
+   "type": "token",
+   "text": " sushi"
+  },
+  {
+   "t": 71.84,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 72.06,
+   "type": "token",
+   "text": "flex"
+  },
+  {
+   "t": 72.28,
+   "type": "token",
+   "text": "i"
+  },
+  {
+   "t": 72.5,
+   "type": "token",
+   "text": "-job"
+  },
+  {
+   "t": 72.72,
+   "type": "token",
+   "text": " ou"
+  },
+  {
+   "t": 72.93,
+   "type": "token",
+   "text": " ét"
+  },
+  {
+   "t": 73.14,
+   "type": "token",
+   "text": "udiant"
+  },
+  {
+   "t": 73.36,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 73.57,
+   "type": "token",
+   "text": " –"
+  },
+  {
+   "t": 73.78,
+   "type": "token",
+   "text": " K"
+  },
+  {
+   "t": 73.98,
+   "type": "token",
+   "text": "ios"
+  },
+  {
+   "t": 74.18,
+   "type": "token",
+   "text": "que"
+  },
+  {
+   "t": 74.38,
+   "type": "token",
+   "text": " S"
+  },
+  {
+   "t": 74.58,
+   "type": "token",
+   "text": "ushi"
+  },
+  {
+   "t": 74.79,
+   "type": "token",
+   "text": " Kaz"
+  },
+  {
+   "t": 74.98,
+   "type": "token",
+   "text": "umi"
+  },
+  {
+   "t": 75.18,
+   "type": "token",
+   "text": " au"
+  },
+  {
+   "t": 75.38,
+   "type": "token",
+   "text": " Del"
+  },
+  {
+   "t": 75.58,
+   "type": "token",
+   "text": "ha"
+  },
+  {
+   "t": 75.78,
+   "type": "token",
+   "text": "ize"
+  },
+  {
+   "t": 75.98,
+   "type": "token",
+   "text": " B"
+  },
+  {
+   "t": 76.18,
+   "type": "token",
+   "text": "attice"
+  },
+  {
+   "t": 76.38,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 76.58,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 76.78,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 76.98,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 77.18,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 77.39,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 77.59,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 77.79,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 77.99,
+   "type": "token",
+   "text": "3"
+  },
+  {
+   "t": 78.19,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 78.38,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 78.59,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 78.78,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 78.98,
+   "type": "token",
+   "text": ")\n\n"
+  },
+  {
+   "t": 79.18,
+   "type": "token",
+   "text": "C"
+  },
+  {
+   "t": 79.41,
+   "type": "token",
+   "text": "es"
+  },
+  {
+   "t": 79.61,
+   "type": "token",
+   "text": " off"
+  },
+  {
+   "t": 79.81,
+   "type": "token",
+   "text": "res"
+  },
+  {
+   "t": 80.01,
+   "type": "token",
+   "text": " sont"
+  },
+  {
+   "t": 80.21,
+   "type": "token",
+   "text": " bas"
+  },
+  {
+   "t": 80.42,
+   "type": "token",
+   "text": "ées"
+  },
+  {
+   "t": 80.62,
    "type": "token",
    "text": " sur"
   },
   {
-   "t": 77.28,
+   "t": 80.82,
    "type": "token",
-   "text": " cel"
+   "text": " des"
   },
   {
-   "t": 77.48,
+   "t": 81.03,
    "type": "token",
-   "text": "les"
+   "text": " données"
   },
   {
-   "t": 77.68,
+   "t": 81.23,
    "type": "token",
    "text": " qui"
   },
   {
-   "t": 77.88,
+   "t": 81.44,
    "type": "token",
-   "text": " vous"
+   "text": " dat"
   },
   {
-   "t": 78.08,
-   "type": "token",
-   "text": " intéress"
-  },
-  {
-   "t": 78.28,
+   "t": 81.65,
    "type": "token",
    "text": "ent"
   },
   {
-   "t": 78.48,
+   "t": 81.86,
+   "type": "token",
+   "text": " d"
+  },
+  {
+   "t": 82.07,
+   "type": "token",
+   "text": "'il"
+  },
+  {
+   "t": 82.29,
+   "type": "token",
+   "text": " y"
+  },
+  {
+   "t": 82.5,
+   "type": "token",
+   "text": " a"
+  },
+  {
+   "t": 82.71,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 82.92,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 83.12,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 83.33,
+   "type": "token",
+   "text": "3"
+  },
+  {
+   "t": 83.54,
+   "type": "token",
+   "text": " heures"
+  },
+  {
+   "t": 83.74,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 83.94,
+   "type": "token",
+   "text": " certain"
+  },
+  {
+   "t": 84.14,
+   "type": "token",
+   "text": "es"
+  },
+  {
+   "t": 84.34,
+   "type": "token",
+   "text": " off"
+  },
+  {
+   "t": 84.54,
+   "type": "token",
+   "text": "res"
+  },
+  {
+   "t": 84.74,
+   "type": "token",
+   "text": " pour"
+  },
+  {
+   "t": 84.94,
+   "type": "token",
+   "text": "ra"
+  },
+  {
+   "t": 85.14,
+   "type": "token",
+   "text": "ient"
+  },
+  {
+   "t": 85.35,
+   "type": "token",
+   "text": " avoir"
+  },
+  {
+   "t": 85.55,
+   "type": "token",
+   "text": " dispar"
+  },
+  {
+   "t": 85.75,
+   "type": "token",
+   "text": "u"
+  },
+  {
+   "t": 85.95,
    "type": "token",
    "text": "."
   },
   {
-   "t": 78.69,
+   "t": 86.15,
    "type": "done",
-   "text": "Voici quelques offres d'emploi étudiant à Liège :\n\n- Employé administratif étudiant - Start People, Liège (id: forem:2167500)\n- Etudiant(s) & Flexi(s) - Serveurs - Itzu Jobs, Liège (id: forem:2162344)\n- Ouvrier Atelier étudiant - Start People, Liège (id: forem:2155802)\n- Etudiant·e infirmier·e et étudiant·e aide-soignant·e - CROIX JAUNE ET BLANCHE LIEGE-HUY-WAREMME, Liège (id: forem:2147488)\n\nLes offres peuvent changer rapidement, alors n'hésitez pas à en savoir plus sur celles qui vous intéressent.",
+   "text": "Voici quelques opportunités de stages disponibles à Liège :\n\n- Etudiant(e) vendeur(se) (Liège) - SYNERGIE BELGIUM (id: forem:2170328)\n- Ouvrier Atelier étudiant - Start People (id: forem:2155802)\n- Etudiant·e infirmier·e et étudiant·e aide-soignant·e - CROIX JAUNE ET BLANCHE LIEGE-HUY-WAREMME (id: forem:2147488)\n- Aide-chef sushi (flexi-job ou étudiant) – Kiosque Sushi Kazumi au Delhaize Battice (id: forem:2130147)\n\nCes offres sont basées sur des données qui datent d'il y a 123 heures, certaines offres pourraient avoir disparu.",
    "stats": {
-    "eval_count": 220,
-    "eval_duration": 44433054000,
-    "prompt_eval_count": 6512,
-    "total_duration": 78451996900,
+    "eval_count": 238,
+    "eval_duration": 49973730000,
+    "prompt_eval_count": 6637,
+    "total_duration": 85935539100,
     "tool_rounds": 1,
     "tool_runs": 1,
-    "elapsed_s": 78.69,
+    "elapsed_s": 86.15,
     "model": "qwen2.5:7b"
    }
   }

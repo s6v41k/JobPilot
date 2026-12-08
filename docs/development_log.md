@@ -32,7 +32,8 @@ test details in [testing.md](testing.md).
 | 19 | Full demo rehearsal with the real model | done |
 | 20 | First review round (German, demo link, incomplete-data note) | done |
 | 21 | Second review round (real CV, ranking, filter, German letters, tracker) | done |
-| 22 | Full test from a fresh clone, chain-completion guard | done; more review rounds expected |
+| 22 | Full test from a fresh clone, chain-completion guard | done |
+| 23 | Final check before the demo (script without slides, cleanup, faster S1) | done |
 
 ## Architecture at a glance
 
@@ -536,3 +537,12 @@ Live check (`qwen2.5:7b`): a real German ad (chef de rang, Saint-Vith) -> 134 wo
 After the fix the rehearsal passed 46 of 46 checks (S1 once needed the extra round: **233 s instead of 110 s**, so the demo plan now says "2 to 4 minutes" for S1).
 
 **Tests:** 534 pytest, 14 JS, 91 browser checks, 46 rehearsal checks with the real model.
+
+## Commit 23 - Final check before the demo (11 December): script without slides, repository cleanup, a faster S1
+**What:** the last round before the demo on **11 December 2026**. From here on: bug fixes only.
+
+- **`docs/demo_script.md` rewritten without slides.** The introduction is spoken over the empty chat page, the model comparison is shown as a table in a second browser tab (`docs/model_comparison.md` on GitHub, offline fallback: the PNG), the architecture picture is tab 3 for questions. New: a countdown (code frozen, dress rehearsal on 9 Dec with all three roles, commands on 10 Dec, checklist on 11 Dec).
+- **Repository cleanup.** A scan for the real Adzuna values found that the **app id** (not the key, which is nowhere) was part of the `utm_source` links in two saved real Adzuna responses (`data/snapshots/adzuna_be_student_*.json`, `tests/fixtures/adzuna_be_real_sample.json`). It is replaced by the word `jobpilot` (all tests still pass). It stays in one old commit: removing it would need a force-push, which the project rules forbid; the id is public anyway (Adzuna puts it into every ad link) and the key was never committed.
+- **S1 is faster.** After a vacancy search for a "which one fits my CV" question the model often wrote a long answer first ("let's compare ...") and compared only after being told. On a CPU that wasted answer cost one to two minutes. Now the agent stops reading such an answer after 40 characters and asks for `match_cv` at once; the search result also carries a short hint. **The app does not call `match_cv` itself**: the model still decides, the agent stays an agent. S1: 150 s to 238 s instead of 264 s to 277 s. 5 new tests.
+- **Demo recordings made again** on the final code (S1 151 s, S2 52 s, S3 86 s, S4 40 s), on a copy of the data.
+- Dates and numbers in the documents updated: 540 pytest tests, 14 JS tests, 91 browser checks, 46 rehearsal checks (all four parts passed again on the final code), 14 defects found by the tests (13 fixed).

@@ -10,7 +10,7 @@
    "title": "Student Schoonmaakmedewerker Wellness & B&B - Ieper - Dagen in overleg",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NjY4OSIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.8zxQUAasE8y8g2xoO6ozAj5yGHffkqc3e3U8X8BJLvU",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980296689?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980296689?utm_medium=api&utm_source=jobpilot",
    "salary_is_predicted": "0",
    "description": "Wil je je projecten financieren en je cv een boost geven nog vóór het einde van je studies? Dan is DaJobs (voormalig Daoust) het bedrijf voor jou! Met meer dan 70 jaar ervaring kennen we de arbeidsmarkt door en door. Maar vooral: we weten dat studeren combineren met werken flexibiliteit vraagt! Waarom DaJobs kiezen voor jouw studentenjobs? Maximale flexibiliteit : korte of lange opdrachten, tijdens vakanties, in het weekend of deeltijds. Wij passen ons aan jouw planning aan. Ervaring = toekomst…",
    "location": {
@@ -58,7 +58,7 @@
     "display_name": "LOL XL",
     "__CLASS__": "Adzuna::API::Response::Company"
    },
-   "redirect_url": "https://www.adzuna.be/details/5980296693?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980296693?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NjY5MyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.4HzMMSgYnD3oWCWyUAs4iIQ7qrLIJ8B6HpD6FZl6QlY",
    "title": "Étudiant(e) Polyvalent(e) – Burger King Heysel (H/F)"
@@ -91,7 +91,7 @@
    "created": "2026-11-27T05:04:39Z",
    "title": "Kapper",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980296682?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980296682?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NjY4MiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.CpWpedrvhvG40rBGYoLuMFOZn-anYpw4OU8iMq-ZLxg"
   },
   {
@@ -117,7 +117,7 @@
    "salary_is_predicted": "0",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTgwMjk2Njc4In0.JD8GN6Pltb_WgcAz3qLg7jV6omrGs2JXYFecUq0HijE",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980296678?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980296678?utm_medium=api&utm_source=jobpilot",
    "title": "Fotograaf gezocht voor Contractor Days",
    "created": "2026-11-27T05:04:39Z",
    "company": {
@@ -149,7 +149,7 @@
    "title": "Dringend studenten gezocht",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTgwMjk1ODEyIn0.hcQvUAxEVvTW_8j341SktYTNR1KiEFZkjxaN3wVwCgs",
-   "redirect_url": "https://www.adzuna.be/details/5980295812?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295812?utm_medium=api&utm_source=jobpilot",
    "company": {
     "__CLASS__": "Adzuna::API::Response::Company",
     "display_name": "Crazzle Casino Events"
@@ -182,14 +182,14 @@
     "__CLASS__": "Adzuna::API::Response::Company",
     "display_name": "Ziekenhuis aan de Stroom"
    },
-   "redirect_url": "https://www.adzuna.be/details/5980295772?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295772?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTgwMjk1NzcyIn0.oBBYm36fXYrGdhC4idiib23S-40MMUtAvxh1HxHVgaI",
    "title": "Elektricien"
   },
   {
    "title": "Elektricien",
-   "redirect_url": "https://www.adzuna.be/details/5980295767?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295767?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NTc2NyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.vdoPUb7HvHoltiRXMi10Td69lQqJVJu7WM55Z-oSEiM",
    "company": {
@@ -226,7 +226,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NTc2OCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.BnzgPDmiWox4EThhFfiC8rbdb4aZZ4BLiklLp3EEGXU",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980295768?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295768?utm_medium=api&utm_source=jobpilot",
    "title": "Technieker bouw",
    "location": {
     "__CLASS__": "Adzuna::API::Response::Location",
@@ -253,7 +253,7 @@
    "title": "Technieker Sanitair/HVAC",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NTc2NCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.7WvC4CfxAdXYFRxpbFnaO11PWtAFe7ci3VmNsr4Xb2g",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980295764?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295764?utm_medium=api&utm_source=jobpilot",
    "company": {
     "display_name": "Ziekenhuis aan de Stroom",
     "__CLASS__": "Adzuna::API::Response::Company"
@@ -303,7 +303,7 @@
    "salary_is_predicted": "0",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDI5NTc3MyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.iShZuVG9BgnjNO4t-IYE7pLl1hhWIll0UumVVBvHUsA",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980295773?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980295773?utm_medium=api&utm_source=jobpilot",
    "title": "Elektricien",
    "created": "2026-11-27T05:04:10Z",
    "company": {
@@ -320,7 +320,7 @@
    "created": "2026-11-26T22:55:32Z",
    "salary_min": 180,
    "title": "Student Admin",
-   "redirect_url": "https://www.adzuna.be/details/5980058281?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980058281?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTgwMDU4MjgxIn0.oO5ovLPXBzHWmo0yhrDn3dsoklGLuQLMFf3nFmkchbc",
    "salary_is_predicted": "0",
@@ -373,11 +373,11 @@
    "title": "Student Schoonmaakmedewerker (m/v/x) - Gent",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk4MDA0NTQwOCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.Wr3ZC3ISU5h-1lS9lfAHggletS09fnWxOlLfc4zhJAo",
-   "redirect_url": "https://www.adzuna.be/land/ad/5980045408?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=F45B97A42D7CF13ABD653142BB79BF62F001AC13"
+   "redirect_url": "https://www.adzuna.be/land/ad/5980045408?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=F45B97A42D7CF13ABD653142BB79BF62F001AC13"
   },
   {
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5980001803?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5980001803?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTgwMDAxODAzIn0.FBHwHJhS2-3VzMBWjOPo6x2iye-jL8hoytSsF4o86Kc",
    "title": "Inpakmedewerker Student",
    "created": "2026-11-26T20:34:23Z",
@@ -409,7 +409,7 @@
   {
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTkzMTUzMCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.rhQURmyREi-_jYeYvoU2AXqt8xrXWzYLAYSflYLH4OA",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931530?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=8825271CA7C2CECF53BF19CDC9504FE7001EBC8B",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931530?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=8825271CA7C2CECF53BF19CDC9504FE7001EBC8B",
    "title": "Salesadvisor | Modewinkel | Diest",
    "created": "2026-11-26T18:51:21Z",
    "company": {
@@ -445,7 +445,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5OTMxNDg5In0.1qWD_1cHf5E4Q_lR13POGkcntgJDoy1QsAVKJNprnfs",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931489?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=27413A968281627722AB5CD3D59E111C7CC7ED8B",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931489?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=27413A968281627722AB5CD3D59E111C7CC7ED8B",
    "title": "Salesadvisor | Modewinkel | Gent",
    "description": "Functieomschrijving Heb jij een passie voor mode en help je graag klanten bij het samenstellen van de perfecte outfit? Dan zijn wij op zoek naar jou! Functieomschrijving Als Sales Advisor ben jij het gezicht van onze winkel. Je verwelkomt klanten, adviseert hen bij hun aankopen en zorgt voor een aangename winkelervaring. Dankzij jouw gevoel voor mode en service help je klanten met het vinden van de juiste look. Jouw taken Klanten vriendelijk ontvangen en professioneel adviseren aan de paskamers…",
    "location": {
@@ -496,7 +496,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTkzMTMzOCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.bUoaY0piX3MWo5eqZZCgmsKGhkm4ekY_sBF3szjedec",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931338?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=0743078F4862FEA0C3790712D0F14CF4DC18ADF1",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931338?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=0743078F4862FEA0C3790712D0F14CF4DC18ADF1",
    "title": "Salesadvisor | Modewinkel | Geraardsbergen"
   },
   {
@@ -527,7 +527,7 @@
    "created": "2026-11-26T18:51:20Z",
    "title": "Salesadvisor | Modewinkel | Olen",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931380?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=E7AD3BA884052AF5A0C1EBFBEFBA25116E19E418",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931380?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=E7AD3BA884052AF5A0C1EBFBEFBA25116E19E418",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTkzMTM4MCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.0SbCA_K8WvTEeO3JKeyDNCELnucnrvo7RERLSWxQQng"
   },
   {
@@ -553,7 +553,7 @@
    "salary_is_predicted": "0",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTkzMTMzOSIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.2lqT5ja6Rn96EsVus0oFtGH7J804PgBOgpuvd2_LHkw",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931339?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=FB444B6DAB556065038686E57B903868238C01F0",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931339?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=FB444B6DAB556065038686E57B903868238C01F0",
    "title": "Salesadvisor | Modewinkel | Leuven",
    "created": "2026-11-26T18:51:20Z",
    "company": {
@@ -570,7 +570,7 @@
    "title": "Salesadvisor | Modewinkel | Kortrijk",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTkzMTMzMyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.rAlf0bSGCk1K82sUqe4Nz25-dSoNJCjGrmS2gxIlZ4U",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931333?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=7E319C73CB344807C6F449644F625AB9AB29786D",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931333?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=7E319C73CB344807C6F449644F625AB9AB29786D",
    "salary_is_predicted": "0",
    "description": "Functieomschrijving Heb jij een passie voor mode en help je graag klanten bij het samenstellen van de perfecte outfit? Dan zijn wij op zoek naar jou! Functieomschrijving Als Sales Advisor ben jij het gezicht van onze winkel. Je verwelkomt klanten, adviseert hen bij hun aankopen en zorgt voor een aangename winkelervaring. Dankzij jouw gevoel voor mode en service help je klanten met het vinden van de juiste look. Jouw taken Klanten vriendelijk ontvangen en professioneel adviseren aan de paskamers…",
    "location": {
@@ -616,7 +616,7 @@
    "title": "Salesadvisor | Modewinkel | Roeselare",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5OTMxMzAyIn0.fiDuOPV_B2mvLjj0_-_yO1mD3hmiq8KoGrxzXmJCUcg",
-   "redirect_url": "https://www.adzuna.be/land/ad/5979931302?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=fe20cf49&v=321859D019890B53FEC2D6CA8BD303EF4E695BA6",
+   "redirect_url": "https://www.adzuna.be/land/ad/5979931302?se=oLALI0jq8RGae_dxbP3xMA&utm_medium=api&utm_source=jobpilot&v=321859D019890B53FEC2D6CA8BD303EF4E695BA6",
    "company": {
     "display_name": "Adecco",
     "__CLASS__": "Adzuna::API::Response::Company"
@@ -647,7 +647,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTg1MDAxMiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.zi8Apf6tCMoJmlKksX3_8HNq1nt9G5DyUZv_Qq_CtYE",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979850012?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979850012?utm_medium=api&utm_source=jobpilot",
    "title": "Data scientist(AI Automation)-2"
   },
   {
@@ -667,7 +667,7 @@
    },
    "salary_is_predicted": "0",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979848356?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979848356?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5ODQ4MzU2In0.OtBgl_jCrkGplyU3rJipu4btMx8lAoNMtactaf_Sg4Q",
    "salary_min": 14400,
    "title": "Talent Acquisition Intern",
@@ -686,7 +686,7 @@
    },
    "created": "2026-11-26T14:34:46Z",
    "title": "Test Manager",
-   "redirect_url": "https://www.adzuna.be/details/5979716767?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716767?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTcxNjc2NyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.kRSVipW7GfdLMqZc1IRCorh0Yy5fEos7OG-z57-wdyM",
    "salary_is_predicted": "0",
@@ -709,7 +709,7 @@
    "title": "Azure Engineer",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NzE2NzI0In0.vGGCLjcY4VG8rS6EH_-ZH5ON9D1LIRO23t8dabpRbJQ",
-   "redirect_url": "https://www.adzuna.be/details/5979716724?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716724?utm_medium=api&utm_source=jobpilot",
    "company": {
     "display_name": "Smals",
     "__CLASS__": "Adzuna::API::Response::Company"
@@ -748,7 +748,7 @@
    "id": "5979716755",
    "salary_is_predicted": "0",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979716755?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716755?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NzE2NzU1In0.7efyp_V5ncMS66EzCbbGBF-8xBGRCpBvAUyb_OeDCow",
    "title": "Power Platform Expert",
    "created": "2026-11-26T14:34:45Z",
@@ -781,7 +781,7 @@
    "title": "Fullstack .Net & Blazor Developer",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTcxNjczMyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.vsmskxg02H2dPJyNAQlhKzxXdJv0XdJMKhB8VC8K9ig",
-   "redirect_url": "https://www.adzuna.be/details/5979716733?utm_medium=api&utm_source=fe20cf49"
+   "redirect_url": "https://www.adzuna.be/details/5979716733?utm_medium=api&utm_source=jobpilot"
   },
   {
    "description": "Smals realiseert innovatieve ICT-projecten in e-government en e-health voor instellingen uit de sociale zekerheid en de gezondheidszorg. 'ICT for society' is voor Smals meer dan een slogan: alle projecten hebben een positieve maatschappelijke impact. Zo bouwt Smals mee aan het portaal van de sociale zekerheid en het eHealth-platform. Grensverleggende projecten zijn ons werkterrein: Student@Work, Orgadon, digitalisering van medische voorschriften, raadpleging van de historiek van je loopbaan, sn…",
@@ -804,7 +804,7 @@
     "display_name": "Smals",
     "__CLASS__": "Adzuna::API::Response::Company"
    },
-   "redirect_url": "https://www.adzuna.be/details/5979716360?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716360?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NzE2MzYwIn0.KExC1UMLDvFlQs4J4itzGwsbXS1_6s8YxL6QtSoYJm0",
    "title": "Azure Engineer"
@@ -818,7 +818,7 @@
    "title": "Test Manager",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTcxNjM0NCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.mIHBxgX_RLHE5HAGGmhcnkNoHvFEh1JzDXjdxe6mLtc",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979716344?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716344?utm_medium=api&utm_source=jobpilot",
    "salary_is_predicted": "0",
    "description": "Smals realiseert innovatieve ICT-projecten in e-government en e-health voor instellingen uit de sociale zekerheid en de gezondheidszorg. 'ICT for society' is voor Smals meer dan een slogan: alle projecten hebben een positieve maatschappelijke impact. Zo bouwt Smals mee aan het portaal van de sociale zekerheid en het eHealth-platform. Grensverleggende projecten zijn ons werkterrein: Student@Work, Orgadon, digitalisering van medische voorschriften, raadpleging van de historiek van je loopbaan, sn…",
    "id": "5979716344",
@@ -838,7 +838,7 @@
   {
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NzE2MzQ1In0.hdv93exRADj3hiYfMSxtOzQemK2I5bvgLQidTW6pg_Q",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979716345?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979716345?utm_medium=api&utm_source=jobpilot",
    "title": "Fullstack .Net & Blazor Developer",
    "created": "2026-11-26T14:34:35Z",
    "company": {
@@ -885,7 +885,7 @@
    "title": "Power Platform Expert",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NzE2MzYzIn0.5DA46zR5Yz7K7D0mq4qvvUqkBXfcrTAk8tMdbuko2mI",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979716363?utm_medium=api&utm_source=fe20cf49"
+   "redirect_url": "https://www.adzuna.be/details/5979716363?utm_medium=api&utm_source=jobpilot"
   },
   {
    "created": "2026-11-26T14:16:19Z",
@@ -893,7 +893,7 @@
     "__CLASS__": "Adzuna::API::Response::Company",
     "display_name": "Henkel"
    },
-   "redirect_url": "https://www.adzuna.be/details/5979641034?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979641034?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTY0MTAzNCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.z_K3cHs8uNeyWTCZWkMjDAp4sz6ILTbDajlO8zaDOJ8",
    "title": "Internship in the Quality Department - July 2027",
@@ -922,7 +922,7 @@
    "title": "Data Visualization & Process Tooling Intern",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NjQxMDM5In0.mxnJy482RNQLgQqzyxw_nLJ5OB0TpNBl8kSTi4lZA4o",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979641039?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979641039?utm_medium=api&utm_source=jobpilot",
    "company": {
     "display_name": "Sanofi",
     "__CLASS__": "Adzuna::API::Response::Company"
@@ -977,7 +977,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5NjQwOTcxIn0.jSwPZ7m6GDrJSxgaIS3gEQ8NoSPexCCCCVcax2r-xpk",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979640971?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979640971?utm_medium=api&utm_source=jobpilot",
    "title": "Verkoper / Aanvuller - Hubo Geel - Student/Flexi"
   },
   {
@@ -1008,7 +1008,7 @@
    },
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTM3MjMyNCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.jRAgtT7migNYK4UJOXtHr5XQP3bIo8Y5wbmpdYwrASE",
-   "redirect_url": "https://www.adzuna.be/details/5979372324?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979372324?utm_medium=api&utm_source=jobpilot",
    "title": "Restaurantmanager Mechelen"
   },
   {
@@ -1037,7 +1037,7 @@
     "display_name": "Adecco",
     "__CLASS__": "Adzuna::API::Response::Company"
    },
-   "redirect_url": "https://www.adzuna.be/details/5979345192?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979345192?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTM0NTE5MiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.nC5WntXFw9qKYfqfJXhsoRnlduNcJCSkftxJYRHCGFQ",
    "title": "Student winkelbediende | Riemst | direct beschikbaar"
@@ -1069,7 +1069,7 @@
    },
    "created": "2026-11-26T08:02:33Z",
    "title": "Data Visualization & Process Tooling Intern",
-   "redirect_url": "https://www.adzuna.be/details/5979225524?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979225524?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTIyNTUyNCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.uvqKESwe7MVk8BQhIx4etucfZEvgtpcXXpeNZT_pea4"
   },
@@ -1077,7 +1077,7 @@
    "title": "Persoonlijk assistent student",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA4MCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.WupW8eRMkA7IiU7O1fvwVA2_EtQtA_VnTYvmc-mdkGw",
-   "redirect_url": "https://www.adzuna.be/details/5979042080?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042080?utm_medium=api&utm_source=jobpilot",
    "company": {
     "__CLASS__": "Adzuna::API::Response::Company",
     "display_name": "PROMAN Care"
@@ -1107,7 +1107,7 @@
   {
    "title": "Manpower zoekt dit weekend een student! - Regio Heist-op-den-Berg",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979042092?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042092?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5MDQyMDkyIn0.iCA6zpqPZ0eArW5f2WMmQljwv2QslU_piRCg2bGpLY4",
    "company": {
     "__CLASS__": "Adzuna::API::Response::Company",
@@ -1162,13 +1162,13 @@
     "display_name": "Ago Jobs & HR"
    },
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979042086?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042086?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA4NiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.rumRM0F8PEq70oSLuvTdtNguKv4HqWgrLr9UFTrTTfI",
    "title": "AGO Gent Student zoekt: Student Legal Tech & AI"
   },
   {
    "title": "Jobstudent persoonlijk assistent",
-   "redirect_url": "https://www.adzuna.be/details/5979042094?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042094?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5MDQyMDk0In0.BrJc5R67owtkoZ-jrVUmBReRocYg045wd9Xl6zjrjb0",
    "company": {
@@ -1200,7 +1200,7 @@
   {
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA2MSIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.WmojgvOwWoxkNHdbVRvYPQ-IAlD3kEnw17g9XOrxlec",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979042061?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042061?utm_medium=api&utm_source=jobpilot",
    "title": "Student Customer Experience – Flexibele studentenjob bij PINO",
    "created": "2026-11-26T05:05:21Z",
    "company": {
@@ -1257,7 +1257,7 @@
    "title": "Weekendstudent (outdoor- & legerkledingwinkel)",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA2NyIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.3TcC2liWDlgBCAfPE0vXiHqe0ePdMYvkkgtB4auaogA",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979042067?utm_medium=api&utm_source=fe20cf49"
+   "redirect_url": "https://www.adzuna.be/details/5979042067?utm_medium=api&utm_source=jobpilot"
   },
   {
    "salary_is_predicted": "0",
@@ -1288,12 +1288,12 @@
    "title": "Student Inpakker in de week 18",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA2NiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.vn00tQane79_zcBW7F9F0Goo9Y0yGOfsNRfZXZgOlZA",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979042066?utm_medium=api&utm_source=fe20cf49"
+   "redirect_url": "https://www.adzuna.be/details/5979042066?utm_medium=api&utm_source=jobpilot"
   },
   {
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MjA1NSIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.b5aPtFzCjxWfrlsIqpDrsWtvUrJ5vuvHbnWOfS1A80o",
-   "redirect_url": "https://www.adzuna.be/details/5979042055?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979042055?utm_medium=api&utm_source=jobpilot",
    "title": "Jobstudent Productontwikkeling",
    "created": "2026-11-26T05:05:20Z",
    "company": {
@@ -1322,7 +1322,7 @@
    "salary_is_predicted": "0"
   },
   {
-   "redirect_url": "https://www.adzuna.be/details/5979041169?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979041169?utm_medium=api&utm_source=jobpilot",
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MTE2OSIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.yxnKwUsRvKVpFY0RvIGnUYyA75chQvXyVsad4eUsqlc",
    "title": "Verpleegkundige heelkunde en traumato",
@@ -1380,7 +1380,7 @@
    },
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5MDQxMTE2In0.mLP4Xlz3jdxPUjd-vLGmRLLFNRS0sKgUvLUV2s3j3QQ",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979041116?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979041116?utm_medium=api&utm_source=jobpilot",
    "title": "Verpleegkundige SP Neurologie"
   },
   {
@@ -1405,7 +1405,7 @@
    "description": "ZAS, de drijvende kracht voor gezondheidszorg in beweging. Samen gaan we voor warme en innovatieve zorg. WAT? We zoeken een voltijdse arts-specialist in de neonatologie voor maximaal 1 jaar. Indien je een stageplan hebt voor een volledige opleiding tot neonatoloog krijg je een marktconform ASO contract. Indien je geen volledig stageplan hebt en een verdiepingsstage zoekt, ben je als pediater ook welkom maar dan zal je een zelfstandig statuut krijgen. Je werkt bij NICU ZAS Middelheim, maar er wo…",
    "salary_is_predicted": "0",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979041111?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979041111?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5MDQxMTExIn0.-dNIVcUvaC56RD7OOJvnr90b0jqC-AVayyt0qslhkyA",
    "title": "Arts-specialist in de Neonatologie",
    "created": "2026-11-26T05:04:40Z",
@@ -1417,7 +1417,7 @@
   {
    "__CLASS__": "Adzuna::API::Response::Job",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoib0xBTEkwanE4UkdhZV9keGJQM3hNQSIsImkiOiI1OTc5MDQxMTA5In0.iazNlmVNMDqTJdwGhvMBBysuzO8CbFa7u4kre7UF9so",
-   "redirect_url": "https://www.adzuna.be/details/5979041109?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979041109?utm_medium=api&utm_source=jobpilot",
    "title": "Arts-specialist in de Anesthesie/Algologie",
    "created": "2026-11-26T05:04:39Z",
    "company": {
@@ -1448,7 +1448,7 @@
   {
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3OTA0MTEwOCIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.CXfW7AJzKwkB3ITh4HYKgfFKlYwvYYFaJns53Me9b8Q",
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5979041108?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5979041108?utm_medium=api&utm_source=jobpilot",
    "title": "Arts-specialist in de Gastro-enterologie",
    "created": "2026-11-26T05:04:39Z",
    "company": {
@@ -1483,7 +1483,7 @@
     "display_name": "Lets Work"
    },
    "__CLASS__": "Adzuna::API::Response::Job",
-   "redirect_url": "https://www.adzuna.be/details/5978836952?utm_medium=api&utm_source=fe20cf49",
+   "redirect_url": "https://www.adzuna.be/details/5978836952?utm_medium=api&utm_source=jobpilot",
    "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTk3ODgzNjk1MiIsInMiOiJvTEFMSTBqcThSR2FlX2R4YlAzeE1BIn0.tEN8jr50UCO0Efv38w7Si8kvtfnwNQjiRjrqJnPCyPo",
    "title": "Flexi/student winkelmedewerker slagerij",
    "description": "functieomschrijving Voor een slagerij gaat Let's Work Roeselare op zoek naar flexi-jobbers en studenten die tijdens het weekend willen helpen in de winkel. Je staat in voor het bedienen van klanten en zorgt voor een vriendelijke, klantgerichte service. Ervaring als slager is niet nodig, want de focus ligt op de winkelbediening. Zin om een centje extra te verdienen? Lees zeker verder! Wat staat er op jou te wachten als flexi-jobber / student winkelbediening? Klanten vriendelijk bedienen en verde…",

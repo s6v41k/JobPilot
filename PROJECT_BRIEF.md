@@ -25,6 +25,7 @@ The live demo (15-minute slot) must NOT crash. Stability beats features.
 - Commits are made locally and prepared for review; the team pushes them (never push automatically).
 - Repository: https://github.com/s6v41k/JobPilot.git
 - Everything lives in the repository root (no extra `jobpilot/` folder).
+- **The demo is on 11 December 2026** (decided 2026-12-08); no slides, the application itself is shown (`docs/demo_script.md`). Code is frozen except for real bug fixes.
 
 ## 1. Assignment (verbatim requirements)
 Create an Agentic AI application using the Ollama framework, proposed by us according to

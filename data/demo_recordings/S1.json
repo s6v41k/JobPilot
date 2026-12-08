@@ -4,33 +4,33 @@
  "scenario": "S1",
  "question": "Find student jobs in Brussels and tell me which one fits my CV best",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-12-01T11:25:28+00:00",
- "original_seconds": 110.2,
- "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-08T12:48:28+00:00",
+ "original_seconds": 150.5,
+ "data_note": "real Le Forem list of 2026-12-03 (24404 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 8.03,
+   "t": 8.61,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
+    "region": "brussels",
     "city": "Brussels",
-    "job_type": "student",
-    "region": "brussels"
+    "job_type": "student"
    }
   },
   {
-   "t": 8.2,
+   "t": 8.78,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 173,
+   "duration_ms": 170,
    "data": {
     "count": 5,
     "data_source": "cached",
     "snapshot_date": null,
     "notes": [
-     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+     "The vacancy list was last refreshed 123 hours ago, so some offers may be gone."
     ],
     "attribution": [
      {
@@ -39,6 +39,54 @@
      }
     ],
     "jobs": [
+     {
+      "id": "forem:2171186",
+      "title": "Etudiant en Soins Infirmiers (F/H/X)",
+      "company": "EXPRESS MEDICAL",
+      "city": "Woluwe-Saint-Lambert",
+      "region": "brussels",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-12-02",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2171186",
+      "summary": "Occupation: Soins infirmiers généralistes. Sector: Activités pour la santé humaine. Contract: Etudiant. Worki…"
+     },
+     {
+      "id": "forem:2169844",
+      "title": "JOB ÉTUDIANT : MANUTENTIONNAIRE / RÉCEPTION DES LIVRAISONS – BRUXELLES (F/H/X)",
+      "company": "PROMAN Agilitas",
+      "city": "Bruxelles",
+      "region": "brussels",
+      "job_type": "student",
+      "language": null,
+      "posted_at": "2026-12-01",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2169844",
+      "summary": "Occupation: Mise en rayon libre-service. Sector: Activités liées à l'emploi. Contract: Etudiant. Working time…"
+     },
+     {
+      "id": "forem:2169299",
+      "title": "Vendeur·se comptoir étudiant (F/H/X)",
+      "company": "JOBMATCH",
+      "city": "Bruxelles",
+      "region": "brussels",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-30",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2169299",
+      "summary": "Occupation: Vente en habillement et accessoires de la personne. Sector: Activités liées à l'emploi. Contract:…"
+     },
+     {
+      "id": "forem:2168861",
+      "title": "Secrétaire administratif(ve) & Réceptionniste – Étudiant / Flexi-job",
+      "company": "UNIQUE",
+      "city": "Ixelles",
+      "region": "brussels",
+      "job_type": "student",
+      "language": "fr",
+      "posted_at": "2026-11-30",
+      "url": "https://www.leforem.be/recherche-offres/offre-detail/2168861",
+      "summary": "Occupation: Opérations administratives. Sector: Activités juridiques et comptables. Contract: Etudiant. Worki…"
+     },
      {
       "id": "forem:2167569",
       "title": "Jobiste à l'année - Bachelier(ère) en soins infirmiers en cours de spécialisation",
@@ -50,90 +98,88 @@
       "posted_at": "2026-11-27",
       "url": "https://www.leforem.be/recherche-offres/offre-detail/2167569",
       "summary": "Occupation: Infirmier / Infirmière. Sector: Activités des hôpitaux généraux, sauf hôpitaux gériatriques et sp…"
-     },
-     {
-      "id": "forem:2167146",
-      "title": "Jaarlijkse jobstudent – Bachelor in de verpleegkunde in specialisatieopleiding",
-      "company": "CHU Saint-Pierre - UMC Sint-Pieter",
-      "city": "Anderlecht",
-      "region": "brussels",
-      "job_type": "student",
-      "language": null,
-      "posted_at": "2026-11-27",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2167146",
-      "summary": "Occupation: Infirmier / Infirmière. Sector: Activités des hôpitaux généraux, sauf hôpitaux gériatriques et sp…"
-     },
-     {
-      "id": "forem:2165125",
-      "title": "ETUDIANT  Travailleur de nuit",
-      "company": "Pag - Asa - Pag - Asa  vzw",
-      "city": "Bruxelles",
-      "region": "brussels",
-      "job_type": "student",
-      "language": "fr",
-      "posted_at": "2026-11-26",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2165125",
-      "summary": "Occupation: Éducateur-accompagnateur / Éducatrice-accompagnatrice. Sector: Services sociaux généraux avec héb…"
-     },
-     {
-      "id": "forem:2164142",
-      "title": "Instituteur/trice maternel(le) – Job étudiant (jeunes diplômé(e)s)",
-      "company": "AIB",
-      "city": "Etterbeek",
-      "region": "brussels",
-      "job_type": "student",
-      "language": "fr",
-      "posted_at": "2026-11-26",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2164142",
-      "summary": "Occupation: Soins infirmiers spécialisés en puériculture. Sector: Activités liées à l'emploi. Contract: Etudi…"
-     },
-     {
-      "id": "forem:2158588",
-      "title": "Apprenti technicien pc ou vente (alternance IFAPME, EFP, ...)",
-      "company": "Mister Genius",
-      "city": "Anderlecht",
-      "region": "brussels",
-      "job_type": "student",
-      "language": null,
-      "posted_at": "2026-11-20",
-      "url": "https://www.leforem.be/recherche-offres/offre-detail/2158588",
-      "summary": "Occupation: Technicien / Technicienne d'appareils électriques et électroniques. Sector: Conseil informatique.…"
      }
     ]
    }
   },
   {
-   "t": 64.02,
+   "t": 55.27,
+   "type": "token",
+   "text": "I"
+  },
+  {
+   "t": 55.49,
+   "type": "token",
+   "text": "'ve"
+  },
+  {
+   "t": 55.73,
+   "type": "token",
+   "text": " found"
+  },
+  {
+   "t": 55.93,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 56.15,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 56.37,
+   "type": "token",
+   "text": " student"
+  },
+  {
+   "t": 56.58,
+   "type": "token",
+   "text": " jobs"
+  },
+  {
+   "t": 56.8,
+   "type": "token",
+   "text": " in"
+  },
+  {
+   "t": 57.01,
+   "type": "token",
+   "text": " Brussels"
+  },
+  {
+   "t": 57.22,
+   "type": "token",
+   "text": " for"
+  },
+  {
+   "t": 57.22,
+   "type": "retract",
+   "reason": "The model did not compare the vacancies with the CV."
+  },
+  {
+   "t": 81.94,
    "type": "tool_call",
    "name": "match_cv",
    "arguments": {
     "job_ids": [
-     "forem:2167569",
-     "forem:2167146",
-     "forem:2165125",
-     "forem:2164142",
-     "forem:2158588"
+     "forem:2171186",
+     "forem:2169844",
+     "forem:2169299",
+     "forem:2168861",
+     "forem:2167569"
     ]
    }
   },
   {
-   "t": 66.66,
+   "t": 84.58,
    "type": "tool_result",
    "name": "match_cv",
    "ok": true,
    "error": null,
-   "duration_ms": 2649,
+   "duration_ms": 2641,
    "data": {
     "matches": [
-     {
-      "job_id": "forem:2165125",
-      "title": "ETUDIANT  Travailleur de nuit",
-      "score": 53,
-      "label": "partial",
-      "matched_skills": [],
-      "missing_skills": [],
-      "reason": "Partial fit: the ad is in French, which you speak at intermediate level."
-     },
      {
       "job_id": "forem:2167569",
       "title": "Jobiste à l'année - Bachelier(ère) en soins infirmiers en cours de spécialisation",
@@ -146,559 +192,787 @@
       "reason": "Partial fit: it mentions skills your CV does not show (healthcare); the ad is in Dutch, which you speak well."
      },
      {
-      "job_id": "forem:2164142",
-      "title": "Instituteur/trice maternel(le) – Job étudiant (jeunes diplômé(e)s)",
-      "score": 43,
+      "job_id": "forem:2169299",
+      "title": "Vendeur·se comptoir étudiant (F/H/X)",
+      "score": 45,
+      "label": "partial",
+      "matched_skills": [],
+      "missing_skills": [
+       "retail",
+       "sales"
+      ],
+      "reason": "Partial fit: it mentions skills your CV does not show (retail, sales); the ad is in French, which you speak at intermediate level."
+     },
+     {
+      "job_id": "forem:2168861",
+      "title": "Secrétaire administratif(ve) & Réceptionniste – Étudiant / Flexi-job",
+      "score": 42,
+      "label": "partial",
+      "matched_skills": [],
+      "missing_skills": [
+       "administration",
+       "flexibility"
+      ],
+      "reason": "Partial fit: it mentions skills your CV does not show (administration, flexibility); the ad is in French, which you speak at intermediate level."
+     },
+     {
+      "job_id": "forem:2169844",
+      "title": "JOB ÉTUDIANT : MANUTENTIONNAIRE / RÉCEPTION DES LIVRAISONS – BRUXELLES (F/H/X)",
+      "score": 40,
+      "label": "partial",
+      "matched_skills": [],
+      "missing_skills": [
+       "administration"
+      ],
+      "reason": "Partial fit: it mentions skills your CV does not show (administration)."
+     },
+     {
+      "job_id": "forem:2171186",
+      "title": "Etudiant en Soins Infirmiers (F/H/X)",
+      "score": 38,
       "label": "partial",
       "matched_skills": [],
       "missing_skills": [
        "healthcare"
       ],
       "reason": "Partial fit: it mentions skills your CV does not show (healthcare); the ad is in French, which you speak at intermediate level."
-     },
-     {
-      "job_id": "forem:2167146",
-      "title": "Jaarlijkse jobstudent – Bachelor in de verpleegkunde in specialisatieopleiding",
-      "score": 34,
-      "label": "weak",
-      "matched_skills": [],
-      "missing_skills": [
-       "healthcare"
-      ],
-      "reason": "Weak fit: it mentions skills your CV does not show (healthcare)."
-     },
-     {
-      "job_id": "forem:2158588",
-      "title": "Apprenti technicien pc ou vente (alternance IFAPME, EFP, ...)",
-      "score": 29,
-      "label": "weak",
-      "matched_skills": [],
-      "missing_skills": [
-       "sales"
-      ],
-      "reason": "Weak fit: it mentions skills your CV does not show (sales)."
      }
     ],
     "unknown_ids": []
    }
   },
   {
-   "t": 89.13,
+   "t": 114.62,
    "type": "token",
    "text": "Based"
   },
   {
-   "t": 89.34,
+   "t": 114.86,
    "type": "token",
    "text": " on"
   },
   {
-   "t": 89.54,
+   "t": 115.11,
    "type": "token",
    "text": " your"
   },
   {
-   "t": 89.75,
+   "t": 115.35,
    "type": "token",
    "text": " CV"
   },
   {
-   "t": 89.96,
+   "t": 115.59,
    "type": "token",
    "text": ","
   },
   {
-   "t": 90.16,
+   "t": 115.83,
    "type": "token",
    "text": " the"
   },
   {
-   "t": 90.38,
+   "t": 116.06,
    "type": "token",
    "text": " job"
   },
   {
-   "t": 90.59,
+   "t": 116.31,
    "type": "token",
    "text": " that"
   },
   {
-   "t": 90.8,
+   "t": 116.56,
+   "type": "token",
+   "text": " fits"
+  },
+  {
+   "t": 116.81,
+   "type": "token",
+   "text": " you"
+  },
+  {
+   "t": 117.05,
+   "type": "token",
+   "text": " the"
+  },
+  {
+   "t": 117.3,
    "type": "token",
    "text": " best"
   },
   {
-   "t": 91.01,
-   "type": "token",
-   "text": " fits"
-  },
-  {
-   "t": 91.21,
-   "type": "token",
-   "text": " you"
-  },
-  {
-   "t": 91.42,
+   "t": 117.55,
    "type": "token",
    "text": " is"
   },
   {
-   "t": 91.63,
+   "t": 117.79,
    "type": "token",
    "text": ":\n\n"
   },
   {
-   "t": 91.84,
+   "t": 118.04,
    "type": "token",
    "text": "1"
   },
   {
-   "t": 92.04,
+   "t": 118.3,
    "type": "token",
    "text": "."
   },
   {
-   "t": 92.25,
+   "t": 118.57,
    "type": "token",
-   "text": " **"
+   "text": " Job"
   },
   {
-   "t": 92.46,
+   "t": 118.85,
    "type": "token",
-   "text": "ET"
+   "text": "iste"
   },
   {
-   "t": 92.67,
+   "t": 119.11,
    "type": "token",
-   "text": "UD"
+   "text": " à"
   },
   {
-   "t": 92.88,
+   "t": 119.36,
    "type": "token",
-   "text": "I"
+   "text": " l"
   },
   {
-   "t": 93.08,
+   "t": 119.6,
    "type": "token",
-   "text": "ANT"
+   "text": "'"
   },
   {
-   "t": 93.29,
+   "t": 119.86,
    "type": "token",
-   "text": " "
+   "text": "année"
   },
   {
-   "t": 93.5,
-   "type": "token",
-   "text": " Trav"
-  },
-  {
-   "t": 93.7,
-   "type": "token",
-   "text": "ail"
-  },
-  {
-   "t": 93.91,
-   "type": "token",
-   "text": "leur"
-  },
-  {
-   "t": 94.11,
-   "type": "token",
-   "text": " de"
-  },
-  {
-   "t": 94.32,
-   "type": "token",
-   "text": " nuit"
-  },
-  {
-   "t": 94.53,
-   "type": "token",
-   "text": "**"
-  },
-  {
-   "t": 94.74,
+   "t": 120.11,
    "type": "token",
    "text": " -"
   },
   {
-   "t": 94.95,
+   "t": 120.34,
    "type": "token",
-   "text": " Pag"
+   "text": " B"
   },
   {
-   "t": 95.15,
+   "t": 120.58,
    "type": "token",
-   "text": " -"
+   "text": "achel"
   },
   {
-   "t": 95.36,
+   "t": 120.83,
    "type": "token",
-   "text": " As"
+   "text": "ier"
   },
   {
-   "t": 95.57,
+   "t": 121.07,
    "type": "token",
-   "text": "a"
+   "text": "("
   },
   {
-   "t": 95.78,
+   "t": 121.31,
    "type": "token",
-   "text": " -"
+   "text": "ère"
   },
   {
-   "t": 95.99,
-   "type": "token",
-   "text": " Pag"
-  },
-  {
-   "t": 96.2,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 96.4,
-   "type": "token",
-   "text": " As"
-  },
-  {
-   "t": 96.61,
-   "type": "token",
-   "text": "a"
-  },
-  {
-   "t": 96.82,
-   "type": "token",
-   "text": " v"
-  },
-  {
-   "t": 97.02,
-   "type": "token",
-   "text": "zw"
-  },
-  {
-   "t": 97.23,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 97.45,
-   "type": "token",
-   "text": " Brussels"
-  },
-  {
-   "t": 97.65,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 97.86,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 98.07,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 98.28,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 98.49,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 98.7,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 98.9,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 99.11,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 99.32,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 99.53,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 99.74,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 99.94,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 100.15,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 100.36,
+   "t": 121.56,
    "type": "token",
    "text": ")"
   },
   {
-   "t": 100.57,
+   "t": 121.81,
+   "type": "token",
+   "text": " en"
+  },
+  {
+   "t": 122.05,
+   "type": "token",
+   "text": " so"
+  },
+  {
+   "t": 122.29,
+   "type": "token",
+   "text": "ins"
+  },
+  {
+   "t": 122.52,
+   "type": "token",
+   "text": " inf"
+  },
+  {
+   "t": 122.77,
+   "type": "token",
+   "text": "irm"
+  },
+  {
+   "t": 123.03,
+   "type": "token",
+   "text": "iers"
+  },
+  {
+   "t": 123.28,
+   "type": "token",
+   "text": " en"
+  },
+  {
+   "t": 123.52,
+   "type": "token",
+   "text": " cours"
+  },
+  {
+   "t": 123.76,
+   "type": "token",
+   "text": " de"
+  },
+  {
+   "t": 124.01,
+   "type": "token",
+   "text": " spécial"
+  },
+  {
+   "t": 124.24,
+   "type": "token",
+   "text": "isation"
+  },
+  {
+   "t": 124.49,
    "type": "token",
    "text": " -"
   },
   {
-   "t": 100.78,
+   "t": 124.74,
    "type": "token",
-   "text": " Partial"
+   "text": " CH"
   },
   {
-   "t": 100.98,
+   "t": 125.01,
    "type": "token",
-   "text": " fit"
+   "text": "U"
   },
   {
-   "t": 101.19,
+   "t": 125.26,
    "type": "token",
-   "text": ":"
+   "text": " Saint"
   },
   {
-   "t": 101.4,
+   "t": 125.53,
    "type": "token",
-   "text": " You"
+   "text": "-P"
   },
   {
-   "t": 101.6,
+   "t": 125.79,
    "type": "token",
-   "text": " speak"
+   "text": "ierre"
   },
   {
-   "t": 101.81,
+   "t": 126.04,
    "type": "token",
-   "text": " French"
+   "text": " -"
   },
   {
-   "t": 102.02,
+   "t": 126.34,
    "type": "token",
-   "text": " at"
+   "text": " U"
   },
   {
-   "t": 102.23,
+   "t": 126.59,
    "type": "token",
-   "text": " an"
+   "text": "MC"
   },
   {
-   "t": 102.44,
+   "t": 126.84,
    "type": "token",
-   "text": " intermediate"
+   "text": " S"
   },
   {
-   "t": 102.65,
+   "t": 127.1,
    "type": "token",
-   "text": " level"
+   "text": "int"
   },
   {
-   "t": 102.86,
+   "t": 127.41,
+   "type": "token",
+   "text": "-P"
+  },
+  {
+   "t": 127.68,
+   "type": "token",
+   "text": "i"
+  },
+  {
+   "t": 127.93,
+   "type": "token",
+   "text": "eter"
+  },
+  {
+   "t": 128.16,
    "type": "token",
    "text": ","
   },
   {
-   "t": 103.07,
+   "t": 128.39,
    "type": "token",
-   "text": " which"
+   "text": " A"
   },
   {
-   "t": 103.28,
+   "t": 128.64,
    "type": "token",
-   "text": " is"
+   "text": "nder"
   },
   {
-   "t": 103.49,
+   "t": 128.91,
    "type": "token",
-   "text": " required"
+   "text": "le"
   },
   {
-   "t": 103.7,
+   "t": 129.17,
    "type": "token",
-   "text": " for"
+   "text": "cht"
   },
   {
-   "t": 103.9,
+   "t": 129.43,
    "type": "token",
-   "text": " this"
+   "text": " ("
   },
   {
-   "t": 104.11,
+   "t": 129.69,
    "type": "token",
-   "text": " position"
+   "text": "fore"
   },
   {
-   "t": 104.32,
+   "t": 129.95,
    "type": "token",
-   "text": ".\n\n"
+   "text": "m"
   },
   {
-   "t": 104.53,
+   "t": 130.2,
    "type": "token",
-   "text": "The"
+   "text": ":"
   },
   {
-   "t": 104.74,
+   "t": 130.45,
    "type": "token",
-   "text": " other"
+   "text": "2"
   },
   {
-   "t": 104.95,
+   "t": 130.69,
    "type": "token",
-   "text": " jobs"
+   "text": "1"
   },
   {
-   "t": 105.16,
+   "t": 130.95,
    "type": "token",
-   "text": " are"
+   "text": "6"
   },
   {
-   "t": 105.36,
+   "t": 131.19,
    "type": "token",
-   "text": " either"
+   "text": "7"
   },
   {
-   "t": 105.58,
+   "t": 131.45,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 131.7,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 131.94,
+   "type": "token",
+   "text": "9"
+  },
+  {
+   "t": 132.16,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 132.42,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 132.66,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 132.92,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 133.17,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 133.43,
+   "type": "token",
+   "text": "/"
+  },
+  {
+   "t": 133.68,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 133.96,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 134.24,
+   "type": "token",
+   "text": "0"
+  },
+  {
+   "t": 134.48,
+   "type": "token",
+   "text": "\n\n"
+  },
+  {
+   "t": 134.73,
+   "type": "token",
+   "text": "This"
+  },
+  {
+   "t": 134.99,
+   "type": "token",
+   "text": " job"
+  },
+  {
+   "t": 135.23,
+   "type": "token",
+   "text": " has"
+  },
+  {
+   "t": 135.49,
+   "type": "token",
+   "text": " a"
+  },
+  {
+   "t": 135.77,
    "type": "token",
    "text": " partial"
   },
   {
-   "t": 105.79,
+   "t": 136.04,
    "type": "token",
-   "text": " or"
+   "text": " fit"
   },
   {
-   "t": 106.0,
-   "type": "token",
-   "text": " weak"
-  },
-  {
-   "t": 106.21,
-   "type": "token",
-   "text": " fits"
-  },
-  {
-   "t": 106.42,
+   "t": 136.31,
    "type": "token",
    "text": " due"
   },
   {
-   "t": 106.62,
+   "t": 136.58,
    "type": "token",
    "text": " to"
   },
   {
-   "t": 106.83,
+   "t": 136.82,
+   "type": "token",
+   "text": " the"
+  },
+  {
+   "t": 137.06,
    "type": "token",
    "text": " language"
   },
   {
-   "t": 107.04,
+   "t": 137.29,
    "type": "token",
-   "text": " requirements"
+   "text": " ("
   },
   {
-   "t": 107.26,
+   "t": 137.53,
    "type": "token",
-   "text": " or"
+   "text": "D"
   },
   {
-   "t": 107.47,
+   "t": 137.76,
    "type": "token",
-   "text": " missing"
+   "text": "utch"
   },
   {
-   "t": 107.68,
+   "t": 138.02,
    "type": "token",
-   "text": " skills"
+   "text": ","
   },
   {
-   "t": 107.89,
+   "t": 138.28,
    "type": "token",
-   "text": "."
+   "text": " which"
   },
   {
-   "t": 108.1,
-   "type": "token",
-   "text": " Would"
-  },
-  {
-   "t": 108.3,
+   "t": 138.53,
    "type": "token",
    "text": " you"
   },
   {
-   "t": 108.51,
+   "t": 138.77,
    "type": "token",
-   "text": " like"
+   "text": " speak"
   },
   {
-   "t": 108.72,
+   "t": 139.01,
    "type": "token",
-   "text": " to"
+   "text": " well"
   },
   {
-   "t": 108.94,
+   "t": 139.24,
    "type": "token",
-   "text": " explore"
+   "text": ")"
   },
   {
-   "t": 109.15,
+   "t": 139.47,
    "type": "token",
-   "text": " any"
+   "text": " and"
   },
   {
-   "t": 109.35,
+   "t": 139.71,
    "type": "token",
-   "text": " of"
+   "text": " the"
   },
   {
-   "t": 109.56,
+   "t": 139.94,
    "type": "token",
-   "text": " these"
+   "text": " fact"
   },
   {
-   "t": 109.77,
+   "t": 140.19,
    "type": "token",
-   "text": " further"
+   "text": " that"
   },
   {
-   "t": 109.97,
+   "t": 140.42,
    "type": "token",
-   "text": "?"
+   "text": " it"
   },
   {
-   "t": 110.18,
+   "t": 140.66,
+   "type": "token",
+   "text": " mentions"
+  },
+  {
+   "t": 140.92,
+   "type": "token",
+   "text": " skills"
+  },
+  {
+   "t": 141.17,
+   "type": "token",
+   "text": " not"
+  },
+  {
+   "t": 141.43,
+   "type": "token",
+   "text": " shown"
+  },
+  {
+   "t": 141.69,
+   "type": "token",
+   "text": " in"
+  },
+  {
+   "t": 141.94,
+   "type": "token",
+   "text": " your"
+  },
+  {
+   "t": 142.19,
+   "type": "token",
+   "text": " CV"
+  },
+  {
+   "t": 142.44,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 142.67,
+   "type": "token",
+   "text": "health"
+  },
+  {
+   "t": 142.9,
+   "type": "token",
+   "text": "care"
+  },
+  {
+   "t": 143.14,
+   "type": "token",
+   "text": ").\n\n"
+  },
+  {
+   "t": 143.38,
+   "type": "token",
+   "text": "The"
+  },
+  {
+   "t": 143.62,
+   "type": "token",
+   "text": " other"
+  },
+  {
+   "t": 143.86,
+   "type": "token",
+   "text": " jobs"
+  },
+  {
+   "t": 144.1,
+   "type": "token",
+   "text": " have"
+  },
+  {
+   "t": 144.37,
+   "type": "token",
+   "text": " lower"
+  },
+  {
+   "t": 144.63,
+   "type": "token",
+   "text": " scores"
+  },
+  {
+   "t": 144.88,
+   "type": "token",
+   "text": " and"
+  },
+  {
+   "t": 145.12,
+   "type": "token",
+   "text": " also"
+  },
+  {
+   "t": 145.37,
+   "type": "token",
+   "text": " require"
+  },
+  {
+   "t": 145.62,
+   "type": "token",
+   "text": " skills"
+  },
+  {
+   "t": 145.87,
+   "type": "token",
+   "text": " that"
+  },
+  {
+   "t": 146.11,
+   "type": "token",
+   "text": " are"
+  },
+  {
+   "t": 146.37,
+   "type": "token",
+   "text": " not"
+  },
+  {
+   "t": 146.62,
+   "type": "token",
+   "text": " listed"
+  },
+  {
+   "t": 146.85,
+   "type": "token",
+   "text": " in"
+  },
+  {
+   "t": 147.08,
+   "type": "token",
+   "text": " your"
+  },
+  {
+   "t": 147.34,
+   "type": "token",
+   "text": " CV"
+  },
+  {
+   "t": 147.59,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 147.83,
+   "type": "token",
+   "text": " such"
+  },
+  {
+   "t": 148.07,
+   "type": "token",
+   "text": " as"
+  },
+  {
+   "t": 148.31,
+   "type": "token",
+   "text": " retail"
+  },
+  {
+   "t": 148.56,
+   "type": "token",
+   "text": " and"
+  },
+  {
+   "t": 148.81,
+   "type": "token",
+   "text": " sales"
+  },
+  {
+   "t": 149.04,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 149.28,
+   "type": "token",
+   "text": " administration"
+  },
+  {
+   "t": 149.52,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 149.78,
+   "type": "token",
+   "text": " and"
+  },
+  {
+   "t": 150.04,
+   "type": "token",
+   "text": " healthcare"
+  },
+  {
+   "t": 150.3,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 150.54,
    "type": "done",
-   "text": "Based on your CV, the job that best fits you is:\n\n1. **ETUDIANT  Travailleur de nuit** - Pag - Asa - Pag - Asa vzw, Brussels (id: forem:2165125) - Partial fit: You speak French at an intermediate level, which is required for this position.\n\nThe other jobs are either partial or weak fits due to language requirements or missing skills. Would you like to explore any of these further?",
+   "text": "Based on your CV, the job that fits you the best is:\n\n1. Jobiste à l'année - Bachelier(ère) en soins infirmiers en cours de spécialisation - CHU Saint-Pierre - UMC Sint-Pieter, Anderlecht (forem:2167569) - 47/100\n\nThis job has a partial fit due to the language (Dutch, which you speak well) and the fact that it mentions skills not shown in your CV (healthcare).\n\nThe other jobs have lower scores and also require skills that are not listed in your CV, such as retail and sales, administration, and healthcare.",
    "stats": {
-    "eval_count": 216,
-    "eval_duration": 43688744000,
-    "prompt_eval_count": 11155,
-    "total_duration": 107302034700,
+    "eval_count": 259,
+    "eval_duration": 61235016000,
+    "prompt_eval_count": 11692,
+    "total_duration": 99195964000,
     "tool_rounds": 2,
     "tool_runs": 2,
-    "elapsed_s": 110.18,
+    "elapsed_s": 150.54,
     "model": "qwen2.5:7b"
    }
   }

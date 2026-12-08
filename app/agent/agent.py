@@ -269,14 +269,19 @@ class Agent:
                                  "Try a smaller model or a shorter question.") from None
         raise AgentError("The model could not be reached.")
 
-    def _turn(self, messages: list[dict], tools: list[dict] | None):
-        """Ask the LLM once. Streams tokens; returns (text, tool_calls, stats)."""
+    def _turn(self, messages: list[dict], tools: list[dict] | None, give_up_on_prose: int | None = None):
+        """Ask the LLM once. Streams tokens; returns (text, tool_calls, stats).
+
+        `give_up_on_prose`: when a tool call is expected (the model must still compare the vacancies with the CV) and the
+        model starts to write an answer instead, stop the generation after that many characters: on a CPU the rest of
+        a wasted answer costs one to two minutes, and it would be thrown away anyway."""
         text, calls, stats = "", [], {}
         held = ""                      # text we hold back because it may be a text-form tool call
         deciding = True                # still deciding whether the text is prose or a tool call
         hold = False
         known = set(TOOLS)
-        for chunk in self._stream(messages, tools):
+        stream = self._stream(messages, tools)
+        for chunk in stream:
             msg = chunk.message
             for tc in msg.tool_calls or []:
                 calls.append({"name": tc.function.name, "arguments": dict(tc.function.arguments or {})})
@@ -291,6 +296,9 @@ class Agent:
                     held = text
                 elif not deciding:
                     yield {"type": "token", "text": piece}
+                if give_up_on_prose and not calls and not hold and len(text.strip()) >= give_up_on_prose:
+                    stream.close()                           # closes the connection: Ollama stops generating
+                    break
             if getattr(chunk, "done", False):
                 stats = {"eval_count": chunk.eval_count or 0, "eval_duration": chunk.eval_duration or 0,
                          "prompt_eval_count": chunk.prompt_eval_count or 0,
@@ -330,6 +338,7 @@ class Agent:
         rounds = tool_runs = 0
         final_text = ""
         nudged = retried = tool_nudged = forced_lookup = compare_nudged = False
+        compare_wanted = looks_like_compare_request(user_text)
         found_ids: list[str] = []                 # the vacancy ids of the last successful search
         matched = False                           # did the model call match_cv in this turn?
 
@@ -337,7 +346,11 @@ class Agent:
             while True:
                 active = [s for s in schemas if s["function"]["name"] not in blocked]
                 use_tools = bool(active) and rounds < self.max_iterations
-                text, calls, stats = yield from self._turn(messages, active if use_tools else None)
+                comparison_missing = bool(use_tools and compare_wanted and profile and found_ids and not matched
+                                          and not compare_nudged
+                                          and any(s["function"]["name"] == "match_cv" for s in active))
+                text, calls, stats = yield from self._turn(messages, active if use_tools else None,
+                                                           give_up_on_prose=40 if comparison_missing else None)
                 totals.update({k: v for k, v in stats.items() if isinstance(v, int)})
 
                 if not calls:                                   # the LLM answered in prose
@@ -391,7 +404,7 @@ class Agent:
                     # "Find jobs and tell me which one fits my CV": small models often search, announce "let's compare"
                     # and stop. The comparison is half of the question, so the model is told ONCE to finish the chain.
                     if (use_tools and final_text and not compare_nudged and not matched and found_ids and profile
-                            and looks_like_compare_request(user_text)
+                            and compare_wanted
                             and any(s["function"]["name"] == "match_cv" for s in active)):
                         compare_nudged = True
                         yield {"type": "retract", "reason": "The model did not compare the vacancies with the CV."}
@@ -455,7 +468,17 @@ class Agent:
                                                "Apologise briefly and explain what went wrong.)"
                     yield {"type": "tool_result", "name": name, "ok": result["ok"], "error": result["error"],
                            "duration_ms": round((time.perf_counter() - t0) * 1000), "data": result["data"]}
-                    messages.append({"role": "tool", "tool_name": name, "content": _compact(result)})
+                    # "Find jobs and tell me which one fits my CV": say what comes next IN the search result, so the model
+                    # does not first write "let's compare" (a wasted answer that the guard below has to throw away).
+                    shown = result
+                    if (name == "search_jobs" and result["ok"] and not matched and profile and compare_wanted
+                            and any(s["function"]["name"] == "match_cv" for s in active)
+                            and isinstance(result["data"], dict) and result["data"].get("jobs")):
+                        ids = [j["id"] for j in result["data"]["jobs"] if j.get("id")][:8]
+                        shown = {**result, "data": {**result["data"], "next_step":
+                                 "The user asked which vacancy fits their CV: call match_cv NOW, once, with ALL these ids: "
+                                 + ", ".join(ids) + ". Then answer ONLY from its scores."}}
+                    messages.append({"role": "tool", "tool_name": name, "content": _compact(shown)})
                     if name == "search_jobs" and result["ok"]:
                         found_ids = [j["id"] for j in ((result["data"] or {}).get("jobs") or []) if j.get("id")]
                     if name == "match_cv":

@@ -4,12 +4,12 @@
  "scenario": "S2",
  "question": "Zoek een stage in Antwerpen",
  "model": "qwen2.5:7b",
- "recorded_at": "2026-12-01T11:20:27+00:00",
- "original_seconds": 58.6,
- "data_note": "real Le Forem list of 2026-11-29 (24834 offers, copy), fictional CV 'emma_verbeke'",
+ "recorded_at": "2026-12-08T12:32:53+00:00",
+ "original_seconds": 51.6,
+ "data_note": "real Le Forem list of 2026-12-03 (24404 offers, copy), fictional CV 'emma_verbeke'",
  "events": [
   {
-   "t": 8.67,
+   "t": 7.96,
    "type": "tool_call",
    "name": "search_jobs",
    "arguments": {
@@ -19,18 +19,19 @@
    }
   },
   {
-   "t": 8.88,
+   "t": 8.1,
    "type": "tool_result",
    "name": "search_jobs",
    "ok": true,
    "error": null,
-   "duration_ms": 210,
+   "duration_ms": 149,
    "data": {
     "count": 2,
     "data_source": "cached",
     "snapshot_date": null,
     "notes": [
-     "The vacancy list was last refreshed 51 hours ago, so some offers may be gone."
+     "The vacancy list was last refreshed 123 hours ago, so some offers may be gone.",
+     "Le Forem's free data covers Flanders only partly, so there may be more vacancies than shown (for example on VDAB or Jobat)."
     ],
     "attribution": [
      {
@@ -67,717 +68,582 @@
    }
   },
   {
-   "t": 29.83,
+   "t": 29.91,
    "type": "token",
    "text": "Hier"
   },
   {
-   "t": 30.03,
+   "t": 30.1,
    "type": "token",
    "text": " zijn"
   },
   {
-   "t": 30.23,
+   "t": 30.3,
    "type": "token",
-   "text": " a"
+   "text": " de"
   },
   {
-   "t": 30.44,
+   "t": 30.49,
    "type": "token",
-   "text": "ant"
+   "text": " gev"
   },
   {
-   "t": 30.66,
+   "t": 30.68,
    "type": "token",
-   "text": "rek"
+   "text": "onden"
   },
   {
-   "t": 30.86,
-   "type": "token",
-   "text": "kel"
-  },
-  {
-   "t": 31.06,
-   "type": "token",
-   "text": "ijke"
-  },
-  {
-   "t": 31.27,
+   "t": 30.87,
    "type": "token",
    "text": " stage"
   },
   {
-   "t": 31.47,
+   "t": 31.06,
    "type": "token",
    "text": "vac"
   },
   {
-   "t": 31.69,
-   "type": "token",
-   "text": "ancies"
-  },
-  {
-   "t": 31.9,
-   "type": "token",
-   "text": " in"
-  },
-  {
-   "t": 32.1,
-   "type": "token",
-   "text": " Ant"
-  },
-  {
-   "t": 32.3,
-   "type": "token",
-   "text": "wer"
-  },
-  {
-   "t": 32.5,
-   "type": "token",
-   "text": "pen"
-  },
-  {
-   "t": 32.7,
-   "type": "token",
-   "text": ":\n\n"
-  },
-  {
-   "t": 32.9,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 33.1,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 33.29,
-   "type": "token",
-   "text": " OFF"
-  },
-  {
-   "t": 33.5,
-   "type": "token",
-   "text": "RE"
-  },
-  {
-   "t": 33.7,
-   "type": "token",
-   "text": " DE"
-  },
-  {
-   "t": 33.9,
-   "type": "token",
-   "text": " ST"
-  },
-  {
-   "t": 34.1,
-   "type": "token",
-   "text": "AGE"
-  },
-  {
-   "t": 34.31,
-   "type": "token",
-   "text": " –"
-  },
-  {
-   "t": 34.51,
-   "type": "token",
-   "text": " R"
-  },
-  {
-   "t": 34.72,
-   "type": "token",
-   "text": "ARK"
-  },
-  {
-   "t": 34.93,
-   "type": "token",
-   "text": "ETING"
-  },
-  {
-   "t": 35.13,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 35.33,
-   "type": "token",
-   "text": " SY"
-  },
-  {
-   "t": 35.55,
-   "type": "token",
-   "text": "NER"
-  },
-  {
-   "t": 35.75,
-   "type": "token",
-   "text": "G"
-  },
-  {
-   "t": 35.95,
-   "type": "token",
-   "text": "IE"
-  },
-  {
-   "t": 36.16,
-   "type": "token",
-   "text": " BEL"
-  },
-  {
-   "t": 36.37,
-   "type": "token",
-   "text": "GI"
-  },
-  {
-   "t": 36.58,
-   "type": "token",
-   "text": "UM"
-  },
-  {
-   "t": 36.78,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 36.99,
-   "type": "token",
-   "text": " Ant"
-  },
-  {
-   "t": 37.2,
-   "type": "token",
-   "text": "wer"
-  },
-  {
-   "t": 37.4,
-   "type": "token",
-   "text": "pen"
-  },
-  {
-   "t": 37.61,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 37.82,
-   "type": "token",
-   "text": "District"
-  },
-  {
-   "t": 38.04,
-   "type": "token",
-   "text": " "
-  },
-  {
-   "t": 38.26,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 38.48,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 38.69,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 38.9,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 39.12,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 39.33,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 39.54,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 39.74,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 39.94,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 40.15,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 40.35,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 40.56,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 40.77,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 40.97,
-   "type": "token",
-   "text": "9"
-  },
-  {
-   "t": 41.17,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 41.38,
-   "type": "token",
-   "text": ")\n"
-  },
-  {
-   "t": 41.58,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 41.79,
-   "type": "token",
-   "text": "."
-  },
-  {
-   "t": 41.99,
-   "type": "token",
-   "text": " OFF"
-  },
-  {
-   "t": 42.2,
-   "type": "token",
-   "text": "RE"
-  },
-  {
-   "t": 42.4,
-   "type": "token",
-   "text": " DE"
-  },
-  {
-   "t": 42.61,
-   "type": "token",
-   "text": " ST"
-  },
-  {
-   "t": 42.81,
-   "type": "token",
-   "text": "AGE"
-  },
-  {
-   "t": 43.02,
-   "type": "token",
-   "text": " –"
-  },
-  {
-   "t": 43.24,
-   "type": "token",
-   "text": " RH"
-  },
-  {
-   "t": 43.44,
-   "type": "token",
-   "text": " /"
-  },
-  {
-   "t": 43.65,
-   "type": "token",
-   "text": " MARK"
-  },
-  {
-   "t": 43.85,
-   "type": "token",
-   "text": "ETING"
-  },
-  {
-   "t": 44.06,
-   "type": "token",
-   "text": " -"
-  },
-  {
-   "t": 44.27,
-   "type": "token",
-   "text": " G"
-  },
-  {
-   "t": 44.48,
-   "type": "token",
-   "text": "oss"
-  },
-  {
-   "t": 44.68,
-   "type": "token",
-   "text": "el"
-  },
-  {
-   "t": 44.89,
-   "type": "token",
-   "text": "ies"
-  },
-  {
-   "t": 45.08,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 45.29,
-   "type": "token",
-   "text": " Ant"
-  },
-  {
-   "t": 45.5,
-   "type": "token",
-   "text": "wer"
-  },
-  {
-   "t": 45.71,
-   "type": "token",
-   "text": "pen"
-  },
-  {
-   "t": 45.91,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 46.12,
-   "type": "token",
-   "text": "District"
-  },
-  {
-   "t": 46.32,
-   "type": "token",
-   "text": " "
-  },
-  {
-   "t": 46.53,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 46.73,
-   "type": "token",
-   "text": ")"
-  },
-  {
-   "t": 46.94,
-   "type": "token",
-   "text": " ("
-  },
-  {
-   "t": 47.14,
-   "type": "token",
-   "text": "id"
-  },
-  {
-   "t": 47.34,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 47.55,
-   "type": "token",
-   "text": " fore"
-  },
-  {
-   "t": 47.75,
-   "type": "token",
-   "text": "m"
-  },
-  {
-   "t": 47.95,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 48.15,
-   "type": "token",
-   "text": "2"
-  },
-  {
-   "t": 48.35,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 48.55,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 48.76,
-   "type": "token",
-   "text": "7"
-  },
-  {
-   "t": 48.96,
-   "type": "token",
-   "text": "6"
-  },
-  {
-   "t": 49.17,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 49.38,
-   "type": "token",
-   "text": "4"
-  },
-  {
-   "t": 49.59,
-   "type": "token",
-   "text": ")\n\n"
-  },
-  {
-   "t": 49.79,
-   "type": "token",
-   "text": "Let"
-  },
-  {
-   "t": 50.0,
-   "type": "token",
-   "text": " op"
-  },
-  {
-   "t": 50.2,
-   "type": "token",
-   "text": ":"
-  },
-  {
-   "t": 50.4,
-   "type": "token",
-   "text": " De"
-  },
-  {
-   "t": 50.63,
-   "type": "token",
-   "text": " lij"
-  },
-  {
-   "t": 50.83,
-   "type": "token",
-   "text": "st"
-  },
-  {
-   "t": 51.03,
-   "type": "token",
-   "text": " is"
-  },
-  {
-   "t": 51.23,
-   "type": "token",
-   "text": " g"
-  },
-  {
-   "t": 51.43,
-   "type": "token",
-   "text": "era"
-  },
-  {
-   "t": 51.64,
-   "type": "token",
-   "text": "akt"
-  },
-  {
-   "t": 51.84,
-   "type": "token",
-   "text": " "
-  },
-  {
-   "t": 52.06,
-   "type": "token",
-   "text": "5"
-  },
-  {
-   "t": 52.26,
-   "type": "token",
-   "text": "1"
-  },
-  {
-   "t": 52.46,
-   "type": "token",
-   "text": " uur"
-  },
-  {
-   "t": 52.66,
-   "type": "token",
-   "text": " ge"
-  },
-  {
-   "t": 52.86,
-   "type": "token",
-   "text": "led"
-  },
-  {
-   "t": 53.07,
-   "type": "token",
-   "text": "en"
-  },
-  {
-   "t": 53.27,
-   "type": "token",
-   "text": ","
-  },
-  {
-   "t": 53.46,
-   "type": "token",
-   "text": " z"
-  },
-  {
-   "t": 53.67,
-   "type": "token",
-   "text": "od"
-  },
-  {
-   "t": 53.88,
-   "type": "token",
-   "text": "at"
-  },
-  {
-   "t": 54.08,
-   "type": "token",
-   "text": " er"
-  },
-  {
-   "t": 54.29,
-   "type": "token",
-   "text": " mogelijk"
-  },
-  {
-   "t": 54.49,
-   "type": "token",
-   "text": " nog"
-  },
-  {
-   "t": 54.71,
-   "type": "token",
-   "text": " nieuwe"
-  },
-  {
-   "t": 54.91,
-   "type": "token",
-   "text": " vac"
-  },
-  {
-   "t": 55.12,
+   "t": 31.26,
    "type": "token",
    "text": "atures"
   },
   {
-   "t": 55.32,
+   "t": 31.45,
    "type": "token",
-   "text": " zijn"
+   "text": " in"
   },
   {
-   "t": 55.51,
+   "t": 31.64,
+   "type": "token",
+   "text": " Ant"
+  },
+  {
+   "t": 31.83,
+   "type": "token",
+   "text": "wer"
+  },
+  {
+   "t": 32.03,
+   "type": "token",
+   "text": "pen"
+  },
+  {
+   "t": 32.22,
+   "type": "token",
+   "text": ":\n\n"
+  },
+  {
+   "t": 32.41,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 32.6,
    "type": "token",
    "text": "."
   },
   {
-   "t": 55.72,
+   "t": 32.8,
    "type": "token",
-   "text": " \n\n"
+   "text": " OFF"
   },
   {
-   "t": 55.92,
+   "t": 32.99,
    "type": "token",
-   "text": "W"
+   "text": "RE"
   },
   {
-   "t": 56.13,
+   "t": 33.18,
    "type": "token",
-   "text": "ilt"
+   "text": " DE"
   },
   {
-   "t": 56.33,
+   "t": 33.38,
    "type": "token",
-   "text": " u"
+   "text": " ST"
   },
   {
-   "t": 56.54,
+   "t": 33.57,
    "type": "token",
-   "text": " meer"
+   "text": "AGE"
   },
   {
-   "t": 56.76,
+   "t": 33.76,
    "type": "token",
-   "text": " informatie"
+   "text": " –"
   },
   {
-   "t": 56.96,
+   "t": 33.95,
    "type": "token",
-   "text": " over"
+   "text": " R"
   },
   {
-   "t": 57.17,
+   "t": 34.14,
    "type": "token",
-   "text": " een"
+   "text": "ARK"
   },
   {
-   "t": 57.37,
+   "t": 34.33,
    "type": "token",
-   "text": " spec"
+   "text": "ETING"
   },
   {
-   "t": 57.58,
+   "t": 34.52,
    "type": "token",
-   "text": "ifie"
+   "text": " -"
   },
   {
-   "t": 57.78,
+   "t": 34.71,
    "type": "token",
-   "text": "ke"
+   "text": " SY"
   },
   {
-   "t": 57.98,
+   "t": 34.9,
    "type": "token",
-   "text": " vac"
+   "text": "NER"
   },
   {
-   "t": 58.18,
+   "t": 35.09,
    "type": "token",
-   "text": "ature"
+   "text": "G"
   },
   {
-   "t": 58.39,
+   "t": 35.29,
    "type": "token",
-   "text": "?"
+   "text": "IE"
   },
   {
-   "t": 58.61,
+   "t": 35.48,
+   "type": "token",
+   "text": " BEL"
+  },
+  {
+   "t": 35.67,
+   "type": "token",
+   "text": "GI"
+  },
+  {
+   "t": 35.86,
+   "type": "token",
+   "text": "UM"
+  },
+  {
+   "t": 36.05,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 36.25,
+   "type": "token",
+   "text": " Ant"
+  },
+  {
+   "t": 36.44,
+   "type": "token",
+   "text": "wer"
+  },
+  {
+   "t": 36.63,
+   "type": "token",
+   "text": "pen"
+  },
+  {
+   "t": 36.82,
+   "type": "token",
+   "text": "(D"
+  },
+  {
+   "t": 37.01,
+   "type": "token",
+   "text": "istrict"
+  },
+  {
+   "t": 37.2,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 37.4,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 37.59,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 37.78,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 37.97,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 38.16,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 38.35,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 38.54,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 38.73,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 38.92,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 39.11,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 39.3,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 39.5,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 39.69,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 39.89,
+   "type": "token",
+   "text": "9"
+  },
+  {
+   "t": 40.08,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 40.27,
+   "type": "token",
+   "text": ")\n"
+  },
+  {
+   "t": 40.46,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 40.65,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 40.84,
+   "type": "token",
+   "text": " OFF"
+  },
+  {
+   "t": 41.03,
+   "type": "token",
+   "text": "RE"
+  },
+  {
+   "t": 41.22,
+   "type": "token",
+   "text": " DE"
+  },
+  {
+   "t": 41.42,
+   "type": "token",
+   "text": " ST"
+  },
+  {
+   "t": 41.61,
+   "type": "token",
+   "text": "AGE"
+  },
+  {
+   "t": 41.8,
+   "type": "token",
+   "text": " –"
+  },
+  {
+   "t": 41.99,
+   "type": "token",
+   "text": " RH"
+  },
+  {
+   "t": 42.19,
+   "type": "token",
+   "text": " /"
+  },
+  {
+   "t": 42.38,
+   "type": "token",
+   "text": " MARK"
+  },
+  {
+   "t": 42.57,
+   "type": "token",
+   "text": "ETING"
+  },
+  {
+   "t": 42.76,
+   "type": "token",
+   "text": " -"
+  },
+  {
+   "t": 42.95,
+   "type": "token",
+   "text": " G"
+  },
+  {
+   "t": 43.15,
+   "type": "token",
+   "text": "oss"
+  },
+  {
+   "t": 43.34,
+   "type": "token",
+   "text": "el"
+  },
+  {
+   "t": 43.53,
+   "type": "token",
+   "text": "ies"
+  },
+  {
+   "t": 43.72,
+   "type": "token",
+   "text": ","
+  },
+  {
+   "t": 43.91,
+   "type": "token",
+   "text": " Ant"
+  },
+  {
+   "t": 44.1,
+   "type": "token",
+   "text": "wer"
+  },
+  {
+   "t": 44.29,
+   "type": "token",
+   "text": "pen"
+  },
+  {
+   "t": 44.49,
+   "type": "token",
+   "text": "(D"
+  },
+  {
+   "t": 44.68,
+   "type": "token",
+   "text": "istrict"
+  },
+  {
+   "t": 44.87,
+   "type": "token",
+   "text": " "
+  },
+  {
+   "t": 45.06,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 45.26,
+   "type": "token",
+   "text": ")"
+  },
+  {
+   "t": 45.45,
+   "type": "token",
+   "text": " ("
+  },
+  {
+   "t": 45.64,
+   "type": "token",
+   "text": "id"
+  },
+  {
+   "t": 45.83,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 46.02,
+   "type": "token",
+   "text": " fore"
+  },
+  {
+   "t": 46.21,
+   "type": "token",
+   "text": "m"
+  },
+  {
+   "t": 46.4,
+   "type": "token",
+   "text": ":"
+  },
+  {
+   "t": 46.6,
+   "type": "token",
+   "text": "2"
+  },
+  {
+   "t": 46.79,
+   "type": "token",
+   "text": "1"
+  },
+  {
+   "t": 46.98,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 47.18,
+   "type": "token",
+   "text": "7"
+  },
+  {
+   "t": 47.37,
+   "type": "token",
+   "text": "6"
+  },
+  {
+   "t": 47.56,
+   "type": "token",
+   "text": "5"
+  },
+  {
+   "t": 47.75,
+   "type": "token",
+   "text": "4"
+  },
+  {
+   "t": 47.95,
+   "type": "token",
+   "text": ")\n\n"
+  },
+  {
+   "t": 48.14,
+   "type": "token",
+   "text": "Je"
+  },
+  {
+   "t": 48.33,
+   "type": "token",
+   "text": " kunt"
+  },
+  {
+   "t": 48.52,
+   "type": "token",
+   "text": " de"
+  },
+  {
+   "t": 48.72,
+   "type": "token",
+   "text": " vol"
+  },
+  {
+   "t": 48.91,
+   "type": "token",
+   "text": "led"
+  },
+  {
+   "t": 49.1,
+   "type": "token",
+   "text": "ige"
+  },
+  {
+   "t": 49.29,
+   "type": "token",
+   "text": " details"
+  },
+  {
+   "t": 49.48,
+   "type": "token",
+   "text": " bek"
+  },
+  {
+   "t": 49.67,
+   "type": "token",
+   "text": "ijken"
+  },
+  {
+   "t": 49.87,
+   "type": "token",
+   "text": " op"
+  },
+  {
+   "t": 50.06,
+   "type": "token",
+   "text": " de"
+  },
+  {
+   "t": 50.26,
+   "type": "token",
+   "text": " link"
+  },
+  {
+   "t": 50.45,
+   "type": "token",
+   "text": " in"
+  },
+  {
+   "t": 50.64,
+   "type": "token",
+   "text": " de"
+  },
+  {
+   "t": 50.83,
+   "type": "token",
+   "text": " advert"
+  },
+  {
+   "t": 51.02,
+   "type": "token",
+   "text": "ent"
+  },
+  {
+   "t": 51.22,
+   "type": "token",
+   "text": "ie"
+  },
+  {
+   "t": 51.41,
+   "type": "token",
+   "text": "."
+  },
+  {
+   "t": 51.61,
    "type": "done",
-   "text": "Hier zijn aantrekkelijke stagevacancies in Antwerpen:\n\n1. OFFRE DE STAGE – RARKETING - SYNERGIE BELGIUM, Antwerpen (District 7) (id: forem:2147692)\n2. OFFRE DE STAGE – RH / MARKETING - Gosselies, Antwerpen (District 7) (id: forem:2147654)\n\nLet op: De lijst is geraakt 51 uur geleden, zodat er mogelijk nog nieuwe vacatures zijn. \n\nWilt u meer informatie over een specifieke vacature?",
+   "text": "Hier zijn de gevonden stagevacatures in Antwerpen:\n\n1. OFFRE DE STAGE – RARKETING - SYNERGIE BELGIUM, Antwerpen(District 7) (id: forem:2147692)\n2. OFFRE DE STAGE – RH / MARKETING - Gosselies, Antwerpen(District 7) (id: forem:2147654)\n\nJe kunt de volledige details bekijken op de link in de advertentie.",
    "stats": {
-    "eval_count": 176,
-    "eval_duration": 35773153000,
-    "prompt_eval_count": 6221,
-    "total_duration": 58346741700,
+    "eval_count": 149,
+    "eval_duration": 28031237000,
+    "prompt_eval_count": 6342,
+    "total_duration": 51399213700,
     "tool_rounds": 1,
     "tool_runs": 1,
-    "elapsed_s": 58.61,
+    "elapsed_s": 51.61,
     "model": "qwen2.5:7b"
    }
   }
