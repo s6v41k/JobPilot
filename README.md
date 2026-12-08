@@ -66,16 +66,19 @@ Which model does which job is set in [agents.yaml](agents.yaml) (teams) and in t
 ## Which language model? (benchmark result)
 
 We compared six local models that support tool calling, in two stages (10 and 24 cases, repeated runs, one model in memory at a time, real vacancy data),
-plus separate tests for reading CVs and writing letters. Full tables, charts, pros and cons: [docs/model_selection.md](docs/model_selection.md).
+plus separate tests for reading CVs and writing letters. Full tables, charts, pros and cons: [docs/model_selection.md](docs/model_selection.md); test report: [docs/test_report.md](docs/test_report.md).
 
-| Model | Stage 1 score | Stage 2 score | Memory |
-|---|---|---|---|
-| `qwen2.5:7b` | 97.9 | **86.7** | 5.1 GB |
-| `qwen3:8b` | 96.0 | 86.6 | 6.2 GB |
-| `qwen3:4b-instruct` | **98.5** | 84.9 | 3.6 GB |
-| `granite4:3b` | 75.6 | - | 2.7 GB |
-| `llama3.2:3b` | 69.1 | - | 2.9 GB |
-| `granite4:7b-a1b-h` | 68.3 | - | 4.2 GB |
+| Model | Memory | Stage 1 score (10 cases) | Stage 2 score (24 cases) | Multi-step chains (stage 1 / 2) | Avg time per case | Reads a CV alone |
+|---|---|---|---|---|---|---|
+| **`qwen2.5:7b` (chosen)** | 5.1 GB | 97.9 | **86.7** | 100 % / 67 % | 40 s / 51 s | **yes** (the only one) |
+| `qwen3:8b` | 6.2 GB | 96.0 | 86.6 | 100 % / 75 % | 63 s / 66 s | no |
+| `qwen3:4b-instruct` | 3.6 GB | **98.5** | 84.9 | 100 % / 58 % | 44 s / 48 s | no |
+| `qwen3:8b` with "thinking" | 6.2 GB | - | 72.2 | - / 67 % | - / 214 s | - |
+| `granite4:3b` | 2.7 GB | 75.6 | - | 50 % | 105 s | no |
+| `llama3.2:3b` | 2.9 GB | 69.1 | - | **0 %** | 47 s | no |
+| `granite4:7b-a1b-h` | 4.2 GB | 68.3 | - | **0 %** | 79 s | no |
+
+"-" = the model did not go to stage 2. One page with method and limits: [docs/model_comparison.md](docs/model_comparison.md).
 
 ![scores](docs/img/deep_scores.png)
 
@@ -93,7 +96,9 @@ The app has a hidden Demo panel (open `http://127.0.0.1:8000/?demo=1`) with four
 | | |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | how it is built: agent loop, guards, tools, data sources, teams, memory |
-| [docs/model_selection.md](docs/model_selection.md) | the benchmark and the choice of the model |
+| [docs/model_comparison.md](docs/model_comparison.md) | one page: the model comparison table, method, limits |
+| [docs/model_selection.md](docs/model_selection.md) | the benchmark and the choice of the model (full tables) |
+| [docs/test_report.md](docs/test_report.md) | the whole application tested from a fresh clone, what the tests found |
 | [docs/requirements_checklist.md](docs/requirements_checklist.md) | every requirement of the assignment -> code -> test |
 | [docs/testing.md](docs/testing.md) | what is tested how |
 | [docs/development_log.md](docs/development_log.md) | one entry per commit: what, why, surprises |
