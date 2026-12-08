@@ -24,6 +24,8 @@ All numbers come from `eval/results/*.jsonl` and are rebuilt with `python -m eva
 | `llama3.2:3b` | 2.9 GB | 69.1 | - | **0 %** | 47 s | no |
 | `granite4:7b-a1b-h` | 4.2 GB | 68.3 | - | **0 %** | 79 s | no |
 
+Files: [light PNG](img/model_comparison_table_light.png) (for documents and print), [dark PNG](img/model_comparison_table_dark.png) (same look as the app), [CSV](model_comparison_table.csv) (all columns, opens in Excel).
+
 "-" = the model did not go to stage 2. "Reads a CV alone" = fills skills and languages of a CV without the app's plain-rule gap filling (with the rules every model reaches 1.0).
 
 ![Stage 2 scores](img/deep_scores.png)

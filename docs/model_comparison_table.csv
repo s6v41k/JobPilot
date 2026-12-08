@@ -1,0 +1,8 @@
+Model,Memory (GB),Stage 1 score (10 cases),Stage 2 score (24 cases),Multi-step chains stage 1 (%),Multi-step chains stage 2 (%),Avg time per case stage 1 (s),Avg time per case stage 2 (s),Reads a CV alone,Chosen
+qwen2.5:7b,5.1,97.9,86.7,100,67,40,51,yes,yes
+qwen3:8b,6.2,96.0,86.6,100,75,63,66,no,no
+qwen3:4b-instruct,3.6,98.5,84.9,100,58,44,48,no,no
+qwen3:8b with thinking,6.2,,72.2,,67,,214,,no
+granite4:3b,2.7,75.6,,50,,105,,no,no
+llama3.2:3b,2.9,69.1,,0,,47,,no,no
+granite4:7b-a1b-h,4.2,68.3,,0,,79,,no,no
